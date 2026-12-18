@@ -104,6 +104,27 @@ def episode(c):
 
 CAMS = {'wide', 'board', 'screen', 'props', 'plot', 'space', 'prof', 'maya', 'leo'}
 
+def glb_js(src, name):
+    """A model as a .js file the page can load (artifacts don't serve .glb): textures it names are embedded first."""
+    import struct
+    b = open(src, 'rb').read()
+    jl = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + jl]); rest = b[20 + jl:]
+    binc = b''
+    if len(rest) >= 8 and rest[4:8] == b'BIN\0': binc = rest[8:8 + struct.unpack('<I', rest[:4])[0]]
+    for im in j.get('images', []):
+        if im.get('uri') and not im['uri'].startswith('data:'):
+            data = open(os.path.join(os.path.dirname(src), im['uri']), 'rb').read()
+            binc += b'\0' * (-len(binc) % 4)
+            j.setdefault('bufferViews', []).append({'buffer': 0, 'byteOffset': len(binc), 'byteLength': len(data)})
+            binc += data
+            im.clear(); im.update({'bufferView': len(j['bufferViews']) - 1, 'mimeType': 'image/png'})
+    binc += b'\0' * (-len(binc) % 4)
+    if j.get('buffers'): j['buffers'][0]['byteLength'] = len(binc)
+    else: j['buffers'] = [{'byteLength': len(binc)}]
+    js_ = json.dumps(j, separators=(',', ':')).encode(); js_ += b' ' * (-len(js_) % 4)
+    glb = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js_) + 8 + len(binc)) + struct.pack('<I', len(js_)) + b'JSON' + js_ + struct.pack('<I', len(binc)) + b'BIN\0' + binc
+    return f'(window.__GLB=window.__GLB||{{}})[{json.dumps(name)}]="{base64.b64encode(glb).decode()}";\n'
+
 def plot_points(p):
     """Turn curve formulas into points (in x), so the page never evaluates code."""
     out = dict(p); X = p.get('x', [0, 1, '']); Y = p.get('y', [0, 1, ''])
@@ -279,7 +300,7 @@ def main():
         for m in used:
             if m not in MAN: die(f'unknown model "{m}" (see scripts/video_kit/assets/manifest.json)')
         S = [scene_meta(c, x['t'], x['sc'], x['at'], {'screens': x['screens'], 'beats': x['beats'], 'assets': 'assets/',
-                                                       'models': {m: MAN[m] for m in used}}) for x in S3]
+                                                       'models': {m: dict(MAN[m], js=f'assets/{m}.js') for m in used}}) for x in S3]
         ep = None  # written after the voices, with lip-sync data
     else:
         ep, S, LINES = episode(c)
@@ -326,14 +347,11 @@ def main():
     if style == '3d':
         os.makedirs(f'{out}/vendor')
         for f in ('three.min.js', 'gltf-loader.js'): shutil.copy(os.path.join(KIT, 'vendor', f), f'{out}/vendor/{f}')
-        packs = set()
         for sc_ in S:
             for m, spec in sc_['anim'].get('models', {}).items():
-                dst = f'{out}/assets/{spec["file"]}'; os.makedirs(os.path.dirname(dst), exist_ok=True)
-                shutil.copy(os.path.join(KIT, 'assets', spec['file']), dst); packs.add(spec['file'].split('/')[0])
-        for pk in packs:
-            tex = os.path.join(KIT, 'assets', pk, 'Textures')
-            if os.path.isdir(tex): shutil.copytree(tex, f'{out}/assets/{pk}/Textures', dirs_exist_ok=True)
+                os.makedirs(f'{out}/assets', exist_ok=True)
+                if not os.path.exists(f'{out}/assets/{m}.js'):
+                    open(f'{out}/assets/{m}.js', 'w').write(glb_js(os.path.join(KIT, 'assets', spec['file']), m))
     for t in c['topics']:
         for f in t['figures'][:2]:
             shutil.copy(fig_path(c, f), f'{out}/fig/{os.path.basename(f["file"])}')

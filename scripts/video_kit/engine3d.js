@@ -179,8 +179,13 @@ function setPlot(p,instant){clear(plotG);if(!p)return;
   if(q.label){var l=label(q.label,{color:'#0b1020',bg:'#ffd84d',height:.11,size:70});l.position.set(px+.16,py+.12,.02);plotG.add(l)}})}
 function loadModel(name,cb){var spec=models[name];if(!spec||!loader)return;
  if(gltf[name]){if(gltf[name].scene)cb(gltf[name]);else gltf[name].push(cb);return}
- gltf[name]=[cb];loader.load(assetBase+spec.file,function(g){var q=gltf[name];g.scene.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-  var bb=new T.Box3().setFromObject(g.scene),sz=bb.getSize(new T.Vector3());g.h0=sz.y||1;g.c0=bb.getCenter(new T.Vector3());g.b0=bb.min.y;gltf[name]=g;q.forEach(function(f){f(g)})},undefined,function(){gltf[name]=null})}
+ gltf[name]=[cb];
+ var done=function(g){var q=gltf[name];g.scene.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  var bb=new T.Box3().setFromObject(g.scene),sz=bb.getSize(new T.Vector3());g.h0=sz.y||1;g.c0=bb.getCenter(new T.Vector3());g.b0=bb.min.y;gltf[name]=g;q.forEach(function(f){f(g)})},fail=function(){gltf[name]=null};
+ if(spec.js){ // models ship as .js (base64 GLB): artifacts serve scripts, not .glb
+  var go=function(){try{var s=atob((window.__GLB||{})[name]||''),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);loader.parse(u.buffer,'',done,fail)}catch(e){fail()}};
+  if(window.__GLB&&window.__GLB[name])go();else{var el=document.createElement('script');el.src=spec.js;el.onload=go;el.onerror=fail;document.head.appendChild(el)}}
+ else loader.load(assetBase+spec.file,done,undefined,fail)}
 function setShow(list,instant){clear(showG);mixers=[];if(!list||!list.length)return;var now=clock.getElapsedTime();
  list.forEach(function(it,ii){var n=Math.max(1,Math.min(it.n||1,60)),lay=it.layout||(n>12?'grid':'row'),h=it.h||(models[it.m]||{}).h||.4,at=it.at||[PROPS.x,PROPS.z];
   loadModel(it.m,function(g){for(var i=0;i<n;i++){var o=(T.SkeletonUtils&&g.animations.length)?T.SkeletonUtils.clone(g.scene):g.scene.clone(true),s=h/g.h0;o.scale.setScalar(s);
