@@ -1,0 +1,107 @@
+"""Build the study hub: countdown, study plan, every tool, topic index, downloads, earlier prep.
+Usage: python3 build_hub.py course.json OUT_DIR
+Build it LAST, after the other artifacts exist and their URLs are in course.json "links".
+Downloads: an entry with "file" (path relative to course.json; PDF or other servable type) is copied
+into OUT_DIR/files/ and published with the page. A .pptx/.docx/.xlsx can't be served as a page file:
+upload it with upload_asset after the first publish, put the returned /_blob/... url in the entry's
+"url", rebuild and republish."""
+import os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import load, strip, esc, title_of, link, topic_link, part_name, json_for_script, TEMPLATES, die
+
+def main(course_path, out_dir):
+    c = load(course_path)
+    T, ex = c['topics'], c['exam']
+    exam = ex.get('name', 'exam')
+    title = title_of(c)
+    L = {k: link(c, k) for k in ('video', 'study', 'infographics', 'doc')}
+    words = sum(len(l[1].split()) for t in T for l in t.get('video', []))
+    vmin = round(words / 150) if words else 0
+    nq, nc = sum(len(t['quiz']) for t in T), sum(len(t['cards']) for t in T)
+    mock = sum(min(2 if len(T) >= 10 else 3, len(t['quiz'])) for t in T)
+    os.makedirs(out_dir, exist_ok=True)
+    # downloads
+    dl_cards = []
+    for d in c.get('downloads', []):
+        src = d.get('url')
+        if d.get('file'):
+            p = os.path.join(c['_dir'], d['file'])
+            if not os.path.exists(p):
+                print(f'note: download file not found, left off the hub: {p}'); continue
+            os.makedirs(os.path.join(out_dir, 'files'), exist_ok=True)
+            shutil.copy(p, os.path.join(out_dir, 'files', os.path.basename(p)))
+            src = 'files/' + os.path.basename(p)
+        if not src:
+            print(f'note: "{d["label"]}" has no file or url yet (upload it with upload_asset, add "url", rebuild); left off the hub')
+            continue
+        dl_cards.append(f'<div class="tool"><span class="kind">{esc(d.get("kind", "Download"))}</span><h3>{esc(d["label"])}</h3>'
+                        f'<p>{esc(d.get("blurb", ""))}</p><button class="go dl" data-f="{esc(src)}" data-n="{esc(d.get("name") or os.path.basename(src))}">'
+                        f'Download</button><span class="msg" aria-live="polite"></span></div>')
+    def tool(kind, h, p, url, btn):
+        return f'<div class="tool"><span class="kind">{esc(kind)}</span><h3>{esc(h)}</h3><p>{esc(p)}</p><a class="go" href="{esc(url)}">{esc(btn)}</a></div>'
+    tools = []
+    nv = sum(1 for t in T if t.get('video'))
+    if L['video']: tools.append(tool(f'Video · {nv} scenes, about {vmin} min', 'Topic videos', 'A professor and two students talk through each topic and work its example on a whiteboard, with captions and answer cards.', L['video'], 'Watch the videos'))
+    if L['study']: tools.append(tool(f'Interactive · {nq} questions + {nc} cards', 'Practice tests and flashcards', f'A multiple-choice test for each topic plus a {mock}-question mixed mock. Wrong answers teach the concept. A flashcard deck for each topic.', L['study'], 'Start practicing'))
+    if L['infographics']: tools.append(tool(f'Design · {len(T)} pages', 'Topic infographics', 'One page per topic: the big idea, rules, formulas, graphs, a worked example, traps and how it shows up on the exam.', L['infographics'], 'Open the infographics'))
+    if L['doc']: tools.append(tool('Doc', 'Practice problems explained', c.get('doc_blurb') or 'The practice exam explained question by question, with every topic taught step by step.', L['doc'], 'Open the doc'))
+    tools += dl_cards
+    for x in c.get('extra_tools', []):
+        tools.append(tool(x.get('kind', ''), x['title'], x.get('blurb', ''), x['url'], x.get('button', 'Open')))
+    # plan
+    steps = []
+    if L['video']: steps.append((f'<a href="{esc(L["video"])}">Watch the videos</a>', 'Play them all at 1.15× speed, or only the topics you\'re shaky on. Each one ends on its exam trap.', f'About {round(vmin / 1.15)} minutes'))
+    if L['study']: steps.append((f'<a href="{esc(L["study"])}">Take the mixed mock test</a>', f'{mock} questions across every topic. Each miss explains the idea behind it.', f'About {round(mock * 1)} minutes'))
+    if any('practice' in d['label'].lower() for d in c.get('downloads', [])) and dl_cards:
+        steps.append(('Check the annotated practice exam', 'For every miss, read the worked notes on that question in the PDF (download below).', 'About 20 minutes'))
+    if L['study']: steps.append((f'<a href="{esc(L["study"])}">Clear the flashcards</a>', 'Turn on “only unknown” and repeat until the deck is empty.', 'About 20 minutes'))
+    if L['infographics'] or L['video']:
+        u = L['infographics'] or L['video']
+        steps.append((f'<a href="{esc(u)}">Patch the gaps</a>', 'Revisit each topic still fuzzy and redo its worked example on paper.', 'About 20 minutes'))
+    plan = ''
+    if steps:
+        cols = min(len(steps), 5)
+        plan = ('<section>\n  <div class="wrap">\n    <h2>A study plan</h2>\n    '
+                f'<ol class="plan" style="--cols:{cols}">' + ''.join(f'<li><h3>{h}</h3><p>{p}</p><span class="t">{m}</span></li>' for h, p, m in steps) + '</ol>\n  </div>\n</section>')
+    # topic index
+    groups, order = {}, []
+    for t in T:
+        key = str(t.get('part', ''))
+        if key not in groups: groups[key] = []; order.append(key)
+        links = []
+        if L['video'] and t.get('video'): links.append(['Video', f'{L["video"]}#topic-{t["n"]}'])
+        info = topic_link(c, t, 'infographic', 'infographics')
+        if info: links.append(['Infographic', info])
+        groups[key].append({'n': t['n'], 'title': esc(t['title']), 'links': [[l, esc(u)] for l, u in links]})
+    parts = [[esc(f'Part {k} · {c["parts"][k]}') if k in c['parts'] else '', groups[k]] for k in order]
+    earlier = ''
+    if c.get('earlier_prep'):
+        earlier = ('<section style="padding-top:8px">\n  <div class="wrap">\n    <h2>Earlier exam prep</h2>\n    '
+                   f'<p class="note">{esc(c.get("earlier_note", ""))}</p>\n    <ul class="older">'
+                   + ''.join(f'<li><a href="{esc(x["url"])}">{esc(x["title"])}</a></li>' for x in c['earlier_prep'] if x.get('url', '').startswith('https://'))
+                   + '</ul>\n  </div>\n</section>')
+    when = ex.get('when', '')
+    cfg = {'start': ex.get('start'), 'end': ex.get('end'), 'examName': exam, 'parts': parts,
+           'until': f'Until the {exam.lower()}{", " + when if when else ""}{" (" + ex["tz_label"] + ")" if ex.get("tz_label") else ""}'}
+    intro = c.get('hub_intro') or (f'Everything for the {exam.lower()} in one place. Start with the plan, then use the topic index for anything still fuzzy.')
+    search = (f'Study hub for {c["course"].get("name") or c["course"]["code"]} {exam.lower()} review: one page that links every study tool, '
+              'with a countdown to the exam, a short study plan, a topic index and downloads. Also called a study dashboard or exam prep home page.')
+    rep = {'@@TITLE@@': esc(f'{title}: study hub'), '@@SEARCH@@': esc(search[:590]), '@@H1@@': esc(f'{title}: study hub'),
+           '@@INTRO@@': esc(intro), '@@FACTS@@': ''.join(f'<li>{esc(f)}</li>' for f in ex.get('facts', [])),
+           '@@CLOCKHIDE@@': '' if ex.get('start') else ' hidden', '@@WHEN@@': esc(when or exam), '@@CLOCKSUB@@': esc('Cumulative: all topics' if ex.get('cumulative') else f'{len(T)} topics'),
+           '@@PLAN@@': plan, '@@TOOLS@@': ''.join(tools), '@@EARLIER@@': earlier,
+           '@@TIP@@': esc(ex.get('tip') or 'Good luck. Read every question twice.'), '@@CFG@@': json_for_script(cfg)}
+    with open(os.path.join(TEMPLATES, 'hub.html'), encoding='utf8') as f:
+        html = f.read()
+    for k, v in rep.items():
+        if k not in html: die(f'hub template lost {k}')
+        html = html.replace(k, v)
+    with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf8') as f:
+        f.write(html)
+    files = sorted(os.path.relpath(os.path.join(r, f), out_dir) for r, _, fs in os.walk(out_dir) for f in fs)
+    print(f'hub page: {out_dir}/index.html · {len(tools)} tools · {len(steps)} plan steps · files: {files}')
+    print('publish with capabilities {"downloads": {}, "assets": {}} so its download buttons work')
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3: sys.exit(__doc__)
+    main(*sys.argv[1:])

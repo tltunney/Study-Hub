@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="claude:search" content="@@SEARCH@@">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#14161c,#e9ecf5);--mut:light-dark(#566072,#a3abbd);--line:light-dark(#dde2ea,#272c3d);--zone:light-dark(#eef2ff,#141a33);--card:light-dark(#ffffff,#111528);--cob:#1240e0;--ok:light-dark(#15803d,#4ade80);--okz:light-dark(#ecfdf3,#0f2a1c);--bad:light-dark(#b42318,#f87171);--badz:light-dark(#fdedeb,#2d1416);--acc:light-dark(#d9590f,#fb923c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.strip{background:var(--cob);color:#fff;padding:26px 0 20px}
+.strip h1{font-size:clamp(28px,4.6vw,44px)}
+.strip p{margin:6px 0 0;color:#dbe3ff;font-size:15px}
+.modes{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.modes button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.modes button[aria-pressed=true]{background:#fff;color:var(--cob)}
+</style>
+<header class="strip">
+<div class="wrap">
+<h1>@@H1@@</h1>
+<p>@@SUB@@</p>
+<div class="modes" role="group" aria-label="Study mode">
+<button id="m-test" aria-pressed="true">Practice test</button>
+<button id="m-cards" aria-pressed="false">Flashcards</button>
+</div>
+</div>
+</header>
+<style>
+.topics{padding:16px 0 6px;border-bottom:1px solid var(--line)}
+.topics .lab{font-size:13px;color:var(--mut);margin:0 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;min-height:40px;font-size:14px;font-weight:500}
+.chips button .n{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--cob);margin-right:6px}
+.chips button[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+.chips button[aria-pressed=true] .n{color:#c7d4ff}
+.chips button.all{font-weight:700}
+.chips .done{color:var(--ok);font-weight:700;margin-left:4px}
+.chips button[aria-pressed=true] .done{color:#bbf7d0}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.chips button{flex:none;scroll-snap-align:start}}
+</style>
+<nav class="topics" aria-label="Topics">
+<div class="wrap">
+<p class="lab">Pick a topic, or mix all @@NT@@ for a mock @@EXAM@@</p>
+<div class="chips" id="chips"></div>
+</div>
+</nav>
+<style>
+main{padding:22px 0 40px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.head h2{font-size:clamp(24px,3.4vw,34px)}
+.head .sub{color:var(--mut);font-size:14px;margin-top:4px}
+.bar{height:8px;background:var(--zone);border-radius:6px;overflow:hidden;margin:0 0 18px}
+.bar i{display:block;height:100%;background:var(--cob);width:0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.q .qn{font-size:13px;color:var(--mut);font-weight:600;margin:0 0 6px}
+.q .qt{font-size:19px;font-weight:600;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 15px;min-height:52px;font-size:16px;display:flex;gap:12px;align-items:flex-start}
+.opts button .k{flex:none;width:26px;height:26px;border-radius:13px;background:var(--zone);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--cob)}
+.opts button:hover:not([disabled]){border-color:var(--cob)}
+.opts button.right{border-color:var(--ok);background:var(--okz)}
+.opts button.wrong{border-color:var(--bad);background:var(--badz)}
+.opts button[disabled]{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px}
+.fb.ok{background:var(--okz)}.fb.no{background:var(--badz)}
+.fb h3{font-size:18px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:0 0 8px}
+.teach{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.teach .tl{font-size:12px;font-weight:700;color:var(--mut);margin:0 0 6px}
+.teach ul{margin:6px 0 0;padding-left:20px}.teach li{margin:0 0 5px;font-size:15px}
+.teach a{color:var(--cob);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;background:var(--cob);color:#fff;border-radius:12px;padding:12px 20px;min-height:46px;font-weight:700}
+.btn.ghost{background:var(--zone);color:var(--ink)}
+.end{text-align:center;padding:28px 18px}
+.end .big{font-family:"Space Grotesk",sans-serif;font-size:64px;font-weight:700;color:var(--cob);line-height:1}
+.miss{text-align:left;margin-top:20px}
+.miss div{border-top:1px solid var(--line);padding:12px 0}
+.miss b{display:block}
+</style>
+<main id="main">
+<div class="wrap">
+<div class="head"><div><h2 id="title">Practice test</h2><div class="sub" id="sub"></div></div><div class="sub" id="score"></div></div>
+<div class="bar"><i id="prog"></i></div>
+<div id="stage"></div>
+</div>
+</main>
+<style>
+.fc{perspective:1200px}
+.fc .card{position:relative;min-height:280px;border-radius:20px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc .card.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc .front{background:var(--cob);color:#fff}
+.fc .back{background:var(--card);border:2px solid var(--cob);transform:rotateY(180deg)}
+.fc .tag{font-size:12px;font-weight:700;opacity:.8;margin-bottom:10px}
+.fc .front .txt{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3.4vw,32px);font-weight:700;line-height:1.15}
+.fc .back .txt{font-size:clamp(17px,2.4vw,21px);line-height:1.45}
+.fc .hint{margin-top:14px;font-size:13px;opacity:.75}
+.tally{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:12px;flex-wrap:wrap}
+.tally b{color:var(--ink)}
+</style>
+<footer style="border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px">
+<div class="wrap">Keys: 1–4 or A–D answer · Enter next · Space flips a flashcard · ← → move between cards. Questions are new practice items built from your lectures and the Exam 1–3 and final practice keys.</div>
+</footer>
+<script>
+const DATA = @@DATA@@;
+const CFG = @@CFG@@;
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const L = "ABCD";
+let S = {mode: "test", topic: 1, i: 0, answers: [], order: null, cardI: 0, flipped: false, known: {}, deck: null, done: {}, tries: {}};
+const topicBy = n => DATA.find(t => t.n === n);
+function shuffle(a, seed) { a = a.slice(); let s = seed || 7; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Every question has up to 5 versions (new numbers, new correct answer). Attempt N on a topic uses version N,
+// and the choices are shuffled differently on every attempt, so a retry tests the method, not your memory.
+const attempt = () => S.tries[S.topic] || 0;
+function build(n, k, at) {
+  const V = topicBy(n).quiz[k].v, vi = at % V.length, ver = V[vi];
+  const order = shuffle(ver.o.map((_, i) => i), (at + 1) * 7919 + n * 131 + k * 17 + 3);
+  return {t: n, k, vi, nv: V.length, q: ver.q, o: order.map(i => ver.o[i]), a: order.indexOf(ver.a), why: ver.why};
+}
+function questions() {
+  if (S.topic === 0) {
+    if (!S.order) { const all = []; DATA.forEach(t => t.quiz.forEach((q, k) => { if (k < CFG.perTopic) all.push([t.n, k]); })); S.order = shuffle(all, Date.now() % 1000 + 1); }
+    return S.order.map(([n, k]) => build(n, k, attempt()));
+  }
+  return topicBy(S.topic).quiz.map((q, k) => build(S.topic, k, attempt()));
+}
+function chips() {
+  const all = `<button class="all" data-t="0" aria-pressed="${S.topic === 0}">Mixed mock ${CFG.exam} (${CFG.mock} Q)</button>`;
+  $("chips").innerHTML = all + DATA.map(t => `<button data-t="${t.n}" aria-pressed="${S.topic === t.n}"><span class="n">${t.n}</span>${t.short}${S.done[t.n] ? `<span class="done">${S.done[t.n]}</span>` : ""}</button>`).join("");
+}
+function setTopic(n) { S.topic = n; S.i = 0; S.answers = []; S.order = null; S.cardI = 0; S.flipped = false; S.deck = null; render(); save(); }
+function teach(t) {
+  return `<div class="teach"><p class="tl">The idea behind it: topic ${t.n}, ${t.title}</p><p style="margin:0">${t.big}</p><ul>${t.rules.map(r => `<li>${r}</li>`).join("")}</ul>${t.learn ? `<p style="margin:10px 0 0"><a href="${t.learn.url}">${t.learn.label}</a></p>` : ""}</div>`;
+}
+function renderTest() {
+  const qs = questions(), n = qs.length;
+  const t = S.topic ? topicBy(S.topic) : null;
+  $("title").textContent = t ? `Topic ${t.n}: ${t.title}` : `Mixed mock ${CFG.exam}`;
+  const nv = Math.max(...qs.map(q => q.nv)), vtxt = nv > 1 ? ` · version ${attempt() % nv + 1} of ${nv}` : "";
+  $("sub").textContent = (t ? `${n} questions · miss one and the topic is explained` : `${CFG.perTopic} questions from every topic, shuffled`) + vtxt;
+  const right = S.answers.filter((a, k) => a === qs[k]?.a).length;
+  $("score").textContent = S.answers.length ? `${right} of ${S.answers.length} right` : "";
+  $("prog").style.width = (S.answers.length / n * 100) + "%";
+  if (S.i >= n) {
+    const pct = Math.round(right / n * 100);
+    if (S.topic) { S.done[S.topic] = pct + "%"; chips(); }
+    const missed = qs.map((q, k) => [q, k]).filter(([q, k]) => S.answers[k] !== q.a);
+    $("stage").innerHTML = `<div class="q end"><div class="big">${right}/${n}</div><p style="font-size:18px;margin:8px 0 0">${pct >= 80 ? "Solid. Move on to the next topic." : pct >= 60 ? "Close. Review the misses below, then retry." : "Worth another pass: read the explanations below."}</p>
+      <div class="row" style="justify-content:center"><button class="btn" id="retry">Retry with new numbers</button>${missed.length ? '<button class="btn ghost" id="retrymiss">Retry only the misses</button>' : ""}${S.topic && S.topic < DATA.length ? `<button class="btn ghost" id="nexttopic">Next topic →</button>` : ""}</div>
+      ${missed.length ? `<div class="miss"><h3 style="font-size:20px">What you missed</h3>${missed.map(([q, k]) => `<div><b>${q.q}</b><span style="color:var(--ok)">Answer: ${q.o[q.a]}</span><p style="margin:4px 0 0;font-size:15px">${q.why}</p>${topicBy(q.t).learn ? `<p style="margin:4px 0 0;font-size:14px"><a style="color:var(--cob)" href="${topicBy(q.t).learn.url}">${topicBy(q.t).learn.short}</a></p>` : ""}</div>`).join("")}</div>` : ""}</div>`;
+    $("retry").onclick = () => { S.tries[S.topic] = attempt() + 1; S.i = 0; S.answers = []; S.order = null; render(); save(); };
+    if ($("retrymiss")) $("retrymiss").onclick = () => { const was = attempt(); S.order = missed.map(([q]) => [q.t, q.k]); S.topic = 0; S.tries[0] = Math.max(was, S.tries[0] || 0) + 1; S.i = 0; S.answers = []; chips(); render(); save(); };
+    if ($("nexttopic")) $("nexttopic").onclick = () => setTopic(S.topic + 1);
+    return;
+  }
+  const q = qs[S.i], ans = S.answers[S.i], tt = topicBy(q.t);
+  const answered = ans !== undefined;
+  let fb = "";
+  if (answered) {
+    const ok = ans === q.a;
+    fb = ok ? `<div class="fb ok" role="status"><h3>Right.</h3><p>${q.why}</p></div>`
+            : `<div class="fb no" role="status"><h3>Not quite. The answer is ${L[q.a]}: ${q.o[q.a]}</h3><p>${q.why}</p>${teach(tt)}</div>`;
+  }
+  $("stage").innerHTML = `<div class="q"><p class="qn">Question ${S.i + 1} of ${n}${S.topic ? "" : ` · topic ${tt.n}: ${tt.short}`}</p><p class="qt">${q.q}</p>
+    <div class="opts">${q.o.map((o, k) => `<button data-k="${k}" ${answered ? "disabled" : ""} class="${answered ? (k === q.a ? "right" : (k === ans ? "wrong" : "")) : ""}"><span class="k">${L[k]}</span><span>${o}</span></button>`).join("")}</div>
+    ${fb}${answered ? `<div class="row"><button class="btn" id="next">${S.i + 1 < n ? "Next question" : "See my score"}</button></div>` : ""}</div>`;
+  document.querySelectorAll(".opts button").forEach(b => b.onclick = () => pick(+b.dataset.k));
+  if ($("next")) { $("next").onclick = next; }
+}
+function pick(k) { if (S.answers[S.i] !== undefined) return; S.answers[S.i] = k; renderTest(); save(); const nb = $("next"); if (nb) nb.focus({preventScroll: true}); }
+function next() { S.i++; renderTest(); save(); window.scrollTo({top: $("main").offsetTop - 10, behavior: "smooth"}); }
+function deck() {
+  if (!S.deck) {
+    if (S.topic === 0) { const all = []; DATA.forEach(t => t.cards.forEach((c, k) => all.push([t.n, k]))); S.deck = shuffle(all, 11); }
+    else S.deck = topicBy(S.topic).cards.map((c, k) => [S.topic, k]);
+  }
+  return S.deck;
+}
+function renderCards() {
+  const d = deck(), n = d.length; if (S.cardI >= n) S.cardI = 0;
+  const [tn, k] = d[S.cardI], t = topicBy(tn), c = t.cards[k];
+  $("title").textContent = S.topic ? `Topic ${t.n} flashcards: ${t.title}` : "All flashcards, shuffled";
+  $("sub").textContent = `Card ${S.cardI + 1} of ${n} · tap the card or press Space to flip`;
+  const keyOf = (a, b) => a + "-" + b;
+  const known = d.filter(([a, b]) => S.known[keyOf(a, b)]).length;
+  $("score").textContent = `${known} of ${n} marked known`;
+  $("prog").style.width = ((S.cardI + 1) / n * 100) + "%";
+  $("stage").innerHTML = `<div class="fc"><div class="card ${S.flipped ? "flip" : ""}" id="card" role="button" tabindex="0" aria-label="Flashcard. ${S.flipped ? "Showing answer" : "Showing prompt"}">
+    <div class="face front"><div class="tag">Topic ${t.n} · ${t.short}</div><div class="txt">${c[0]}</div><div class="hint">Tap to see the answer</div></div>
+    <div class="face back"><div class="tag" style="color:var(--cob)">${c[0]}</div><div class="txt">${c[1]}</div></div></div></div>
+    <div class="row"><button class="btn ghost" id="prev">← Previous</button><button class="btn ghost" id="flip">Flip</button><button class="btn ghost" id="nextc">Next →</button>
+    <button class="btn" id="know">${S.known[keyOf(tn, k)] ? "Known ✓ (undo)" : "I know this"}</button><button class="btn ghost" id="shuf">Shuffle</button><button class="btn ghost" id="learn">Only cards I don't know</button></div>
+    <div class="tally"><span>Known: <b>${known}</b></span><span>Still learning: <b>${n - known}</b></span></div>`;
+  const flip = () => { S.flipped = !S.flipped; $("card").classList.toggle("flip", S.flipped); save(); };
+  $("card").onclick = flip; $("flip").onclick = flip;
+  $("prev").onclick = () => { S.cardI = (S.cardI - 1 + n) % n; S.flipped = false; renderCards(); save(); };
+  $("nextc").onclick = () => { S.cardI = (S.cardI + 1) % n; S.flipped = false; renderCards(); save(); };
+  $("know").onclick = () => { const kk = keyOf(tn, k); S.known[kk] = !S.known[kk]; if (S.known[kk]) { S.cardI = (S.cardI + 1) % n; S.flipped = false; } renderCards(); save(); };
+  $("shuf").onclick = () => { S.deck = shuffle(d, Date.now() % 997 + 1); S.cardI = 0; S.flipped = false; renderCards(); save(); };
+  $("learn").onclick = () => { const rest = d.filter(([a, b]) => !S.known[keyOf(a, b)]); if (rest.length) { S.deck = rest; S.cardI = 0; S.flipped = false; renderCards(); save(); } };
+}
+function render() {
+  chips();
+  $("m-test").setAttribute("aria-pressed", S.mode === "test"); $("m-cards").setAttribute("aria-pressed", S.mode === "cards");
+  if (S.mode === "test") renderTest(); else renderCards();
+}
+function save() { try { window.claude?.hot?.snapshot(() => S); } catch (e) {} try { localStorage.setItem(CFG.store, JSON.stringify({known: S.known, done: S.done, tries: S.tries})); } catch (e) {} }
+$("chips").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) setTopic(+b.dataset.t); });
+$("m-test").onclick = () => { S.mode = "test"; render(); save(); };
+$("m-cards").onclick = () => { S.mode = "cards"; S.flipped = false; render(); save(); };
+document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input,textarea")) return;
+  if (S.mode === "test") {
+    const idx = "1234".indexOf(e.key) >= 0 ? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase());
+    if (idx >= 0 && e.key.length === 1) { const qs = questions(); if (S.i < qs.length && idx < qs[S.i].o.length) pick(idx); }
+    else if (e.key === "Enter" && $("next")) { e.preventDefault(); next(); }
+  } else {
+    if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); $("flip")?.click(); }
+    else if (e.key === "ArrowRight") $("nextc")?.click();
+    else if (e.key === "ArrowLeft") $("prev")?.click();
+  }
+});
+function start(d) {
+  if (d && d.mode) Object.assign(S, d);
+  else { try { const p = JSON.parse(localStorage.getItem(CFG.store) || "{}"); S.known = p.known || {}; S.done = p.done || {}; S.tries = p.tries || {}; } catch (e) {} }
+  render();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
