@@ -35,7 +35,7 @@ def main(course_path, out_dir):
     per = 2 if len(T) >= 10 else 3
     mock = sum(min(per, len(t['quiz'])) for t in T)
     nq, nc = sum(len(t['quiz']) for t in T), sum(len(t['cards']) for t in T)
-    store = re.sub(r'[^a-z0-9]+', '-', f"{c['course']['code']} {c['exam'].get('name', '')} study".lower()).strip('-')
+    store = c.get('store_key') or re.sub(r'[^a-z0-9]+', '-', f"{c['course']['code']} {c['exam'].get('name', '')} study".lower()).strip('-')  # keep an existing page's saved progress
     cfg = {'exam': exam, 'mock': mock, 'perTopic': per, 'store': store}
     title = title_of(c)
     search = (f'Interactive study tool for {c["course"].get("name") or c["course"]["code"]}: a multiple-choice practice test for each of '
