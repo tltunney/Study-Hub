@@ -128,7 +128,11 @@ def main(path, build=None):
             h = open(vp, encoding='utf8').read(); m = re.search(r'var S=(\[.*?\]);\n', h, re.S)
             try: S = json.loads(m.group(1)) if m else None
             except Exception: S = None
-            if S is not None and len(S) != n_v: E.append(f'videos: {len(S)} scenes for {n_v} topics with scripts (rebuild them)')
+            if S is not None:
+                have = {x.get('tn', i + 1) for i, x in enumerate(S)}
+                want = {t['n'] for t in c['topics'] if t.get('video')}
+                if have - want: E.append(f'videos: scenes for topics {sorted(have - want)} that course.json has no script for (rebuild them)')
+                elif want - have: W.append(f'videos cover {len(have)} of {len(want)} topics (a --topics preview?); missing: {sorted(want - have)}')
             for i in range(len(S or [])):
                 if not os.path.exists(os.path.join(build, 'video', 'audio', f's{i}.mp3')): E.append(f'videos: audio/s{i}.mp3 missing')
         hp = os.path.join(build, 'hub', 'index.html')
