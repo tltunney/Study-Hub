@@ -132,6 +132,14 @@ let dls = null;
 (async () => { try { dls = await window.claude?.use?.("downloads"); } catch (e) { dls = null; }
   if (!dls) btns.forEach(b => { b.disabled = true; b.nextElementSibling.textContent = "Downloads aren't available in this view. Open this page on claude.ai to download."; });
 })();
+const all = document.getElementById("dlall");
+if (all) all.addEventListener("click", async () => { const m = document.getElementById("dlallmsg");
+  if (!dls) { m.textContent = "Downloads aren't available in this view."; return; }
+  const list = btns.filter(b => b.closest("section") === all.closest("section")); let n = 0;
+  for (const b of list) { m.textContent = `Saving ${n + 1} of ${list.length}…`;
+    try { const r = await fetch(b.dataset.f); await dls.save({ filename: b.dataset.n, data: await r.blob() }); n++; }
+    catch (e) { if (e && e.code === "declined") { m.textContent = `Stopped after ${n}.`; return; } } }
+  m.textContent = `Saved ${n} of ${list.length}.`; });
 btns.forEach(b => b.addEventListener("click", async () => {
   const msg = b.nextElementSibling;
   if (!dls) { msg.textContent = "Downloads aren't available in this view."; return; }

@@ -12,7 +12,15 @@ if '--offset' in sys.argv: args.remove(str(off))
 lines_f,out,cues_f=args[:3]
 M=os.environ.get('TTS_DIR',os.path.expanduser('~/tts'))
 k=Kokoro(f'{M}/kokoro-v1.0.onnx',f'{M}/voices-v1.0.bin')
-V={'A':('af_heart',1.0,'en-us'),'B':('am_michael',0.99,'en-us'),'N':('bf_emma',0.97,'en-gb')}
+# Voices: N = the professor, A = Maya, B = Leo. Defaults are Kokoro's best-rated voices; a course can pick any
+# voice in voices-v1.0.bin (list them: python3 -I voices.py) via course.json "voices": {"N": ["af_heart", 0.96, "en-us"]}.
+V={'N':('af_heart',0.96,'en-us'),'A':('af_bella',1.02,'en-us'),'B':('am_michael',0.99,'en-us')}
+try: V.update({k:tuple(v) for k,v in json.loads(os.environ.get('VOICES') or '{}').items()})
+except Exception as e: print('ignoring VOICES:',e)
+# Finishing: a small room, gentle compression, a faint room tone and loudness matching, so it sounds recorded.
+FINISH=('[0:a]highpass=f=70,equalizer=f=3200:t=q:w=1.2:g=1.5,acompressor=threshold=-21dB:ratio=2.2:attack=6:release=140,'
+        'aecho=0.85:0.5:23|41:0.05|0.035[v];anoisesrc=color=pink:amplitude=0.0016:sample_rate=24000[n];'
+        '[v][n]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-17:TP=-1.5:LRA=9[o]')
 os.makedirs(out,exist_ok=True); SR=24000; rng=random.Random(7)
 def trim(a,thr=0.012,keep=0.03):
     idx=np.where(np.abs(a)>thr)[0]
@@ -50,7 +58,8 @@ for si,sc in enumerate(lines):
         prev_q=text.rstrip().endswith('?')
     parts.append(sil(0.5)); t+=0.5
     wav=f'{out}/s{si+off}.wav'; sf.write(wav,np.concatenate(parts),SR)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',wav,'-ac','1','-ar','24000','-b:a','48k',f'{out}/s{si+off}.mp3'],check=True)
+    r=subprocess.run(['ffmpeg','-y','-loglevel','error','-i',wav,'-filter_complex',FINISH,'-map','[o]','-ac','1','-ar','24000','-b:a','56k',f'{out}/s{si+off}.mp3'])
+    if r.returncode: subprocess.run(['ffmpeg','-y','-loglevel','error','-i',wav,'-ac','1','-ar','24000','-b:a','56k',f'{out}/s{si+off}.mp3'],check=True)
     os.remove(wav); cues.append(sc_cues); print('scene',si+off,round(t,1),'s',flush=True)
     json.dump(cues,open(cues_f,'w'))   # written after every scene so partial builds are possible
 print('done')

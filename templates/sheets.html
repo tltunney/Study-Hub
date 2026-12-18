@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="claude:search" content="@@SEARCH@@">
+<style>
+:root{color-scheme:light dark;--around:light-dark(#d4d4d8,#3f3f46);--ink:#14161c;--mut:#566072;--line:#dde2ea;--blue:#1240e0;--green:#15803d;--red:#b42318;--zone:#eef2ff}
+:root[data-theme=light]{color-scheme:light;--around:#d4d4d8}:root[data-theme=dark]{color-scheme:dark;--around:#3f3f46}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--around);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px;flex-wrap:wrap;z-index:5}
+.bar button,.bar select{font:600 15px system-ui,sans-serif;min-height:44px;border-radius:999px;border:0;padding:0 18px;cursor:pointer}
+.bar .nav{background:#ffffff;color:#14161c;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.bar .next{background:#1240e0;color:#fff;font-size:16px;padding:0 26px;box-shadow:0 2px 8px rgba(18,64,224,.45)}
+.bar select{background:#ffffff;color:#14161c;max-width:min(60vw,360px);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.bar button:focus-visible,.bar select:focus-visible,.sheet [data-more]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.stage{position:fixed;inset:0 0 68px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.holder{transform-origin:center center}
+.sheet{width:816px;height:1056px;background:#fff;color:var(--ink);box-shadow:0 6px 28px rgba(0,0,0,.35);position:relative;overflow:hidden;display:none}
+.sheet.on{display:block}
+.in{padding:34px 40px 30px;transform-origin:top left}
+.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:3px solid var(--blue);padding-bottom:10px;margin-bottom:12px}
+.hd .k{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:0}
+.hd h1{margin:2px 0 0;font-size:30px;line-height:1.08}
+.hd .n{font:800 54px/1 system-ui,sans-serif;color:var(--blue)}
+.big{font-size:16.5px;font-style:italic;background:var(--zone);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:14px}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;position:relative}
+.box h2{margin:0 0 6px;font-size:13px;color:var(--blue);display:flex;justify-content:space-between;align-items:center}
+.box h2 .more{font-size:11.5px;color:var(--mut);font-weight:600}
+.box[data-more]{cursor:pointer}.box[data-more]:hover{border-color:var(--blue);background:#f8faff}
+.box ul,.box ol{margin:0;padding-left:18px}.box li{margin:2px 0}
+.fig img{width:100%;height:auto;display:block}.fig p{margin:4px 0 0;font-size:12px;color:var(--mut)}
+.f{font-weight:700;margin:2px 0}
+.ex .ans{margin-top:6px;font-weight:700;color:var(--green)}
+.trap li{color:#7a1d14}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.drawer.on{display:flex}
+.dbox{background:#fff;color:#14161c;max-width:680px;width:100%;max-height:86vh;overflow:auto;border-radius:14px;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.dbox h3{margin:0 0 8px;font-size:20px}.dbox .x{float:right;min-height:40px;border:0;background:#eef2ff;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer}
+.dbox li{margin:4px 0}.dbox .card{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}.dbox .card b{display:block}
+.dbox a{color:var(--blue);font-weight:700}
+@media print{
+  @page{size:letter;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  .bar,.drawer{display:none!important}
+  .stage{position:static;display:block}
+  .holder{transform:none!important}
+  .sheet{display:block!important;box-shadow:none;page-break-after:always;break-after:page}
+  .box h2 .more{display:none}
+}
+</style>
+<div class="stage" id="stage"><div class="holder" id="holder"></div></div>
+<nav class="bar" aria-label="Infographic pages">
+  <button class="nav" id="prev">← Previous</button>
+  <select id="pick" aria-label="Choose a topic"></select>
+  <button class="next" id="next">Next infographic →</button>
+</nav>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"><div class="dbox" id="dbox"></div></div>
+<script>
+const DATA = @@DATA@@;
+const CFG = @@CFG@@;
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s);   // fields are authored in course.json (trusted, may hold simple inline HTML)
+const sheet = (t, i) => `<article class="sheet" id="s${i}" aria-label="Topic ${t.n}: ${t.plain}"><div class="in">
+  <div class="hd"><div><div class="k">${t.kicker}</div><h1>${t.title}</h1></div><div class="n">${t.n}</div></div>
+  <p class="big">${t.big}</p>
+  <div class="cols"><div>
+    ${t.figures.map(f => `<div class="box fig"><img src="${f.src}" alt="${f.alt}"><p>${f.caption}</p></div>`).join("")}
+    <div class="box" data-more="rules" tabindex="0" role="button"><h2>Key rules <span class="more">Read more</span></h2><ul>${t.rules.map(r => `<li>${r}</li>`).join("")}</ul></div>
+    ${t.formulas.length ? `<div class="box" data-more="formulas" tabindex="0" role="button"><h2>Formulas <span class="more">Read more</span></h2>${t.formulas.map(f => `<p class="f">${f}</p>`).join("")}</div>` : ""}
+  </div><div>
+    ${t.ex ? `<div class="box ex" data-more="example" tabindex="0" role="button"><h2>Worked example: ${t.ex.title} <span class="more">Every step</span></h2><p style="margin:0 0 4px">${t.ex.setup}</p><ol>${t.ex.steps.slice(0, 5).map(s => `<li>${s}</li>`).join("")}${t.ex.steps.length > 5 ? "<li>…</li>" : ""}</ol><p class="ans">${t.ex.answer}</p></div>` : ""}
+    <div class="box trap" data-more="traps" tabindex="0" role="button"><h2>Exam traps <span class="more">Read more</span></h2><ul>${t.traps.map(x => `<li>${x}</li>`).join("")}</ul></div>
+    ${t.exam.length ? `<div class="box" data-more="exam" tabindex="0" role="button"><h2>On the exam <span class="more">Practice it</span></h2><ul>${t.exam.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}
+  </div></div></div></article>`;
+$("holder").innerHTML = DATA.map(sheet).join("");
+$("pick").innerHTML = DATA.map((t, i) => `<option value="${i}">${t.n}. ${t.plain}</option>`).join("");
+// shrink a sheet's text until it fits one page (on screen and in print)
+function fit(el) { const inn = el.querySelector(".in"); let s = 1; inn.style.transform = ""; inn.style.width = "";
+  const was = el.style.display; el.style.display = "block";
+  while (inn.scrollHeight * s > 1056 && s > .6) { s -= .02; inn.style.transform = `scale(${s})`; inn.style.width = (100 / s) + "%"; }
+  el.style.display = was; }
+const fitAll = () => document.querySelectorAll(".sheet").forEach(fit);
+fitAll(); addEventListener("load", fitAll);   // again once the graphs have loaded and taken their height
+document.querySelectorAll(".sheet img").forEach(im => im.complete || im.addEventListener("load", () => fit(im.closest(".sheet"))));
+window.__fitAll = fitAll;
+let cur = 0;
+function scale() { const st = $("stage"), k = Math.min(st.clientWidth / 840, st.clientHeight / 1080); $("holder").style.transform = `scale(${k})`; }
+function show(i) { cur = (i + DATA.length) % DATA.length; document.querySelectorAll(".sheet").forEach((s, k) => s.classList.toggle("on", k === cur));
+  $("pick").value = cur; const h = "#topic-" + DATA[cur].n; if (location.hash !== h) try { history.replaceState(null, "", h); } catch (e) {}
+  try { window.claude?.hot?.snapshot(() => ({cur})); } catch (e) {} }
+$("prev").onclick = () => show(cur - 1); $("next").onclick = () => show(cur + 1); $("pick").onchange = e => show(+e.target.value);
+addEventListener("keydown", e => { if ($("drawer").classList.contains("on")) { if (e.key === "Escape") close(); return; }
+  if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+addEventListener("resize", scale); new ResizeObserver(scale).observe($("stage"));
+const fromHash = () => { const m = /^#topic-(\d+)$/.exec(location.hash); const i = m ? DATA.findIndex(t => t.n === +m[1]) : -1; return i; };
+addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0 && i !== cur) show(i); });
+// read more
+function more(kind) { const t = DATA[cur]; let h = "";
+  if (kind === "rules") h = `<h3>Key rules: ${t.plain}</h3><ul>${t.rules.map(r => `<li>${r}</li>`).join("")}</ul>${t.cards.length ? `<h3 style="margin-top:14px;font-size:16px">Check yourself</h3>${t.cards.map(c => `<details class="card"><summary><b>${c[0]}</b></summary>${c[1]}</details>`).join("")}` : ""}`;
+  if (kind === "formulas") h = `<h3>Formulas: ${t.plain}</h3>${t.formulas.map(f => `<p class="f">${f}</p>`).join("")}${t.where.length ? `<h3 style="margin-top:14px;font-size:16px">What the symbols mean</h3><ul>${t.where.map(([s, m]) => `<li><b>${s}</b>: ${m}</li>`).join("")}</ul>` : ""}`;
+  if (kind === "example") h = `<h3>Worked example: ${t.ex.title}</h3><p>${t.ex.setup}</p><ol>${t.ex.steps.map(s => `<li>${s}</li>`).join("")}</ol><p style="font-weight:700;color:#15803d">${t.ex.answer}</p>`;
+  if (kind === "traps") h = `<h3>Exam traps: ${t.plain}</h3><ul>${t.traps.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  if (kind === "exam") h = `<h3>On the exam: ${t.plain}</h3><ul>${t.exam.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const links = [CFG.video ? `<a href="${CFG.video}#topic-${t.n}">Watch the topic ${t.n} video</a>` : "", CFG.study ? `<a href="${CFG.study}">Practice topic ${t.n}</a>` : ""].filter(Boolean).join(" · ");
+  $("dbox").innerHTML = `<button class="x" id="dx">Close</button>${h}${links ? `<p style="margin-top:14px">${links}</p>` : ""}`;
+  $("dbox").querySelector("h3").id = "dtitle"; $("drawer").classList.add("on"); $("dx").onclick = close; $("dx").focus(); }
+function close() { $("drawer").classList.remove("on"); }
+$("drawer").onclick = e => { if (e.target.id === "drawer") close(); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (b) more(b.dataset.more); });
+document.addEventListener("keydown", e => { const b = e.target.closest && e.target.closest("[data-more]"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); more(b.dataset.more); } });
+const start = d => { const i = fromHash(); show(i >= 0 ? i : (d && d.cur) || 0); scale(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

@@ -7,8 +7,10 @@ from questions import expand
 
 SAY_MAX = {'N': 18, 'A': 20, 'B': 20}
 BOARD_LINES, BOARD_CHARS, BOARD_HARD = 7, 31, 36  # rough; qa_video.js measures the real pixels
-OPTS = {'b', 'ba', 'say', 'emo', 'act', 'rb', 'card', 'cam', 'bars', 'big'}
-CAMS = {'wide', 'board', 'screen', 'props', 'prof', 'maya', 'leo'}
+OPTS = {'b', 'ba', 'say', 'emo', 'act', 'rb', 'card', 'cam', 'bars', 'big', 'plot', 'show', 'space'}
+CAMS = {'wide', 'board', 'screen', 'props', 'plot', 'space', 'prof', 'maya', 'leo'}
+import json as _json
+MODELS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'video_kit', 'assets', 'manifest.json')))
 EMO = {'idea', '?', '!', 'sparkle', 'sweat'}
 ACT = {'wave', 'point', 'jump', 'shake', 'bow', 'slump', 'puff'}
 RB = {'big', 'rules', 'ex', 'trap'}
@@ -79,6 +81,18 @@ def main(path):
                 bs = o['bars']
                 if not (isinstance(bs, list) and 1 <= len(bs) <= 5 and all(isinstance(x, list) and len(x) in (2, 3) and isinstance(x[1], (int, float)) for x in bs)):
                     E(f'{L}: bars must be 1–5 items of [label, number] or [label, number, "shown text"]')
+            if o.get('plot'):
+                pl = o['plot']
+                if not (isinstance(pl.get('x'), list) and isinstance(pl.get('y'), list)): E(f'{L}: plot needs x and y as [min, max, label]')
+                for cv in pl.get('curves', []):
+                    if 'f' in cv:
+                        try:
+                            from questions import ev
+                            ev(cv['f'], {'x': pl['x'][0], **pl.get('vars', {})})
+                        except Exception as ex: E(f'{L}: plot curve f "{cv["f"]}": {ex}')
+                    elif not cv.get('pts'): E(f'{L}: a plot curve needs f (a formula in x) or pts')
+            for it in (o.get('show') or []):
+                if it.get('m') not in MODELS: E(f'{L}: unknown model "{it.get("m")}" (models: {", ".join(sorted(MODELS))})')
             if o.get('big') and len(o['big']) > 18: E(f'{L}: big "{o["big"]}" is over 18 characters')
             if o.get('rb'):
                 if o['rb'] not in RB: E(f'{L}: rb must be one of {sorted(RB)}')

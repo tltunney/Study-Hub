@@ -15,6 +15,8 @@ OUT_DIR ends up holding exactly the files to publish: index.html, audio/*.mp3, f
 import hashlib, html as H, json, os, re, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import load, strip, esc, title_of, part_label, link, fig_path, KIT, die
+from questions import ev
+import base64
 
 RB = {'big': 'Big idea', 'rules': 'Key rules', 'ex': 'Worked example', 'trap': 'Exam traps'}
 WHO = {'N': 'prof', 'A': 'maya', 'B': 'leo'}
@@ -100,14 +102,42 @@ def episode(c):
     js.append('var S=' + json.dumps(S, ensure_ascii=False) + ';')
     return '\n'.join(js) + '\n', S, LINES
 
-CAMS = {'wide', 'board', 'screen', 'props', 'prof', 'maya', 'leo'}
+CAMS = {'wide', 'board', 'screen', 'props', 'plot', 'space', 'prof', 'maya', 'leo'}
+
+def plot_points(p):
+    """Turn curve formulas into points (in x), so the page never evaluates code."""
+    out = dict(p); X = p.get('x', [0, 1, '']); Y = p.get('y', [0, 1, ''])
+    curves = []
+    for cv in p.get('curves', []):
+        cv = dict(cv)
+        if 'f' in cv:
+            lo, hi = cv.get('from', X[0]), cv.get('to', X[1]); pts = []
+            for i in range(41):
+                x = lo + (hi - lo) * i / 40
+                y = ev(cv['f'], {'x': x, **p.get('vars', {})})
+                if Y[0] - 1e-9 <= y <= Y[1] + 1e-9: pts.append([round(x, 4), round(y, 4)])
+            cv['pts'] = pts; cv.pop('f')
+        curves.append(cv)
+    out['curves'] = curves; out.pop('vars', None)
+    return out
+
+def envelope(mp3):
+    """Loudness 25 times a second (0–255) for lip-sync."""
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp3, '-f', 's16le', '-ac', '1', '-ar', '8000', '-'], capture_output=True, check=True).stdout
+    import numpy as np
+    a = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    n = len(a) // 320
+    if not n: return ''
+    rms = np.sqrt((a[:n * 320].reshape(n, 320) ** 2).mean(axis=1))
+    v = np.clip(rms / (np.percentile(rms, 95) + 1e-6), 0, 1)
+    return base64.b64encode((v * 255).astype(np.uint8).tobytes()).decode()
 
 def episode3d(c):
     """Beats for the 3D stage: who speaks, whiteboard lines, wall-screen figure, camera, gestures, 3D bars and pop-up text."""
     S, LINES = [], []
     for t in [t for t in c['topics'] if t.get('video')]:
         n, sc = t['n'], [l if len(l) == 3 else [l[0], l[1], {}] for l in t['video']]
-        board, beats, at, recent, ex_seen, bars_on = [], [], {'big': 0}, [], False, False
+        board, beats, at, recent, ex_seen, bars_on, in_space = [], [], {'big': 0}, [], False, False, False
         nfig = len(t['figures'][:2])
         for k, (spk, text, o) in enumerate(sc):
             actor = WHO[spk]
@@ -125,6 +155,20 @@ def episode3d(c):
             if first_ex:
                 ex_seen = True
                 if nfig > 1: b['screen'] = 1
+            # classroom → void space: on by default for the worked example, back for the traps (override with "space")
+            if 'space' in o: want = bool(o['space'])
+            elif o.get('rb') == 'ex' and c.get('void', True): want = True
+            elif o.get('rb') in ('trap', 'big', 'rules'): want = False
+            else: want = in_space
+            if want != in_space:
+                b['space'] = want; in_space = want
+                if not want:   # leaving the void: its graph, models and chart go with it
+                    for k_ in ('plot', 'show', 'bars'):
+                        if k_ not in o: b[k_] = None
+                    bars_on = False
+                if not o.get('cam'): o = dict(o, cam='space' if want else 'wide')
+            if 'plot' in o: b['plot'] = plot_points(o['plot']) if o['plot'] else None
+            if 'show' in o: b['show'] = o['show']
             if 'bars' in o:
                 b['bars'] = o['bars']; bars_on = bool(o['bars'])
             elif 'b' in o and bars_on:
@@ -132,7 +176,8 @@ def episode3d(c):
             if o.get('big'): b['big'] = o['big']
             if o.get('cam') in CAMS: cam = o['cam']
             elif k == 0: cam = 'wide'
-            elif o.get('bars') or o.get('big'): cam = 'props'
+            elif o.get('plot'): cam = 'plot'
+            elif o.get('bars') or o.get('big') or o.get('show'): cam = 'props'
             elif changed: cam = 'board'
             elif first_ex and nfig: cam = 'screen'
             elif len(recent) >= 3 and all(r not in ('wide',) for r in recent[-3:]) and k % 4 == 0: cam = 'wide'
@@ -171,7 +216,7 @@ def scene_meta(c, t, sc, at, anim):
     return {'tn': n, 'ch': ch, 'title': t['title'], 'nav': f"{n} · {t['nav']}", 'lines': [[s, x] for s, x, _ in sc],
             'cards': cards, 'art': art, 'anim': anim}
 
-def voices(LINES, work, jobs, force, silent):
+def voices(LINES, work, jobs, force, silent, vconf=None):
     cache = os.path.join(work, 'tts_cache'); os.makedirs(cache, exist_ok=True)
     if silent:
         cues = [[[i * 3 + 0.4, i * 3 + 3.2] for i in range(len(sc))] for sc in LINES]
@@ -183,7 +228,8 @@ def voices(LINES, work, jobs, force, silent):
                                 '-t', str(len(sc) * 3 + 1), '-b:a', '24k', f], check=True)
             files.append(f)
         return files, cues
-    keys = [hashlib.sha1(json.dumps(sc, ensure_ascii=False).encode()).hexdigest()[:16] for sc in LINES]
+    tag = json.dumps(vconf or {}, sort_keys=True) + '|v2'  # voices + audio finishing are part of the cache key
+    keys = [hashlib.sha1((json.dumps(sc, ensure_ascii=False) + tag).encode()).hexdigest()[:16] for sc in LINES]
     todo = [i for i, k in enumerate(keys) if i in force or not (os.path.exists(f'{cache}/{k}.mp3') and os.path.exists(f'{cache}/{k}.json'))]
     tts = os.environ.get('TTS_DIR', os.path.expanduser('~/tts'))
     if todo and not os.path.exists(os.path.join(tts, 'kokoro-v1.0.onnx')):
@@ -197,8 +243,9 @@ def voices(LINES, work, jobs, force, silent):
             d = os.path.join(work, f'job{j}'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
             json.dump([LINES[i] for i in ch], open(f'{d}/lines.json', 'w'), ensure_ascii=False)
             log = open(f'{d}/log.txt', 'w')
+            envv = dict(os.environ, VOICES=json.dumps(vconf or {}))
             procs.append((subprocess.Popen([sys.executable, '-I', os.path.join(KIT, 'synth.py'), f'{d}/lines.json', f'{d}/audio', f'{d}/cues.json'],
-                                           stdout=log, stderr=subprocess.STDOUT), d, ch))
+                                           stdout=log, stderr=subprocess.STDOUT, env=envv), d, ch))
         t0 = time.time()
         for p, d, ch in procs:
             if p.wait() != 0: die(f'voice job failed; see {d}/log.txt')
@@ -227,25 +274,38 @@ def main():
     work = out.rstrip('/') + '_work'; os.makedirs(work, exist_ok=True)
     if style == '3d':
         S3, LINES = episode3d(c)
-        S = [scene_meta(c, x['t'], x['sc'], x['at'], {'screens': x['screens'], 'beats': x['beats']}) for x in S3]
-        ep = 'var S=' + json.dumps(S, ensure_ascii=False) + ';\n'
+        MAN = json.load(open(os.path.join(KIT, 'assets', 'manifest.json')))
+        used = sorted({it['m'] for x in S3 for _, bt in x['beats'] for it in (bt.get('show') or [])})
+        for m in used:
+            if m not in MAN: die(f'unknown model "{m}" (see scripts/video_kit/assets/manifest.json)')
+        S = [scene_meta(c, x['t'], x['sc'], x['at'], {'screens': x['screens'], 'beats': x['beats'], 'assets': 'assets/',
+                                                       'models': {m: MAN[m] for m in used}}) for x in S3]
+        ep = None  # written after the voices, with lip-sync data
     else:
         ep, S, LINES = episode(c)
     if not S: die('no topic has a video script')
-    with open(f'{work}/EPISODE.js', 'w', encoding='utf8') as f: f.write(ep)
+    if ep is not None:
+        with open(f'{work}/EPISODE.js', 'w', encoding='utf8') as f: f.write(ep)
     if style == '2d':
         r = subprocess.run(['node', os.path.join(KIT, 'check.js'), f'{work}/EPISODE.js'], capture_output=True, text=True)
         if r.returncode != 0 or not re.search(r'errors 0\b', r.stdout):
             die('episode check failed:\n' + r.stdout + r.stderr)
     force = {i for i, s in enumerate(S) if s['tn'] in only}
-    audio, cues = voices(LINES, work, jobs, force, silent)
+    audio, cues = voices(LINES, work, jobs, force, silent, c.get('voices'))
+    if style == '3d':
+        for i, sc_ in enumerate(S):
+            if not silent:
+                ef = audio[i][:-4] + '.env'
+                if not os.path.exists(ef): open(ef, 'w').write(envelope(audio[i]))
+                sc_['anim']['env'] = open(ef).read()
+        ep = 'var S=' + json.dumps(S, ensure_ascii=False) + ';\n'
     # assemble
     shutil.rmtree(out, ignore_errors=True); os.makedirs(f'{out}/audio'); os.makedirs(f'{out}/fig')
     tpl = open(os.path.join(KIT, 'player.html'), encoding='utf8').read()
     eng = open(os.path.join(KIT, 'engine3d.js' if style == '3d' else 'engine.js'), encoding='utf8').read()
     if style == '3d':
         i = tpl.rfind('<script>', 0, tpl.index('@@ANIM@@'))
-        tpl = tpl[:i] + '<script src="vendor/three.min.js"></script>\n' + tpl[i:]
+        tpl = tpl[:i] + '<script src="vendor/three.min.js"></script>\n<script src="vendor/gltf-loader.js"></script>\n' + tpl[i:]
         if 'vendor/three.min.js' not in tpl: die('could not add three.js to the player')
     names = {'hub': 'Study hub', 'study': 'Practice tests &amp; flashcards', 'infographics': 'Topic infographics', 'doc': 'Practice problems explained'}
     links = ''.join(f'<a href="{esc(link(c, k))}">{v}</a>' for k, v in names.items() if link(c, k))
@@ -264,7 +324,16 @@ def main():
     with open(f'{out}/index.html', 'w', encoding='utf8') as f: f.write(tpl)
     for i, src in enumerate(audio): shutil.copy(src, f'{out}/audio/s{i}.mp3')
     if style == '3d':
-        os.makedirs(f'{out}/vendor'); shutil.copy(os.path.join(KIT, 'vendor', 'three.min.js'), f'{out}/vendor/three.min.js')
+        os.makedirs(f'{out}/vendor')
+        for f in ('three.min.js', 'gltf-loader.js'): shutil.copy(os.path.join(KIT, 'vendor', f), f'{out}/vendor/{f}')
+        packs = set()
+        for sc_ in S:
+            for m, spec in sc_['anim'].get('models', {}).items():
+                dst = f'{out}/assets/{spec["file"]}'; os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy(os.path.join(KIT, 'assets', spec['file']), dst); packs.add(spec['file'].split('/')[0])
+        for pk in packs:
+            tex = os.path.join(KIT, 'assets', pk, 'Textures')
+            if os.path.isdir(tex): shutil.copytree(tex, f'{out}/assets/{pk}/Textures', dirs_exist_ok=True)
     for t in c['topics']:
         for f in t['figures'][:2]:
             shutil.copy(fig_path(c, f), f'{out}/fig/{os.path.basename(f["file"])}')

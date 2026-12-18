@@ -18,7 +18,9 @@ Full example: `examples/qamo-2010-final/course.json`.
   "parts": {"1": "Foundations", "2": "Firms & strategy"},   // topic groups (optional)
   "speak": {"QAMO 2010": "Q A M O twenty-ten"},             // how the voice should say names/codes
   "source_note": "Questions are practice items written from your lectures and practice keys.",
-  "links": {"study": "", "video": "", "infographics": "", "doc": "", "hub": ""},   // fill as artifacts get made
+  "links": {"study": "", "video": "", "sheets": "", "infographics": "", "doc": "", "hub": ""},   // fill as artifacts get made
+  "voices": {"N": ["af_heart", 0.96, "en-us"]},             // optional: narration voices (see video-scripts.md)
+  "void": true,                                             // optional: false keeps the videos in the classroom
   "downloads": [{"label": "Annotated practice exam", "kind": "PDF · 13 pages", "file": "files/x.pdf",
                  "name": "Final Practice Annotated.pdf", "blurb": "…"},
                 {"label": "Review slides", "kind": "PowerPoint", "url": "/_blob/…", "name": "Review.pptx", "blurb": "…"}],
@@ -70,6 +72,11 @@ and refuses the build if a check fails or two choices come out the same.
    "answer": "-b*p/q0",
    "wrong": ["-b", "-b*p/a", "-q0/(b*p)"],
    "why": "Q = {a} − {b} × {p} = {q0}. ε = −{b} × {p}/{q0} = {ans}.",
+   "formula": "ε = (ΔQ ÷ ΔP) × P ÷ Q",
+   "where": [["ε", "price elasticity of demand"], ["ΔQ ÷ ΔP", "the slope: −b"], ["P, Q", "price and quantity at this point"]],
+   "steps": [["Q = {a} − {b} × {p} = {q0}", "quantity at P = ${p}"], ["ΔQ ÷ ΔP = −{b}", "the slope"],
+             ["ε = −{b} × {p}/{q0} = {ans}", "multiply the slope by P/Q"]],
+   "wrong_why": ["That is the slope alone: multiply by P/Q.", "That divides by {a}, not by Q at this price.", "That flips the ratio."],
    "check": ["q0 > 0"]},
   {"flip": true,
    "q": "Demand: Q = {a} − {b}P. At what price is demand unit elastic (ε = −1)?",
@@ -80,6 +87,10 @@ and refuses the build if a check fails or two choices come out the same.
 ```
 
 - `{name}` in `q`/`why` is a parameter or `calc` value; `{ans}` is the formatted right answer.
+- `formula` + `where` show under the question before it's answered, so the student knows what goes where.
+- `steps` drive the wrong-answer explainer: descending lines, one part of the equation each, equals signs lined
+  up, each with what it does underneath; `wrong_why` opens it by naming the mistake behind the choice picked.
+  Working values keep 4 decimals so every line's arithmetic checks out (verify.py recomputes them).
 - `opt` shapes how a choice reads (`"${}"`, `"{} units"`); `dp` fixes decimals; dollar choices show cents.
 - Wrong-choice formulas should be real mistakes (slope alone, sign error, wrong point, inverted ratio).
 - Give 5 parameter sets in total; with two forms they alternate (forward, reverse, forward, …).

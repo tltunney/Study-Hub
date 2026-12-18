@@ -15,12 +15,19 @@ A quiz item in course.json takes one of three forms:
       "check":  ["q0 > 0", "p < a/b"]             # must hold for every parameter set
    }}
    Every version's answer is computed, never typed, and every option set is checked.
+   "formula": "Q = a − bP"                                          # the blank equation, shown under the question
+   "where": [["Q", "quantity demanded"], ["P", "price"], ["a", "quantity when the price is 0"]]   # what to plug in
+   "steps": [["Q = {a} − {b} × {p}", "plug the price into demand"], ["Q = {ans}", "the quantity demanded"]]
+            # the wrong-answer explainer shows these as descending steps: [math, what this line does]
+   "wrong_why": ["what the 1st wrong formula got wrong", ...]     # one note per entry in "wrong"
    "gen" may also be a LIST of forms, e.g. forward (find Q from P) and reverse (find P from Q, with
    "flip": true); their versions alternate, so retries switch between directions.
 
 2. Hand-written versions (concept questions): {"v": [{"q", "o", "a", "why"}, ... up to 5]}
    Each version should be a different scenario with its own correct answer (not a reworded copy),
-   and at least 2 of the 5 must ask the opposite side, marked "flip": true: "which is inelastic?"
+   Optional per version: "wrong_why": {"1": "why choice 1 is wrong", ...} (keys are option indexes) and
+   "steps": [...] for the wrong-answer explainer.
+   At least 2 of the 5 must ask the opposite side, marked "flip": true: "which is inelastic?"
    instead of "which is elastic?", a price cut instead of a rise, "follows" instead of "violates".
 
 3. A single question: {"q", "o", "a", "why"}: allowed, but it repeats on every retry.
@@ -56,11 +63,11 @@ def ev(expr, env):
         raise ValueError(f'not allowed in an expression: {ast.dump(n)[:60]}')
     return go(ast.parse(str(expr), mode='eval'))
 
-def num(x, dp=None):
+def num(x, dp=None, fine=False):
     if isinstance(x, bool): return str(x)
     if dp is not None: t = f'{x:,.{dp}f}'
     elif abs(x - round(x)) < 1e-9: t = f'{int(round(x)):,}'
-    else: t = f'{x:,.2f}'.rstrip('0').rstrip('.')
+    else: t = f'{x:,.{4 if fine else 2}f}'.rstrip('0').rstrip('.')   # working steps keep their precision
     return '−' + t[1:] if t.startswith('-') else t   # a real minus sign
 
 def fill(text, env, dp=None):
@@ -68,7 +75,7 @@ def fill(text, env, dp=None):
         k = m.group(1)
         if k not in env: raise ValueError(f'"{{{k}}}" has no value')
         v = env[k]
-        return v if isinstance(v, str) else num(v, dp if k == 'ans' else None)
+        return v if isinstance(v, str) else num(v, dp if k == 'ans' else None, fine=k != 'ans')
     return re.sub(r'\{([A-Za-z_]\w*)\}', rep, text)
 
 def expand(item, where='question'):
@@ -86,7 +93,11 @@ def expand(item, where='question'):
         if len(specs) == 1: notes.append(f'{where}: number question has no reverse form (e.g. solve for P given Q)')
         keys = [v['q'] + '|' + '|'.join(v['o']) for v in vers]
         if len(set(keys)) != len(keys): probs.append(f'{where}: two versions are identical')
-        return [{k: v[k] for k in ('q', 'o', 'a', 'why')} for v in vers], probs, notes
+        if any(not v.get('steps') for v in vers): notes.append(f'{where}: no "steps" (the wrong-answer explainer will show only the explanation)')
+        if any(not any(v.get('notes', [])) for v in vers): notes.append(f'{where}: no "wrong_why" (the explainer can\'t say what each wrong choice got wrong)')
+        if any(not v.get('formula') for v in vers): notes.append(f'{where}: no "formula" (the blank equation shown under the question)')
+        elif any(not v.get('where') for v in vers): notes.append(f'{where}: no "where" (what each symbol in the formula means)')
+        return [{k: v[k] for k in ('q', 'o', 'a', 'why', 'notes', 'steps', 'formula', 'where') if k in v} for v in vers], probs, notes
     vers = item['v'] if 'v' in item else [item]
     if len(vers) > 1 and sum(1 for v in vers if v.get('flip')) < 2:
         notes.append(f'{where}: fewer than 2 versions ask the opposite side ("flip": true)')
@@ -114,7 +125,14 @@ def gen_versions(g, where):
                 env['ans'] = show(ans)
                 order = sorted(range(len(opts)), key=lambda k: (wrong + [ans])[k - 1] if k else ans)  # numeric order
                 o = [opts[k] for k in order]
-                vers.append({'q': fill(g['q'], env), 'o': o, 'a': order.index(0), 'why': fill(g['why'], env)})
+                ww = g.get('wrong_why', [])
+                notes_all = [''] + [fill(ww[i], env) if i < len(ww) else '' for i in range(len(wrong))]
+                v = {'q': fill(g['q'], env), 'o': o, 'a': order.index(0), 'why': fill(g['why'], env),
+                     'notes': [notes_all[k] for k in order]}
+                if g.get('steps'): v['steps'] = [[fill(x[0], env), fill(x[1], env)] if isinstance(x, list) else fill(x, env) for x in g['steps']]
+                if g.get('formula'): v['formula'] = g['formula']   # the blank equation, shown before answering
+                if g.get('where'): v['where'] = g['where']       # what each symbol means: [["Q", "quantity demanded"], ...]
+                vers.append(v)
             except Exception as e:
                 probs.append(f'{W}: {e}')
         return vers, probs
@@ -128,7 +146,16 @@ def check_written(vers, where, probs, notes):
         if len(set(o)) != len(o): probs.append(f'{W}: duplicate options')
         if not v.get('why'): probs.append(f'{W}: why is missing')
     if len({v.get('q', '') + '|' + '|'.join(v.get('o', [])) for v in vers}) != len(vers): probs.append(f'{where}: two versions are identical')
-    return [{'q': v['q'], 'o': v['o'], 'a': v['a'], 'why': v['why']} for v in vers], probs, notes
+    out = []
+    for v in vers:
+        ww = v.get('wrong_why') or {}
+        if isinstance(ww, list): ww = {str(i): x for i, x in enumerate(ww) if x}
+        d = {'q': v['q'], 'o': v['o'], 'a': v['a'], 'why': v['why'], 'notes': [ww.get(str(i), '') for i in range(len(v.get('o', [])))]}
+        if v.get('steps'): d['steps'] = v['steps']
+        if v.get('formula'): d['formula'] = v['formula']
+        if v.get('where'): d['where'] = v['where']
+        out.append(d)
+    return out, probs, notes
 
 if __name__ == '__main__':
     import json, sys

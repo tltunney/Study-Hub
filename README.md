@@ -19,25 +19,31 @@ explained practice exam, an annotated practice-exam PDF, a PowerPoint and topic 
 | Piece | What it is |
 |---|---|
 | **Study hub** | Countdown to the exam, a study plan, every tool, a topic index with links straight to each topic's video, downloads |
-| **Topic videos** | One 4–6 minute lesson per topic in a live 3D classroom: a professor and two students, camera cuts, a whiteboard that fills in step by step, graphs on a wall screen, 3D bar charts. Narrated, with captions and answer cards |
+| **Topic videos** | One 4–6 minute lesson per topic in a live 3D classroom that dissolves into an open "void" space for the worked example: graphs that draw themselves in 3D, floating slates, 3D models from a CC0 library, bar charts. A professor and two students with lip-sync to natural-sounding voices, captions and answer cards |
 | **Practice tests** | 5 questions per topic plus a mixed mock exam. **Every question has 5 versions**: retries bring new numbers, a new correct answer, and questions flipped to the opposite side ("which is inelastic?" vs "which is elastic?", solve for P vs solve for Q), with the choices reshuffled. Every version's answer is computed and checked at build time, then the page is clicked through to confirm it grades each one right |
+| **Wrong-answer explainers** | Miss an equation question and an animated whiteboard works it out in descending steps with that version's numbers, one part of the equation per line, saying what each line does (spoken aloud on request). Miss a concept question and it explains why that choice is wrong. Every equation question shows the blank formula and what each symbol means before you answer |
 | **Flashcards** | A deck per topic, "I know this" tracking, shuffle, "only unknown" |
+| **Topic infographics** | One page per topic, centred and filling the screen, Next/Previous buttons, "read more" on every section |
+| **PDFs to print** | Topic sheets, flashcards (double-sided, cut lines), a clean practice test and an annotated one, each downloadable from the hub, or all at once |
+| **Cross-checking** | Every "x = y" claim, graph point and chart label is recomputed before anything is built; the built pages are checked against the data |
 | Extras (on request) | Practice exam explained (doc), annotated practice-exam PDF, PowerPoint, topic infographics |
 
 ## Layout
 
 ```
 SKILL.md                  the workflow Claude follows
+study_hub.py              one command: check or build everything
 references/               course.json format, video-script rules, extras
 scripts/
   validate.py             check course.json before building
   questions.py            expand + check the 5 versions of every question
   build_study.py          practice tests + flashcards page
   build_video.py          topic videos (3D by default, --style 2d for the flat cartoon)
-  build_hub.py            the hub page
+  build_sheets.py         topic infographics page   build_pdfs.py   printable PDFs
+  build_hub.py            the hub page              verify.py       cross-check every number
   qa_study.js             click through every question version in a real browser
   qa_video.js qa_page.js  page checks and screenshots
-  video_kit/              3D engine (three.js), 2D engine, player page, voice renderer, voice setup
+  video_kit/              3D engine (three.js + glTF loader), 2D engine, player, voices, assets/ (CC0 3D models)
 templates/                study and hub page templates
 examples/qamo-2010-final/ a full worked example: 17 topics, figures, scripts, questions
 ```
@@ -45,12 +51,9 @@ examples/qamo-2010-final/ a full worked example: 17 topics, figures, scripts, qu
 ## Run it by hand
 
 ```bash
-python3 -I scripts/validate.py examples/qamo-2010-final/course.json
-python3 -I scripts/build_study.py examples/qamo-2010-final/course.json build/study
-node scripts/qa_study.js build/study/index.html
-bash scripts/video_kit/setup_tts.sh                       # once: voice engine (~350 MB)
-python3 -I scripts/build_video.py examples/qamo-2010-final/course.json build/video --topics 5
-python3 -I scripts/build_hub.py examples/qamo-2010-final/course.json build/hub
+python3 -I study_hub.py check examples/qamo-2010-final/course.json            # validate + cross-check
+bash scripts/video_kit/setup_tts.sh                                          # once: voice engine (~350 MB)
+python3 -I study_hub.py build examples/qamo-2010-final/course.json --topics 5   # everything, video for topic 5
 ```
 
 Needs Python 3, ffmpeg, Node with Playwright for the checks, and `setup_tts.sh` for voices. Voice recording runs
@@ -60,5 +63,6 @@ topic only re-records that topic.
 ## Credits
 
 3D rendering: [three.js](https://threejs.org) r149 (MIT, `scripts/video_kit/vendor/THREE_LICENSE.txt`).
+3D models: Kenney starter kits (CC0 models) and RobotExpressive (CC0): see `scripts/video_kit/assets/README.md`.
 Voices: [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) via kokoro-onnx.
 Course materials (lecture slides, practice exams) are never stored here: they stay in your private artifacts.

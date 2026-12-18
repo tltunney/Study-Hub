@@ -861,6 +861,55 @@
        "why": "Plug in the price: Q = {a} − {b} × {p} = {ans}.",
        "check": [
         "a - b*p > 0"
+       ],
+       "calc": {
+        "bp": "b*p"
+       },
+       "steps": [
+        [
+         "Q = {a} − {b}P",
+         "the demand line"
+        ],
+        [
+         "Q = {a} − {b} × {p}",
+         "put the price P = ${p} in for P"
+        ],
+        [
+         "{b} × {p} = {bp}",
+         "multiply first: {b} fewer units for every $1"
+        ],
+        [
+         "Q = {a} − {bp}",
+         "subtract from the quantity at a price of $0"
+        ],
+        [
+         "Q = {ans}",
+         "units demanded at ${p}"
+        ]
+       ],
+       "wrong_why": [
+        "That subtracts the price itself. Demand subtracts {b} × P, not P.",
+        "That adds instead of subtracting: quantity falls as price rises.",
+        "That divides by {b} at the end. Q is already in units, so there is nothing to divide."
+       ],
+       "formula": "Q = a − bP",
+       "where": [
+        [
+         "Q",
+         "quantity demanded"
+        ],
+        [
+         "P",
+         "price"
+        ],
+        [
+         "a",
+         "quantity demanded when the price is $0"
+        ],
+        [
+         "b",
+         "how many fewer units sell per $1 of price"
+        ]
        ]
       },
       {
@@ -889,6 +938,55 @@
        "check": [
         "q0 < a",
         "(a - q0)/b > 0"
+       ],
+       "calc": {
+        "diff": "a - q0"
+       },
+       "steps": [
+        [
+         "{q0} = {a} − {b}P",
+         "set quantity Q to the {q0} units you want to sell"
+        ],
+        [
+         "{b}P = {a} − {q0}",
+         "move {b}P to the left and {q0} to the right"
+        ],
+        [
+         "{b}P = {diff}",
+         "subtract"
+        ],
+        [
+         "P = {diff} ÷ {b}",
+         "divide both sides by {b}"
+        ],
+        [
+         "P = {ans}",
+         "the price that sells {q0} units"
+        ]
+       ],
+       "wrong_why": [
+        "That adds {q0} instead of subtracting it.",
+        "That forgets to divide by {b}.",
+        "That divides {q0} by {b} and skips the {a}."
+       ],
+       "formula": "Q = a − bP  →  P = (a − Q) ÷ b",
+       "where": [
+        [
+         "Q",
+         "the quantity you want to sell"
+        ],
+        [
+         "P",
+         "the price that sells it"
+        ],
+        [
+         "a",
+         "quantity demanded when the price is $0"
+        ],
+        [
+         "b",
+         "units lost per $1 of price"
+        ]
        ]
       }
      ]
@@ -1458,7 +1556,10 @@
         }
        ],
        "calc": {
-        "slope": "(q2 - q1)/(p2 - p1)"
+        "slope": "(q2 - q1)/(p2 - p1)",
+        "dq": "q2 - q1",
+        "dp": "p2 - p1",
+        "pq": "p1/q1"
        },
        "answer": "slope*p1/q1",
        "wrong": [
@@ -1470,6 +1571,52 @@
        "check": [
         "q2 > q1",
         "p2 < p1"
+       ],
+       "steps": [
+        [
+         "ΔQ = {q2} − {q1} = {dq}",
+         "change in quantity: new minus old"
+        ],
+        [
+         "ΔP = {p2} − {p1} = {dp}",
+         "change in price: new minus old"
+        ],
+        [
+         "ΔQ ÷ ΔP = {dq} ÷ {dp} = {slope}",
+         "the slope: units per $1"
+        ],
+        [
+         "P ÷ Q = {p1} ÷ {q1} = {pq}",
+         "use the starting point, since the question asks at ${p1}"
+        ],
+        [
+         "ε = {slope} × {pq} = {ans}",
+         "multiply the slope by P/Q"
+        ]
+       ],
+       "wrong_why": [
+        "That uses the new point ({p2}, {q2}). The question asks for elasticity at ${p1}.",
+        "That is the slope alone. Elasticity multiplies the slope by P/Q.",
+        "Sign error: demand elasticity is negative."
+       ],
+       "formula": "ε = (ΔQ ÷ ΔP) × P ÷ Q",
+       "where": [
+        [
+         "ε",
+         "price elasticity of demand"
+        ],
+        [
+         "ΔQ",
+         "change in quantity (new − old)"
+        ],
+        [
+         "ΔP",
+         "change in price (new − old)"
+        ],
+        [
+         "P, Q",
+         "price and quantity at the starting point"
+        ]
        ]
       },
       {
@@ -1500,8 +1647,47 @@
        ],
        "calc": {
         "pct": "e*10",
-        "fewer": "-q*e*0.10"
-       }
+        "fewer": "-q*e*0.10",
+        "pctabs": "-e*10"
+       },
+       "steps": [
+        [
+         "%ΔP = +10%",
+         "the price rises 10%"
+        ],
+        [
+         "%ΔQ ≈ {e} × 10% = {pct}%",
+         "elasticity times the price change"
+        ],
+        [
+         "fewer units = {q} × {pctabs}% = {fewer}",
+         "turn the percent into units"
+        ],
+        [
+         "new Q = {q} − {fewer} = {ans}",
+         "quantity after the price rise"
+        ]
+       ],
+       "wrong_why": [
+        "That moves quantity the wrong way: with a negative elasticity, a price rise lowers quantity.",
+        "That ignores elasticity and just adds 10%.",
+        "That treats the 10% price change as 1%."
+       ],
+       "formula": "%ΔQ ≈ ε × %ΔP",
+       "where": [
+        [
+         "%ΔQ",
+         "percent change in quantity"
+        ],
+        [
+         "ε",
+         "price elasticity of demand"
+        ],
+        [
+         "%ΔP",
+         "percent change in price"
+        ]
+       ]
       }
      ]
     },
@@ -1527,7 +1713,8 @@
         }
        ],
        "calc": {
-        "q0": "a - b*p"
+        "q0": "a - b*p",
+        "pq": "p/(a - b*p)"
        },
        "answer": "-b*p/q0",
        "wrong": [
@@ -1538,6 +1725,48 @@
        "why": "Q = {a} − {b} × {p} = {q0}. ε = −{b} × {p}/{q0} = {ans}.",
        "check": [
         "q0 > 0"
+       ],
+       "steps": [
+        [
+         "Q = {a} − {b} × {p} = {q0}",
+         "quantity at P = ${p}"
+        ],
+        [
+         "ΔQ ÷ ΔP = −{b}",
+         "the slope: the coefficient on P"
+        ],
+        [
+         "P ÷ Q = {p} ÷ {q0} = {pq}",
+         "price over quantity at this point"
+        ],
+        [
+         "ε = −{b} × {pq} = {ans}",
+         "multiply the slope by P/Q"
+        ]
+       ],
+       "wrong_why": [
+        "That is the slope alone. Multiply it by P/Q.",
+        "That divides by {a}, not by the quantity at this price ({q0}).",
+        "That flips the ratio upside down."
+       ],
+       "formula": "ε = (ΔQ ÷ ΔP) × P ÷ Q, with ΔQ ÷ ΔP = −b for Q = a − bP",
+       "where": [
+        [
+         "ε",
+         "price elasticity of demand"
+        ],
+        [
+         "b",
+         "the coefficient on P (units lost per $1)"
+        ],
+        [
+         "P",
+         "the price asked about"
+        ],
+        [
+         "Q",
+         "quantity at that price: a − bP"
+        ]
        ]
       },
       {
@@ -1563,7 +1792,48 @@
        "why": "Unit elastic where −{b}P/({a} − {b}P) = −1, so {b}P = {a} − {b}P and P = {a}/(2 × {b}) = {ans}: the midpoint of the line.",
        "check": [
         "a > 0"
-       ]
+       ],
+       "steps": [
+        [
+         "−{b}P ÷ ({a} − {b}P) = −1",
+         "unit elastic means ε = −1"
+        ],
+        [
+         "{b}P = {a} − {b}P",
+         "multiply both sides by −({a} − {b}P)"
+        ],
+        [
+         "2 × {b}P = {a}",
+         "add {b}P to both sides"
+        ],
+        [
+         "P = {a} ÷ {twob} = {ans}",
+         "divide by 2 × {b}: the midpoint of the line"
+        ]
+       ],
+       "wrong_why": [
+        "That is where Q = 0, the top of the line, where demand is perfectly elastic.",
+        "That is halfway to the midpoint, in the inelastic part of the line.",
+        "That is a third of the way up: still in the inelastic part."
+       ],
+       "formula": "Unit elastic: −bP ÷ (a − bP) = −1",
+       "where": [
+        [
+         "a",
+         "quantity demanded at a price of $0"
+        ],
+        [
+         "b",
+         "the coefficient on P"
+        ],
+        [
+         "P",
+         "the price you solve for"
+        ]
+       ],
+       "calc": {
+        "twob": "2*b"
+       }
       }
      ]
     },
@@ -1578,7 +1848,12 @@
         "Not change revenue"
        ],
        "a": 0,
-       "why": "|−0.15| < 1 is inelastic: the price effect beats the volume effect, so revenue rises."
+       "why": "|−0.15| < 1 is inelastic: the price effect beats the volume effect, so revenue rises.",
+       "wrong_why": {
+        "1": "Revenue falls after a price rise only when demand is elastic (|ε| > 1).",
+        "2": "Inelastic demand means the price effect wins, so revenue rises, not falls.",
+        "3": "Revenue stays the same only when demand is unit elastic (|ε| = 1)."
+       }
       },
       {
        "q": "Elasticity for concert tickets is −2.4. Raising the price will:",
@@ -1590,7 +1865,12 @@
        ],
        "a": 1,
        "why": "|−2.4| > 1 is elastic: so many buyers leave that revenue falls.",
-       "flip": true
+       "flip": true,
+       "wrong_why": {
+        "0": "Raising the price increases revenue only when demand is inelastic (|ε| < 1).",
+        "2": "Inelastic demand means the price effect wins, so revenue rises, not falls.",
+        "3": "Revenue stays the same only when demand is unit elastic (|ε| = 1)."
+       }
       },
       {
        "q": "Elasticity for gasoline this week is −0.3. Raising the price will:",
@@ -1601,7 +1881,12 @@
         "Not change revenue"
        ],
        "a": 0,
-       "why": "|−0.3| < 1 is inelastic, so the higher price brings in more revenue."
+       "why": "|−0.3| < 1 is inelastic, so the higher price brings in more revenue.",
+       "wrong_why": {
+        "1": "Revenue falls after a price rise only when demand is elastic (|ε| > 1).",
+        "2": "Inelastic demand means the price effect wins, so revenue rises, not falls.",
+        "3": "Revenue stays the same only when demand is unit elastic (|ε| = 1)."
+       }
       },
       {
        "q": "Elasticity for one brand of cereal is −3. Raising the price will:",
@@ -1612,7 +1897,12 @@
         "Not change revenue"
        ],
        "a": 1,
-       "why": "|−3| > 1 is elastic: the volume effect wins and revenue falls."
+       "why": "|−3| > 1 is elastic: the volume effect wins and revenue falls.",
+       "wrong_why": {
+        "0": "Raising the price increases revenue only when demand is inelastic (|ε| < 1).",
+        "2": "Inelastic demand means the price effect wins, so revenue rises, not falls.",
+        "3": "Revenue stays the same only when demand is unit elastic (|ε| = 1)."
+       }
       },
       {
        "q": "Elasticity for a product is exactly −1. A small price increase will:",
@@ -1624,7 +1914,12 @@
        ],
        "a": 3,
        "why": "Unit elastic: the price and volume effects cancel, so revenue stays the same.",
-       "flip": true
+       "flip": true,
+       "wrong_why": {
+        "0": "Raising the price increases revenue only when demand is inelastic (|ε| < 1).",
+        "1": "Revenue falls after a price rise only when demand is elastic (|ε| > 1).",
+        "2": "Inelastic demand means the price effect wins, so revenue rises, not falls."
+       }
       }
      ]
     },
@@ -1909,7 +2204,33 @@
      {
       "b": [
        "# Q = 300 − 5P"
-      ]
+      ],
+      "plot": {
+       "x": [
+        0,
+        320,
+        "Q (tickets)"
+       ],
+       "y": [
+        0,
+        64,
+        "P ($)"
+       ],
+       "curves": [
+        {
+         "label": "Demand",
+         "f": "60 - x/5",
+         "color": "#8fb0ff"
+        }
+       ],
+       "points": [
+        {
+         "x": 250,
+         "y": 10,
+         "label": "$10"
+        }
+       ]
+      }
      }
     ],
     [
@@ -1919,7 +2240,57 @@
       "ba": [
        "P $10: Q 250, TR $2,500"
       ],
-      "say": "$2,500"
+      "say": "$2,500",
+      "plot": {
+       "x": [
+        0,
+        320,
+        "Q (tickets)"
+       ],
+       "y": [
+        0,
+        64,
+        "P ($)"
+       ],
+       "curves": [
+        {
+         "label": "Demand",
+         "f": "60 - x/5",
+         "color": "#8fb0ff"
+        }
+       ],
+       "points": [
+        {
+         "x": 250,
+         "y": 10,
+         "label": "$10"
+        }
+       ],
+       "areas": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           250,
+           0
+          ],
+          [
+           250,
+           10
+          ],
+          [
+           0,
+           10
+          ]
+         ],
+         "color": "#1240e0",
+         "label": "TR $2,500"
+        }
+       ]
+      }
      }
     ],
     [
@@ -1929,7 +2300,62 @@
       "ba": [
        "P $8: Q 260, TR $2,080"
       ],
-      "say": "$2,080"
+      "say": "$2,080",
+      "plot": {
+       "x": [
+        0,
+        320,
+        "Q (tickets)"
+       ],
+       "y": [
+        0,
+        64,
+        "P ($)"
+       ],
+       "curves": [
+        {
+         "label": "Demand",
+         "f": "60 - x/5",
+         "color": "#8fb0ff"
+        }
+       ],
+       "points": [
+        {
+         "x": 250,
+         "y": 10,
+         "label": "$10"
+        },
+        {
+         "x": 260,
+         "y": 8,
+         "label": "$8"
+        }
+       ],
+       "areas": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           260,
+           0
+          ],
+          [
+           260,
+           8
+          ],
+          [
+           0,
+           8
+          ]
+         ],
+         "color": "#d9590f",
+         "label": "TR $2,080"
+        }
+       ]
+      }
      }
     ],
     [
@@ -1948,7 +2374,18 @@
         "$2,080"
        ]
       ],
-      "big": "−$420"
+      "big": "−$420",
+      "show": [
+       {
+        "m": "character",
+        "n": 10,
+        "layout": "grid",
+        "at": [
+         -2.1,
+         1.9
+        ]
+       }
+      ]
      }
     ],
     [

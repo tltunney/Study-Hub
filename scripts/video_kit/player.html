@@ -183,7 +183,7 @@ var $=function(i){return document.getElementById(i)};
 var stage=$('stage'),art=$('art'),cards=$('cards'),chip=$('chip'),title=$('title'),who=$('who'),lineEl=$('line'),prog=$('prog'),bar=$('bar'),
     playBtn=$('play'),speed=$('speed'),nav=$('scenes'),timeEl=$('time');
 var WHO={N:'Prof',A:'Maya',B:'Leo'};ANIM.mount($('theatre'));
-var au=new Audio();au.preload='auto';
+var au=new Audio();if(ANIM.bindAudio)ANIM.bindAudio(au);au.preload='auto';
 var si=0,li=-1,playing=false,raf=0;
 
 function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2)}

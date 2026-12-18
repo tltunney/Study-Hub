@@ -1,0 +1,92 @@
+{
+ "coin": {
+  "file": "kenney-platformer/coin.glb",
+  "h": 0.28,
+  "about": "gold coin: money, revenue, prices, profit"
+ },
+ "block-coin": {
+  "file": "kenney-platformer/block-coin.glb",
+  "h": 0.35,
+  "about": "coin block: a payout, a reward"
+ },
+ "character": {
+  "file": "kenney-platformer/character.glb",
+  "h": 0.45,
+  "about": "small person: buyers, workers, a crowd (quantity)"
+ },
+ "flag": {
+  "file": "kenney-platformer/flag.glb",
+  "h": 0.6,
+  "about": "flag: a goal, a target, a finish"
+ },
+ "cloud": {
+  "file": "kenney-platformer/cloud.glb",
+  "h": 0.35,
+  "about": "cloud: uncertainty, pollution, an idea"
+ },
+ "brick": {
+  "file": "kenney-platformer/brick.glb",
+  "h": 0.25,
+  "about": "brick: costs, inputs, building blocks"
+ },
+ "platform": {
+  "file": "kenney-platformer/platform.glb",
+  "h": 0.2,
+  "about": "platform: a level, a stage"
+ },
+ "platform-large": {
+  "file": "kenney-platformer/platform-large.glb",
+  "h": 0.25,
+  "about": "large platform"
+ },
+ "grass": {
+  "file": "kenney-platformer/grass.glb",
+  "h": 0.2,
+  "about": "grass tuft: land, nature"
+ },
+ "shop": {
+  "file": "kenney-city/building-small-a.glb",
+  "h": 0.7,
+  "about": "small shop: a firm, a seller"
+ },
+ "shop-b": {
+  "file": "kenney-city/building-small-b.glb",
+  "h": 0.7,
+  "about": "small shop (variant)"
+ },
+ "shop-c": {
+  "file": "kenney-city/building-small-c.glb",
+  "h": 0.7,
+  "about": "small shop (variant)"
+ },
+ "shop-d": {
+  "file": "kenney-city/building-small-d.glb",
+  "h": 0.7,
+  "about": "small shop (variant)"
+ },
+ "garage": {
+  "file": "kenney-city/building-garage.glb",
+  "h": 0.6,
+  "about": "garage: a factory, a producer"
+ },
+ "trees": {
+  "file": "kenney-city/grass-trees-tall.glb",
+  "h": 0.6,
+  "about": "trees: environment, externalities"
+ },
+ "fountain": {
+  "file": "kenney-city/pavement-fountain.glb",
+  "h": 0.4,
+  "about": "fountain: a public good, a town square"
+ },
+ "road": {
+  "file": "kenney-city/road-straight.glb",
+  "h": 0.06,
+  "about": "road tile: infrastructure"
+ },
+ "robot": {
+  "file": "robot/RobotExpressive.glb",
+  "h": 0.9,
+  "about": "robot with animations (Idle, Walking, Wave, ThumbsUp, Yes, No, Dance)"
+ }
+}

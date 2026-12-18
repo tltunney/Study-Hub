@@ -14,7 +14,8 @@ def main(course_path, out_dir):
     T, ex = c['topics'], c['exam']
     exam = ex.get('name', 'exam')
     title = title_of(c)
-    L = {k: link(c, k) for k in ('video', 'study', 'infographics', 'doc')}
+    L = {k: link(c, k) for k in ('video', 'study', 'infographics', 'doc', 'sheets')}
+    if not L['infographics'] and L['sheets']: L['infographics'] = L['sheets']   # the built topic sheets stand in for a design canvas
     words = sum(len(l[1].split()) for t in T for l in t.get('video', []))
     vmin = round(words / 150) if words else 0
     nq, nc = sum(len(t['quiz']) for t in T), sum(len(t['cards']) for t in T)
@@ -46,6 +47,19 @@ def main(course_path, out_dir):
     if L['infographics']: tools.append(tool(f'Design · {len(T)} pages', 'Topic infographics', 'One page per topic: the big idea, rules, formulas, graphs, a worked example, traps and how it shows up on the exam.', L['infographics'], 'Open the infographics'))
     if L['doc']: tools.append(tool('Doc', 'Practice problems explained', c.get('doc_blurb') or 'The practice exam explained question by question, with every topic taught step by step.', L['doc'], 'Open the doc'))
     tools += dl_cards
+    # printable PDFs from build_pdfs.py (sibling folder build/pdfs): one button each, plus "download all"
+    pdf_dir = os.path.join(os.path.dirname(os.path.abspath(out_dir)), 'pdfs')
+    PDFS = [('topic-sheets.pdf', 'Topic infographics', 'One page per topic, ready to print.'),
+            ('flashcards.pdf', 'Flashcards', 'Eight cards a page, backs mirrored for double-sided printing; cut on the dashed lines.'),
+            ('practice-test.pdf', 'Practice test (clean)', 'Every topic\'s questions with an answer sheet, to take on paper.'),
+            ('practice-test-annotated.pdf', 'Practice test (annotated)', 'The same test with answers, explanations and worked steps.')]
+    prints = []
+    for f, label, blurb in PDFS:
+        if os.path.exists(os.path.join(pdf_dir, f)):
+            os.makedirs(os.path.join(out_dir, 'files'), exist_ok=True); shutil.copy(os.path.join(pdf_dir, f), os.path.join(out_dir, 'files', f))
+            nice = f'{title} {label}'.replace('(', '').replace(')', '').strip() + '.pdf'
+            prints.append(f'<div class="tool"><span class="kind">PDF</span><h3>{esc(label)}</h3><p>{esc(blurb)}</p>'
+                          f'<button class="go dl" data-f="files/{f}" data-n="{esc(nice)}">Download PDF</button><span class="msg" aria-live="polite"></span></div>')
     for x in c.get('extra_tools', []):
         tools.append(tool(x.get('kind', ''), x['title'], x.get('blurb', ''), x['url'], x.get('button', 'Open')))
     # plan
@@ -93,6 +107,11 @@ def main(course_path, out_dir):
            '@@TIP@@': esc(ex.get('tip') or 'Good luck. Read every question twice.'), '@@CFG@@': json_for_script(cfg)}
     with open(os.path.join(TEMPLATES, 'hub.html'), encoding='utf8') as f:
         html = f.read()
+    if prints:
+        sec = ('<section style="padding-top:8px">\n  <div class="wrap">\n    <h2>Print and download</h2>\n'
+               '    <p class="note">PDFs to print or keep. <button class="go" id="dlall" style="margin-left:8px">Download all</button> <span class="msg" id="dlallmsg" aria-live="polite"></span></p>\n'
+               f'    <div class="tools">{"".join(prints)}</div>\n  </div>\n</section>\n')
+        html = html.replace('@@EARLIER@@', sec + '@@EARLIER@@')
     for k, v in rep.items():
         if k not in html: die(f'hub template lost {k}')
         html = html.replace(k, v)

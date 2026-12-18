@@ -112,6 +112,24 @@ main{padding:22px 0 40px}
 .fc .hint{margin-top:14px;font-size:13px;opacity:.75}
 .tally{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:12px;flex-wrap:wrap}
 .tally b{color:var(--ink)}
+.formula{margin:8px 0 14px;padding:10px 14px;border-radius:10px;background:var(--zone);font-size:17px;max-width:620px}
+.formula p{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:700}.formula span{font-size:12px;font-weight:700;color:var(--mut)}
+.formula dl{margin:8px 0 0;display:grid;gap:3px;font-size:14px}.formula dl div{display:flex;gap:8px}.formula dt{font-weight:700;min-width:2.6em}.formula dd{margin:0;color:var(--mut)}
+.xp{margin:12px 0;padding:14px 16px;border-radius:12px;background:#0f1b33;color:#eef2ff;border:1px solid #2a3c66}
+.xph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.xph b{font-size:15px;color:#8fb0ff}
+.xpc{display:flex;gap:6px}.xp .btn.sm{min-height:36px;padding:4px 14px;font-size:14px;background:transparent;color:#eef2ff;border:1px solid #5b7cf0;border-radius:999px}.xp .btn.sm:hover{background:#1c2d55}
+.xpl{margin:0;padding:0;list-style:none}
+.xr{opacity:0;clip-path:inset(0 100% 0 0);margin:0;padding:2px 0}.xr.on{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .9s ease,opacity .2s}
+.xr .dn{display:block;text-align:left;padding-left:34%;color:#5b7cf0;font-size:15px;line-height:1.1}
+.mm{display:grid;grid-template-columns:minmax(0,34%) 1.6em minmax(0,1fr);align-items:baseline;font:700 19px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.mm .l{text-align:right}.mm .e{text-align:center;color:#8fb0ff}.mm .w{grid-column:1/-1;font-family:system-ui,sans-serif}
+.nt{font:500 14px/1.45 system-ui,sans-serif;color:#b8c4e6;padding-left:calc(34% + 1.6em)}
+.xr.pick .mm,.xr.pick .nt,.xr.idea .nt{padding-left:0}.xr.pick .mm .w{color:#ffb4a3}.xr.idea .nt{font-size:15px;color:#dbe3ff}
+.xr.fx .mm{color:#dbe3ff}.xr.fx .nt{font-size:13px}
+.xr.answer .mm .w{display:inline-block;justify-self:start;border:2px solid #5ee0a0;color:#5ee0a0;border-radius:8px;padding:2px 12px;margin-top:4px}
+@media (max-width:560px){.mm{grid-template-columns:1fr;font-size:17px}.mm .l{text-align:left}.mm .e{display:none}.mm .r::before{content:"= "}.nt{padding-left:0}.xr .dn{padding-left:0}}
+.xpbar{height:4px;background:#24345e;border-radius:4px;margin-top:10px;overflow:hidden}.xpbar span{display:block;height:100%;width:0;background:#8fb0ff;transition:width .4s}
+@media (prefers-reduced-motion:reduce){.xr{opacity:1;clip-path:none}}
 </style>
 <footer style="border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px">
 <div class="wrap">Keys: 1–4 or A–D answer · Enter next · Space flips a flashcard · ← → move between cards. Questions are new practice items built from your lectures and the Exam 1–3 and final practice keys.</div>
@@ -133,7 +151,8 @@ const attempt = () => S.tries[S.topic] || 0;
 function build(n, k, at) {
   const V = topicBy(n).quiz[k].v, vi = at % V.length, ver = V[vi];
   const order = shuffle(ver.o.map((_, i) => i), (at + 1) * 7919 + n * 131 + k * 17 + 3);
-  return {t: n, k, vi, nv: V.length, q: ver.q, o: order.map(i => ver.o[i]), a: order.indexOf(ver.a), why: ver.why};
+  return {t: n, k, vi, nv: V.length, q: ver.q, o: order.map(i => ver.o[i]), a: order.indexOf(ver.a), why: ver.why,
+          notes: order.map(i => (ver.notes || [])[i] || ""), steps: ver.steps || null, formula: ver.formula || "", where: ver.where || null};
 }
 function questions() {
   if (S.topic === 0) {
@@ -177,15 +196,64 @@ function renderTest() {
   if (answered) {
     const ok = ans === q.a;
     fb = ok ? `<div class="fb ok" role="status"><h3>Right.</h3><p>${q.why}</p></div>`
-            : `<div class="fb no" role="status"><h3>Not quite. The answer is ${L[q.a]}: ${q.o[q.a]}</h3><p>${q.why}</p>${teach(tt)}</div>`;
+            : `<div class="fb no" role="status"><h3>Not quite. The answer is ${L[q.a]}: ${q.o[q.a]}</h3>${explainer(q, ans, tt)}${teach(tt)}</div>`;
   }
-  $("stage").innerHTML = `<div class="q"><p class="qn">Question ${S.i + 1} of ${n}${S.topic ? "" : ` · topic ${tt.n}: ${tt.short}`}</p><p class="qt">${q.q}</p>
+  $("stage").innerHTML = `<div class="q"><p class="qn">Question ${S.i + 1} of ${n}${S.topic ? "" : ` · topic ${tt.n}: ${tt.short}`}</p><p class="qt">${q.q}</p>${q.formula ? `<div class="formula"><p><span>Formula</span>${q.formula}</p>${q.where && q.where.length ? `<dl>${q.where.map(([sym, m]) => `<div><dt>${sym}</dt><dd>${m}</dd></div>`).join("")}</dl>` : ""}</div>` : ""}
     <div class="opts">${q.o.map((o, k) => `<button data-k="${k}" ${answered ? "disabled" : ""} class="${answered ? (k === q.a ? "right" : (k === ans ? "wrong" : "")) : ""}"><span class="k">${L[k]}</span><span>${o}</span></button>`).join("")}</div>
     ${fb}${answered ? `<div class="row"><button class="btn" id="next">${S.i + 1 < n ? "Next question" : "See my score"}</button></div>` : ""}</div>`;
   document.querySelectorAll(".opts button").forEach(b => b.onclick = () => pick(+b.dataset.k));
   if ($("next")) { $("next").onclick = next; }
 }
-function pick(k) { if (S.answers[S.i] !== undefined) return; S.answers[S.i] = k; renderTest(); save(); const nb = $("next"); if (nb) nb.focus({preventScroll: true}); }
+// Wrong-answer explainer: a small animated whiteboard that works the problem with this version's numbers
+// (or says why the picked choice is wrong), narrated in a Claude voice when the viewer asks to hear it.
+let TTS = null, XP = null;
+(async () => { try { TTS = await window.claude?.use?.("tts"); } catch (e) { TTS = null; }
+  if (TTS) { try { TTS.onLine(({id}) => { if (XP && id != null) XP.show(+id, true); }); } catch (e) {} document.body.classList.add("tts"); } })();
+const plain = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
+const speakify = t => plain(t).replace(/−/g, " minus ").replace(/×/g, " times ").replace(/÷/g, " divided by ").replace(/≈/g, " about ")
+  .replace(/↓/g, " ").replace(/=/g, " equals ").replace(/→/g, ", so ").replace(/ε/g, "elasticity").replace(/Δ/g, "change in ").replace(/%/g, " percent")
+  .replace(/²/g, " squared").replace(/½/g, "one half").replace(/\//g, " over ").replace(/\s+/g, " ");
+// Each row: {math, note, kind}. Number questions run top to bottom like a worked solution on paper: the formula,
+// then one part per line with its meaning underneath, equals signs lined up, the answer boxed at the bottom.
+function xpLines(q, ans, t) {
+  const R = [{kind: "pick", math: `You picked ${q.o[ans]}`, note: q.notes[ans] || "That isn't it. Here is why, step by step."}];
+  if (q.steps && q.steps.length) {
+    if (q.formula) R.push({kind: "fx", math: q.formula, note: (q.where || []).map(([s, m]) => `${s} = ${m}`).join(" · ") || "Start from the formula."});
+    q.steps.forEach(st => R.push(Array.isArray(st) ? {kind: "step", math: st[0], note: st[1]} : {kind: "step", math: st, note: ""}));
+  } else {
+    R.push({kind: "idea", math: "Why", note: q.why}); R.push({kind: "idea", math: "The idea", note: t.big});
+  }
+  R.push({kind: "answer", math: `Answer: ${q.o[q.a]}`, note: ""});
+  return R;
+}
+function row(r, i) {
+  const m = r.kind === "step" || r.kind === "fx" ? /^(.*?)\s=\s(.*)$/.exec(r.math) : null;
+  const math = m ? `<span class="l">${m[1]}</span><span class="e">=</span><span class="r">${m[2]}</span>` : `<span class="w">${r.math}</span>`;
+  return `<li class="xr ${r.kind}" data-i="${i}">${i ? '<span class="dn" aria-hidden="true">↓</span>' : ""}<div class="mm">${math}</div>${r.note ? `<div class="nt">${r.note}</div>` : ""}</li>`;
+}
+function explainer(q, ans, t) {
+  const R = xpLines(q, ans, t);
+  return `<div class="xp" id="xp" data-n="${R.length}"><div class="xph"><b>${q.steps ? "Let's work it out, step by step" : "Why that's not it"}</b>
+    <span class="xpc"><button class="btn ghost sm" id="xphear">Hear it</button><button class="btn ghost sm" id="xpre">Replay</button></span></div>
+    <ol class="xpl">${R.map(row).join("")}</ol><div class="xpbar"><span id="xpprog"></span></div></div>`;
+}
+function startXP() {
+  const box = $("xp"); if (!box) return;
+  const items = [...box.querySelectorAll(".xpl .xr")], n = items.length;
+  let timer = 0, i = -1;
+  XP = { show(k, fromVoice) { for (let j = 0; j <= Math.min(k, n - 1); j++) items[j].classList.add("on"); i = Math.max(i, k);
+           $("xpprog") && ($("xpprog").style.width = ((i + 1) / n * 100) + "%"); if (fromVoice) clearTimeout(timer); },
+         play() { clearTimeout(timer); items.forEach(li => li.classList.remove("on")); i = -1;
+           const step = () => { XP.show(i + 1); if (i < n - 1) timer = setTimeout(step, Math.max(1700, plain(items[i].innerHTML).length * 45)); };
+           if (matchMedia("(prefers-reduced-motion: reduce)").matches) XP.show(n - 1); else step(); } };
+  XP.play();
+  $("xpre").onclick = () => { try { TTS && TTS.stop(); } catch (e) {} XP.play(); };
+  const hear = $("xphear");
+  if (!TTS) hear.hidden = true;
+  else hear.onclick = () => { clearTimeout(timer); items.forEach(li => li.classList.remove("on")); i = -1;
+    TTS.speak(items.map((li, k) => ({text: speakify((li.querySelector('.mm')?.innerHTML || '') + '. ' + (li.querySelector('.nt')?.innerHTML || '')), id: String(k), language: "en"}))).catch(() => XP.show(n - 1)); };
+}
+function pick(k) { if (S.answers[S.i] !== undefined) return; S.answers[S.i] = k; renderTest(); save(); if (k !== questions()[S.i].a) startXP(); const nb = $("next"); if (nb) nb.focus({preventScroll: true}); }
 function next() { S.i++; renderTest(); save(); window.scrollTo({top: $("main").offsetTop - 10, behavior: "smooth"}); }
 function deck() {
   if (!S.deck) {
