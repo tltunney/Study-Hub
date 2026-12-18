@@ -122,11 +122,19 @@ main{padding:22px 0 40px}
 .xpl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .xr{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:#16264a;border:1px solid #24345e;transition:border-color .2s,background .2s}
 .xr.now{border-color:#8fb0ff;background:#1f3466}
+.xr{opacity:0;transform:translateY(10px)}.xr.on{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease,border-color .2s,background .2s}
+.xpbar{height:4px;background:#24345e;border-radius:4px;margin-top:10px;overflow:hidden}.xpbar span{display:block;height:100%;width:0;background:#8fb0ff;transition:width .4s}
+@media (prefers-reduced-motion:reduce){.xr{opacity:1;transform:none}}
 .sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 system-ui,sans-serif;background:#2a3c66;color:#dbe3ff}
 .xr.step .sn{background:#5b7cf0;color:#fff}.xr.pick .sn{background:#5c2626;color:#ffb4a3}.xr.answer .sn{background:#1f5c43;color:#5ee0a0}
 .sl{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8fb0ff;margin:1px 0 4px}
 .mm{font:700 19px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#fff;overflow-wrap:break-word}
 .nt{font:500 15px/1.5 system-ui,sans-serif;color:#c9d4f2;margin-top:4px}
+.xg{margin:6px 0 2px;background:#fff;border-radius:10px;padding:10px;max-width:560px}.xg img{display:block;width:100%;height:auto}
+.xr.trap .sn{background:#6b4e12;color:#ffd27a}.xr.trap .nt{margin-top:0;color:#ffe3a8}
+.wk{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.wk li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.wn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 system-ui,sans-serif;background:var(--ok,#1f7a4d);color:#fff;margin-top:2px}
+.wm{font:700 17px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:break-word}.wt{font-size:14.5px;line-height:1.45;opacity:.85}
 .xr.pick .mm{color:#ffb4a3}.xr.answer .mm{color:#5ee0a0}.xr.idea .nt{margin-top:0;color:#e3e9ff}
 @media (max-width:560px){.mm{font-size:17px}.xr{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 10px}.sn{width:28px;height:28px;font-size:14px}}
 </style>
@@ -171,8 +179,8 @@ function chips() {
   $("chips").innerHTML = all + DATA.map(t => `<button data-t="${t.n}" aria-pressed="${S.topic === t.n}"><span class="n">${t.n}</span>${t.short}${S.done[t.n] ? `<span class="done">${S.done[t.n]}</span>` : ""}</button>`).join("");
 }
 function setTopic(n) { S.topic = n; S.i = 0; S.answers = []; S.order = null; S.cardI = 0; S.flipped = false; S.deck = null; render(); save(); }
-function teach(t) {
-  return `<div class="teach"><p class="tl">The idea behind it: topic ${t.n}, ${t.title}</p><p style="margin:0">${t.big}</p><ul>${t.rules.map(r => `<li>${r}</li>`).join("")}</ul>${t.learn ? `<p style="margin:10px 0 0"><a href="${t.learn.url}">${t.learn.label}</a></p>` : ""}</div>`;
+function teach(t, noBig) {
+  return `<div class="teach"><p class="tl">${noBig ? "Rules to remember" : "The idea behind it"}: topic ${t.n}, ${t.title}</p>${noBig ? "" : `<p style="margin:0">${t.big}</p>`}<ul>${t.rules.map(r => `<li>${r}</li>`).join("")}</ul>${t.learn ? `<p style="margin:10px 0 0"><a href="${t.learn.url}">${t.learn.label}</a></p>` : ""}</div>`;
 }
 function renderTest() {
   quiet();
@@ -190,7 +198,7 @@ function renderTest() {
     const missed = qs.map((q, k) => [q, k]).filter(([q, k]) => S.answers[k] !== q.a);
     $("stage").innerHTML = `<div class="q end"><div class="big">${right}/${n}</div><p style="font-size:18px;margin:8px 0 0">${pct >= 80 ? "Solid. Move on to the next topic." : pct >= 60 ? "Close. Review the misses below, then retry." : "Worth another pass: read the explanations below."}</p>
       <div class="row" style="justify-content:center"><button class="btn" id="retry">Retry with new numbers</button>${missed.length ? '<button class="btn ghost" id="retrymiss">Retry only the misses</button>' : ""}${S.topic && S.topic < DATA.length ? `<button class="btn ghost" id="nexttopic">Next topic →</button>` : ""}</div>
-      ${missed.length ? `<div class="miss"><h3 style="font-size:20px">What you missed</h3>${missed.map(([q, k]) => `<div><b>${q.q}</b><span style="color:var(--ok)">Answer: ${q.o[q.a]}</span><p style="margin:4px 0 0;font-size:15px">${q.why}</p>${topicBy(q.t).learn ? `<p style="margin:4px 0 0;font-size:14px"><a style="color:var(--cob)" href="${topicBy(q.t).learn.url}">${topicBy(q.t).learn.short}</a></p>` : ""}</div>`).join("")}</div>` : ""}</div>`;
+      ${missed.length ? `<div class="miss"><h3 style="font-size:20px">What you missed</h3>${missed.map(([q, k]) => `<div><b>${q.q}</b><span style="color:var(--ok)">Answer: ${q.o[q.a]}</span><div style="margin:4px 0 0;font-size:15px">${workList(q)}</div>${topicBy(q.t).learn ? `<p style="margin:4px 0 0;font-size:14px"><a style="color:var(--cob)" href="${topicBy(q.t).learn.url}">${topicBy(q.t).learn.short}</a></p>` : ""}</div>`).join("")}</div>` : ""}</div>`;
     $("retry").onclick = () => { S.tries[S.topic] = attempt() + 1; S.i = 0; S.answers = []; S.order = null; render(); save(); };
     if ($("retrymiss")) $("retrymiss").onclick = () => { const was = attempt(); S.order = missed.map(([q]) => [q.t, q.k]); S.topic = 0; S.tries[0] = Math.max(was, S.tries[0] || 0) + 1; S.i = 0; S.answers = []; chips(); render(); save(); };
     if ($("nexttopic")) $("nexttopic").onclick = () => setTopic(S.topic + 1);
@@ -201,8 +209,8 @@ function renderTest() {
   let fb = "";
   if (answered) {
     const ok = ans === q.a;
-    fb = ok ? `<div class="fb ok" role="status"><h3>Right.</h3><p>${q.why}</p></div>`
-            : `<div class="fb no" role="status"><h3>Not quite. The answer is ${L[q.a]}: ${q.o[q.a]}</h3>${explainer(q, ans, tt)}${teach(tt)}</div>`;
+    fb = ok ? `<div class="fb ok" role="status"><h3>Right.</h3>${workList(q)}</div>`
+            : `<div class="fb no" role="status"><h3>Not quite. The answer is ${L[q.a]}: ${q.o[q.a]}</h3>${explainer(q, ans, tt)}${teach(tt, true)}</div>`;
   }
   $("stage").innerHTML = `<div class="q"><p class="qn">Question ${S.i + 1} of ${n}${S.topic ? "" : ` · topic ${tt.n}: ${tt.short}`}</p>${q.ref ? `<div class="ref"><span>${S.topic ? `From question ${q.ref.k + 1}` : "From the earlier question"}</span>${q.ref.q}</div>` : ""}<p class="qt">${q.q}</p>${q.formula ? `<div class="formula"><p><span>Formula</span>${q.formula}</p>${q.where && q.where.length ? `<dl>${q.where.map(([sym, m]) => `<div><dt>${sym}</dt><dd>${m}</dd></div>`).join("")}</dl>` : ""}</div>` : ""}
     <div class="opts">${q.o.map((o, k) => `<button data-k="${k}" ${answered ? "disabled" : ""} class="${answered ? (k === q.a ? "right" : (k === ans ? "wrong" : "")) : ""}"><span class="k">${L[k]}</span><span>${o}</span></button>`).join("")}</div>
@@ -224,49 +232,122 @@ const speakify = t => plain(t).replace(/−/g, " minus ").replace(/×/g, " times
 // then one part per line with its meaning underneath, equals signs lined up, the answer boxed at the bottom.
 // The working, one line per step, top to bottom. Written steps are used as they are (a chain "a → b → c" becomes
 // separate lines); an equation question without written steps gets its explanation split into one step per calculation.
+const words = h => new Set(plain(String(h)).toLowerCase().match(/[a-z]{3,}|\$?\d+(\.\d+)?/g) || []);
+function best(list, q, key) {
+  if (!list || !list.length) return null;
+  const qw = words(q.q + " " + (q.formula || "") + " " + q.o[q.a]); let top = list[0], hi = -1;
+  list.forEach(x => { let sc = 0; words(key(x)).forEach(w => { if (qw.has(w)) sc++; }); if (sc > hi) { hi = sc; top = x; } });
+  return top;
+}
+// Teacher-style explainer: start from the idea, say exactly why the picked answer is wrong, show the graph and the
+// formula with what each letter means, then work it top to bottom (first, next, finally) and land on the answer.
+const numOf = h => { const m = plain(String(h)).replace(/−/g, "-").replace(/,/g, "").match(/-?\d*\.?\d+/); return m ? parseFloat(m[0]) : null; };
+const same = (a, b) => a != null && b != null && Math.abs(a - b) <= Math.max(0.006, Math.abs(b) * 0.002);
+function diagnose(q, ans, W) {
+  if (q.notes[ans]) return q.notes[ans];
+  const v = numOf(q.o[ans]), right = numOf(q.o[q.a]), isNum = /\d/.test(plain(q.o[ans])) && plain(q.o[ans]).length < 18;
+  if (!isNum || v == null) return "That choice doesn't fit how this works. Let's start from the idea and build it up.";
+  for (let k = 0; k < W.length - 1; k++) {
+    const segs = plain(W[k][0]).replace(/−/g, "-").replace(/,/g, "").split("=").slice(1).map(x => x.trim());
+    if (segs.some(x => /^\$?-?\d*\.?\d+(\s|%|m\b|$)/.test(x) && same(numOf(x), v)))
+      return `${plain(q.o[ans])} is the number from step ${k + 1} (${W[k][0]}). That's a stop on the way, not the end: there's more to do after it.`;
+  }
+  if (right != null && right !== 0 && same(v, -right)) return "Right size, wrong sign. Watch the minus signs in the steps below.";
+  const given = (plain(q.q).replace(/−/g, "-").replace(/,/g, "").match(/-?\d*\.?\d+/g) || []).map(Number);
+  if (given.some(g => same(g, v))) return `${plain(q.o[ans])} is a number the question gives you. It's an input, not the result: it still has to go through the formula.`;
+  return "That's not where the math lands. Let's build it from the start and see where each number comes from.";
+}
 function workSteps(q) {
   if (q.steps && q.steps.length) return q.steps.flatMap(st => { const [m, nt] = Array.isArray(st) ? st : [st, ""], ps = String(m).split(/\s+→\s+/);
     return ps.map((x, j) => [x, j === ps.length - 1 ? nt : ""]); });
-  if (!q.formula) return [];
-  return String(q.why).split(/(?<=\.)\s+(?=\S)|;\s+|\s+→\s+/).map(x => x.trim().replace(/\.$/, "")).filter(Boolean)
-    .map(x => /=|[<>≈]/.test(plain(x)) ? [x, ""] : ["", x]);
+  const why = String(q.why || "");
+  if (!q.formula && !/\s→\s|=/.test(plain(why))) return [];
+  const out = [];
+  why.split(/(?<=\.)\s+(?=\S)|;\s+/).map(x => x.trim().replace(/\.$/, "")).filter(Boolean).forEach(sent => {
+    let lead = "", body = sent;
+    const c = /^([^=:]{3,70}?):\s+(.*[=<>≈].*)$/.exec(sent);   // "Set equal to 4Q: 8/Q = 2Q" → math line, with the words as its note
+    if (c) { lead = c[1]; body = c[2]; }
+    body.split(/\s+→\s+/).forEach((x, j) => {
+      const isMath = /[=<>≈]/.test(plain(x));
+      out.push(isMath ? [x, j === 0 ? lead : ""] : ["", (j === 0 && lead ? lead + ": " : "") + x]);
+    });
+  });
+  return out;
+}
+// compact top-to-bottom working for the "Right." box and the end-of-test review
+function workList(q) {
+  const W = workSteps(q);
+  if (W.length < 2) return `<p>${q.why}</p>`;
+  return `<ol class="wk">${W.map(([m, nt], k) => `<li><span class="wn">${k + 1}</span><div>${m ? `<div class="wm">${m}</div>` : ""}${nt ? `<div class="wt">${nt}</div>` : ""}</div></li>`).join("")}</ol>`;
 }
 function xpLines(q, ans, t) {
-  const R = [{kind: "pick", lab: "Your answer", math: q.o[ans], note: q.notes[ans] || "That isn't it. Here is why, step by step."}];
-  const W = workSteps(q);
-  if (W.length) {
-    if (q.formula) R.push({kind: "fx", lab: "The formula", math: q.formula, note: (q.where || []).map(([s, m]) => `<b>${s}</b> = ${m}`).join("<br>")});
-    W.forEach(([m, nt], k) => R.push({kind: "step", lab: W.length > 1 ? `Step ${k + 1}` : "Why", n: W.length > 1 ? k + 1 : 0, math: m, note: nt}));
+  const W = workSteps(q), work = W.length > 0;
+  const R = [{kind: "idea", lab: "Start here: the idea", note: t.big, say: `Let's start from the beginning. ${t.big}`}];
+  const why = diagnose(q, ans, W);
+  const fig = best(t.figs, q, f => f.cap);
+  if (fig) R.push({kind: "graph", lab: "See it on a graph", fig, note: fig.cap, say: `Look at the graph. ${fig.cap}`});
+  R.push({kind: "pick", lab: "Why your answer is off", math: q.o[ans], note: why, say: `You picked ${q.o[ans]}. ${why}`});
+  if (work) {
+    const dict = {}; (q.where || []).forEach(([s, m]) => dict[plain(s).trim()] = m);
+    if (q.formula) R.push({kind: "fx", lab: "The formula, and what each letter means", math: q.formula,
+      note: (q.where || []).map(([s, m]) => `<b>${s}</b> = ${m}`).join("<br>"),
+      say: `Here's the tool for this: ${q.formula}. ` + (q.where || []).map(([s, m]) => `${s} means ${m}`).join(". ")});
+    W.forEach(([m, nt], k) => {
+      const last = k === W.length - 1, lead = W.length === 1 ? "" : k === 0 ? "First" : last ? "Finally" : "Next";
+      let note = nt; const lhs = plain(m).split("=")[0].trim();
+      if (!note && dict[lhs]) note = `${lhs} is ${dict[lhs]}`;
+      if (!note && last && W.length > 1) note = "That's the number the question asks for.";
+      R.push({kind: "step", lab: W.length > 1 ? `Step ${k + 1}${lead ? " · " + lead.toLowerCase() : ""}` : "Work it out", n: W.length > 1 ? k + 1 : 0, math: m, note,
+        say: `${lead ? lead + ", " : ""}${m}. ${note || ""}`});
+    });
   } else {
-    R.push({kind: "idea", lab: "Why", note: q.why}); R.push({kind: "idea", lab: "The idea", note: t.big});
+    R.push({kind: "idea", lab: "Why the right answer works", note: q.why, say: q.why});
   }
-  R.push({kind: "answer", lab: "Answer", math: q.o[q.a], note: ""});
+  const trap = best(t.traps, q, x => x);
+  if (trap) R.push({kind: "trap", lab: "Watch out next time", note: trap, say: `One thing to watch out for next time. ${trap}`});
+  R.push({kind: "answer", lab: "So the answer is", math: q.o[q.a], note: work ? "" : "Read it once more with the idea above in mind: it should feel obvious now.",
+    say: `So the answer is ${q.o[q.a]}.`});
   return R;
 }
-const BADGE = {pick: "✗", fx: "ƒ", idea: "?", answer: "✓"};
+const BADGE = {pick: "✗", fx: "ƒ", idea: "💡", graph: "📈", trap: "⚠", answer: "✓"};
 function row(r, i) {
-  return `<li class="xr ${r.kind}" data-i="${i}"><span class="sn" aria-hidden="true">${r.n || BADGE[r.kind] || "?"}</span><div><div class="sl">${r.lab}</div>${r.math ? `<div class="mm">${r.math}</div>` : ""}${r.note ? `<div class="nt">${r.note}</div>` : ""}</div></li>`;
+  return `<li class="xr ${r.kind}" data-i="${i}"><span class="sn" aria-hidden="true">${r.n || BADGE[r.kind] || "?"}</span><div><div class="sl">${r.lab}</div>${r.math ? `<div class="mm">${r.math}</div>` : ""}${r.fig ? `<figure class="xg"><img src="${r.fig.src}" alt="${plain(r.fig.cap).replace(/"/g, "&quot;")}"></figure>` : ""}${r.note ? `<div class="nt">${r.note}</div>` : ""}</div></li>`;
 }
+let XPR = [];
 function explainer(q, ans, t) {
-  const R = xpLines(q, ans, t);
-  return `<div class="xp" id="xp" data-n="${R.length}"><div class="xph"><b>${workSteps(q).length > 1 ? "Let's work it out, step by step" : "Why that's not it"}</b>
-    <span class="xpc"><button class="btn ghost sm" id="xphear">Hear it</button></span></div>
-    <ol class="xpl">${R.map(row).join("")}</ol></div>`;
+  const R = xpLines(q, ans, t); XPR = R;
+  return `<div class="xp" id="xp" data-n="${R.length}"><div class="xph"><b>Let's go through it together</b>
+    <span class="xpc"><button class="btn ghost sm" id="xphear">Hear it</button><button class="btn ghost sm" id="xpre">Replay</button><button class="btn ghost sm" id="xpall">Show all</button></span></div>
+    <ol class="xpl">${R.map(row).join("")}</ol><div class="xpbar"><span id="xpprog"></span></div></div>`;
 }
 // stop any explainer audio (called whenever the question, topic or view changes)
 function quiet() { try { TTS && TTS.stop(); } catch (e) {} if (XP) XP.stop(); XP = null; }
+// Plays like a short video: the cards appear one at a time, top to bottom, at reading pace (or in step with the voice).
 function startXP() {
   const box = $("xp"); if (!box) return;
-  const items = [...box.querySelectorAll(".xpl .xr")], hear = $("xphear");
-  const stop = () => { items.forEach(li => li.classList.remove("now")); if (hear) { delete hear.dataset.on; hear.textContent = "Hear it"; } };
-  XP = { show(k) { items.forEach((li, j) => li.classList.toggle("now", j === k)); }, stop };
+  const items = [...box.querySelectorAll(".xpl .xr")], n = items.length, hear = $("xphear"), prog = $("xpprog");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = 0, i = -1;
+  const reveal = (k, now) => { for (let j = 0; j <= Math.min(k, n - 1); j++) items[j].classList.add("on"); i = Math.max(i, Math.min(k, n - 1));
+    items.forEach((li, j) => li.classList.toggle("now", now && j === k)); if (prog) prog.style.width = ((i + 1) / n * 100) + "%"; };
+  const play = () => { clearTimeout(timer); items.forEach(li => li.classList.remove("on", "now")); i = -1;
+    if (reduced) return reveal(n - 1);
+    const step = () => { reveal(i + 1, true); if (i < n - 1) timer = setTimeout(step, Math.min(7000, Math.max(2000, items[i].textContent.length * 38)));
+      else timer = setTimeout(() => items.forEach(li => li.classList.remove("now")), 2500); };
+    step(); };
+  const voiceOff = () => { if (hear) { delete hear.dataset.on; hear.textContent = "Hear it"; } };
+  const stop = () => { clearTimeout(timer); reveal(n - 1); items.forEach(li => li.classList.remove("now")); voiceOff(); };
+  XP = { show(k) { clearTimeout(timer); reveal(k, true); items[k] && items[k].scrollIntoView({block: "nearest", behavior: "smooth"}); }, stop };
+  play();
+  $("xpre").onclick = () => { try { TTS && TTS.stop(); } catch (e) {} voiceOff(); play(); };
+  $("xpall").onclick = () => { try { TTS && TTS.stop(); } catch (e) {} stop(); };
   if (!TTS) { hear.hidden = true; return; }
   hear.onclick = () => {
-    if (hear.dataset.on) { quiet(); startXP(); return; }
+    if (hear.dataset.on) { try { TTS.stop(); } catch (e) {} stop(); return; }
     try { TTS.stop(); } catch (e) {}
-    hear.dataset.on = "1"; hear.textContent = "Stop";
-    const say = li => speakify([li.querySelector(".sl"), li.querySelector(".mm"), li.querySelector(".nt")].filter(Boolean).map(e => e.innerHTML).join(". "));
-    TTS.speak(items.map((li, k) => ({text: say(li), id: String(k), language: "en"}))).then(stop, stop);
+    hear.dataset.on = "1"; hear.textContent = "Stop"; play();
+    const R = XPR;
+    TTS.speak(items.map((li, k) => ({text: speakify(R[k] && R[k].say || li.textContent), id: String(k), language: "en"}))).then(stop, stop);
   };
 }
 function pick(k) { if (S.answers[S.i] !== undefined) return; S.answers[S.i] = k; renderTest(); save(); const nb = $("next"); if (nb) nb.focus({preventScroll: true}); }

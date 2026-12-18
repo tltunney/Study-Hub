@@ -4,7 +4,8 @@ Writes OUT_DIR/index.html (one self-contained page). Rebuild after links change 
 "learn it" links point at the videos or infographics."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import load, strip, esc, title_of, topic_link, link, json_for_script, TEMPLATES, die
+import base64
+from common import load, strip, esc, title_of, topic_link, link, fig_path, json_for_script, TEMPLATES, die
 from questions import expand
 
 def main(course_path, out_dir):
@@ -26,7 +27,13 @@ def main(course_path, out_dir):
             learn = {'url': info, 'label': f'Open the topic {t["n"]} infographic page', 'short': f'Topic {t["n"]} infographic'}
         elif video and t.get('video'):
             learn = {'url': f'{video}#topic-{t["n"]}', 'label': f'Watch the topic {t["n"]} video', 'short': f'Topic {t["n"]} video'}
-        data.append({'n': t['n'], 'part': t.get('part'), 'title': t['title'], 'short': t['short'], 'big': t['big'],
+        figs = []  # the topic's graphs, embedded so the wrong-answer explainer can show them
+        for f in t.get('figures', [])[:3]:
+            fp = fig_path(c, f)
+            if os.path.exists(fp) and os.path.getsize(fp) < 400_000:
+                mime = 'image/svg+xml' if fp.endswith('.svg') else 'image/png' if fp.endswith('.png') else 'image/jpeg'
+                figs.append({'src': f'data:{mime};base64,' + base64.b64encode(open(fp, 'rb').read()).decode(), 'cap': f.get('caption', '')})
+        data.append({'n': t['n'], 'part': t.get('part'), 'title': t['title'], 'short': t['short'], 'big': t['big'], 'figs': figs, 'traps': t.get('traps', [])[:3],
                      'rules': t['rules'], 'learn': learn,
                      'quiz': quiz,
                      'cards': [list(cd) for cd in t['cards']]})
