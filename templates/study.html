@@ -119,18 +119,16 @@ main{padding:22px 0 40px}
 .xp{margin:12px 0;padding:14px 16px;border-radius:12px;background:#0f1b33;color:#eef2ff;border:1px solid #2a3c66}
 .xph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.xph b{font-size:15px;color:#8fb0ff}
 .xpc{display:flex;gap:6px}.xp .btn.sm{min-height:36px;padding:4px 14px;font-size:14px;background:transparent;color:#eef2ff;border:1px solid #5b7cf0;border-radius:999px}.xp .btn.sm:hover{background:#1c2d55}
-.xpl{margin:0;padding:0;list-style:none}
-.xr{opacity:0;clip-path:inset(0 100% 0 0);margin:0;padding:2px 0}.xr.on{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .9s ease,opacity .2s}
-.xr .dn{display:block;text-align:left;padding-left:34%;color:#5b7cf0;font-size:15px;line-height:1.1}
-.mm{display:grid;grid-template-columns:minmax(0,34%) 1.6em minmax(0,1fr);align-items:baseline;font:700 19px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-.mm .l{text-align:right}.mm .e{text-align:center;color:#8fb0ff}.mm .w{grid-column:1/-1;font-family:system-ui,sans-serif}
-.nt{font:500 14px/1.45 system-ui,sans-serif;color:#b8c4e6;padding-left:calc(34% + 1.6em)}
-.xr.pick .mm,.xr.pick .nt,.xr.idea .nt{padding-left:0}.xr.pick .mm .w{color:#ffb4a3}.xr.idea .nt{font-size:15px;color:#dbe3ff}
-.xr.fx .mm{color:#dbe3ff}.xr.fx .nt{font-size:13px}
-.xr.answer .mm .w{display:inline-block;justify-self:start;border:2px solid #5ee0a0;color:#5ee0a0;border-radius:8px;padding:2px 12px;margin-top:4px}
-@media (max-width:560px){.mm{grid-template-columns:1fr;font-size:17px}.mm .l{text-align:left}.mm .e{display:none}.mm .r::before{content:"= "}.nt{padding-left:0}.xr .dn{padding-left:0}}
-.xpbar{height:4px;background:#24345e;border-radius:4px;margin-top:10px;overflow:hidden}.xpbar span{display:block;height:100%;width:0;background:#8fb0ff;transition:width .4s}
-@media (prefers-reduced-motion:reduce){.xr{opacity:1;clip-path:none}}
+.xpl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.xr{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:#16264a;border:1px solid #24345e;transition:border-color .2s,background .2s}
+.xr.now{border-color:#8fb0ff;background:#1f3466}
+.sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 system-ui,sans-serif;background:#2a3c66;color:#dbe3ff}
+.xr.step .sn{background:#5b7cf0;color:#fff}.xr.pick .sn{background:#5c2626;color:#ffb4a3}.xr.answer .sn{background:#1f5c43;color:#5ee0a0}
+.sl{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8fb0ff;margin:1px 0 4px}
+.mm{font:700 19px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#fff;overflow-wrap:break-word}
+.nt{font:500 15px/1.5 system-ui,sans-serif;color:#c9d4f2;margin-top:4px}
+.xr.pick .mm{color:#ffb4a3}.xr.answer .mm{color:#5ee0a0}.xr.idea .nt{margin-top:0;color:#e3e9ff}
+@media (max-width:560px){.mm{font-size:17px}.xr{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 10px}.sn{width:28px;height:28px;font-size:14px}}
 </style>
 <footer style="border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px">
 <div class="wrap">Keys: 1–4 or A–D answer · Enter next · Space flips a flashcard · ← → move between cards. Questions are new practice items built from your lectures and the Exam 1–3 and final practice keys.</div>
@@ -177,6 +175,7 @@ function teach(t) {
   return `<div class="teach"><p class="tl">The idea behind it: topic ${t.n}, ${t.title}</p><p style="margin:0">${t.big}</p><ul>${t.rules.map(r => `<li>${r}</li>`).join("")}</ul>${t.learn ? `<p style="margin:10px 0 0"><a href="${t.learn.url}">${t.learn.label}</a></p>` : ""}</div>`;
 }
 function renderTest() {
+  quiet();
   const qs = questions(), n = qs.length;
   const t = S.topic ? topicBy(S.topic) : null;
   $("title").textContent = t ? `Topic ${t.n}: ${t.title}` : `Mixed mock ${CFG.exam}`;
@@ -210,6 +209,7 @@ function renderTest() {
     ${fb}${answered ? `<div class="row"><button class="btn" id="next">${S.i + 1 < n ? "Next question" : "See my score"}</button></div>` : ""}</div>`;
   document.querySelectorAll(".opts button").forEach(b => b.onclick = () => pick(+b.dataset.k));
   if ($("next")) { $("next").onclick = next; }
+  startXP();
 }
 // Wrong-answer explainer: a small animated whiteboard that works the problem with this version's numbers
 // (or says why the picked choice is wrong), narrated in a Claude voice when the viewer asks to hear it.
@@ -222,45 +222,54 @@ const speakify = t => plain(t).replace(/−/g, " minus ").replace(/×/g, " times
   .replace(/²/g, " squared").replace(/½/g, "one half").replace(/\//g, " over ").replace(/\s+/g, " ");
 // Each row: {math, note, kind}. Number questions run top to bottom like a worked solution on paper: the formula,
 // then one part per line with its meaning underneath, equals signs lined up, the answer boxed at the bottom.
+// The working, one line per step, top to bottom. Written steps are used as they are (a chain "a → b → c" becomes
+// separate lines); an equation question without written steps gets its explanation split into one step per calculation.
+function workSteps(q) {
+  if (q.steps && q.steps.length) return q.steps.flatMap(st => { const [m, nt] = Array.isArray(st) ? st : [st, ""], ps = String(m).split(/\s+→\s+/);
+    return ps.map((x, j) => [x, j === ps.length - 1 ? nt : ""]); });
+  if (!q.formula) return [];
+  return String(q.why).split(/(?<=\.)\s+(?=\S)|;\s+|\s+→\s+/).map(x => x.trim().replace(/\.$/, "")).filter(Boolean)
+    .map(x => /=|[<>≈]/.test(plain(x)) ? [x, ""] : ["", x]);
+}
 function xpLines(q, ans, t) {
-  const R = [{kind: "pick", math: `You picked ${q.o[ans]}`, note: q.notes[ans] || "That isn't it. Here is why, step by step."}];
-  if (q.steps && q.steps.length) {
-    if (q.formula) R.push({kind: "fx", math: q.formula, note: (q.where || []).map(([s, m]) => `${s} = ${m}`).join(" · ") || "Start from the formula."});
-    q.steps.forEach(st => R.push(Array.isArray(st) ? {kind: "step", math: st[0], note: st[1]} : {kind: "step", math: st, note: ""}));
+  const R = [{kind: "pick", lab: "Your answer", math: q.o[ans], note: q.notes[ans] || "That isn't it. Here is why, step by step."}];
+  const W = workSteps(q);
+  if (W.length) {
+    if (q.formula) R.push({kind: "fx", lab: "The formula", math: q.formula, note: (q.where || []).map(([s, m]) => `<b>${s}</b> = ${m}`).join("<br>")});
+    W.forEach(([m, nt], k) => R.push({kind: "step", lab: W.length > 1 ? `Step ${k + 1}` : "Why", n: W.length > 1 ? k + 1 : 0, math: m, note: nt}));
   } else {
-    R.push({kind: "idea", math: "Why", note: q.why}); R.push({kind: "idea", math: "The idea", note: t.big});
+    R.push({kind: "idea", lab: "Why", note: q.why}); R.push({kind: "idea", lab: "The idea", note: t.big});
   }
-  R.push({kind: "answer", math: `Answer: ${q.o[q.a]}`, note: ""});
+  R.push({kind: "answer", lab: "Answer", math: q.o[q.a], note: ""});
   return R;
 }
+const BADGE = {pick: "✗", fx: "ƒ", idea: "?", answer: "✓"};
 function row(r, i) {
-  const m = r.kind === "step" || r.kind === "fx" ? /^(.*?)\s=\s(.*)$/.exec(r.math) : null;
-  const math = m ? `<span class="l">${m[1]}</span><span class="e">=</span><span class="r">${m[2]}</span>` : `<span class="w">${r.math}</span>`;
-  return `<li class="xr ${r.kind}" data-i="${i}">${i ? '<span class="dn" aria-hidden="true">↓</span>' : ""}<div class="mm">${math}</div>${r.note ? `<div class="nt">${r.note}</div>` : ""}</li>`;
+  return `<li class="xr ${r.kind}" data-i="${i}"><span class="sn" aria-hidden="true">${r.n || BADGE[r.kind] || "?"}</span><div><div class="sl">${r.lab}</div>${r.math ? `<div class="mm">${r.math}</div>` : ""}${r.note ? `<div class="nt">${r.note}</div>` : ""}</div></li>`;
 }
 function explainer(q, ans, t) {
   const R = xpLines(q, ans, t);
-  return `<div class="xp" id="xp" data-n="${R.length}"><div class="xph"><b>${q.steps ? "Let's work it out, step by step" : "Why that's not it"}</b>
-    <span class="xpc"><button class="btn ghost sm" id="xphear">Hear it</button><button class="btn ghost sm" id="xpre">Replay</button></span></div>
-    <ol class="xpl">${R.map(row).join("")}</ol><div class="xpbar"><span id="xpprog"></span></div></div>`;
+  return `<div class="xp" id="xp" data-n="${R.length}"><div class="xph"><b>${workSteps(q).length > 1 ? "Let's work it out, step by step" : "Why that's not it"}</b>
+    <span class="xpc"><button class="btn ghost sm" id="xphear">Hear it</button></span></div>
+    <ol class="xpl">${R.map(row).join("")}</ol></div>`;
 }
+// stop any explainer audio (called whenever the question, topic or view changes)
+function quiet() { try { TTS && TTS.stop(); } catch (e) {} if (XP) XP.stop(); XP = null; }
 function startXP() {
   const box = $("xp"); if (!box) return;
-  const items = [...box.querySelectorAll(".xpl .xr")], n = items.length;
-  let timer = 0, i = -1;
-  XP = { show(k, fromVoice) { for (let j = 0; j <= Math.min(k, n - 1); j++) items[j].classList.add("on"); i = Math.max(i, k);
-           $("xpprog") && ($("xpprog").style.width = ((i + 1) / n * 100) + "%"); if (fromVoice) clearTimeout(timer); },
-         play() { clearTimeout(timer); items.forEach(li => li.classList.remove("on")); i = -1;
-           const step = () => { XP.show(i + 1); if (i < n - 1) timer = setTimeout(step, Math.max(1700, plain(items[i].innerHTML).length * 45)); };
-           if (matchMedia("(prefers-reduced-motion: reduce)").matches) XP.show(n - 1); else step(); } };
-  XP.play();
-  $("xpre").onclick = () => { try { TTS && TTS.stop(); } catch (e) {} XP.play(); };
-  const hear = $("xphear");
-  if (!TTS) hear.hidden = true;
-  else hear.onclick = () => { clearTimeout(timer); items.forEach(li => li.classList.remove("on")); i = -1;
-    TTS.speak(items.map((li, k) => ({text: speakify((li.querySelector('.mm')?.innerHTML || '') + '. ' + (li.querySelector('.nt')?.innerHTML || '')), id: String(k), language: "en"}))).catch(() => XP.show(n - 1)); };
+  const items = [...box.querySelectorAll(".xpl .xr")], hear = $("xphear");
+  const stop = () => { items.forEach(li => li.classList.remove("now")); if (hear) { delete hear.dataset.on; hear.textContent = "Hear it"; } };
+  XP = { show(k) { items.forEach((li, j) => li.classList.toggle("now", j === k)); }, stop };
+  if (!TTS) { hear.hidden = true; return; }
+  hear.onclick = () => {
+    if (hear.dataset.on) { quiet(); startXP(); return; }
+    try { TTS.stop(); } catch (e) {}
+    hear.dataset.on = "1"; hear.textContent = "Stop";
+    const say = li => speakify([li.querySelector(".sl"), li.querySelector(".mm"), li.querySelector(".nt")].filter(Boolean).map(e => e.innerHTML).join(". "));
+    TTS.speak(items.map((li, k) => ({text: say(li), id: String(k), language: "en"}))).then(stop, stop);
+  };
 }
-function pick(k) { if (S.answers[S.i] !== undefined) return; S.answers[S.i] = k; renderTest(); save(); if (k !== questions()[S.i].a) startXP(); const nb = $("next"); if (nb) nb.focus({preventScroll: true}); }
+function pick(k) { if (S.answers[S.i] !== undefined) return; S.answers[S.i] = k; renderTest(); save(); const nb = $("next"); if (nb) nb.focus({preventScroll: true}); }
 function next() { S.i++; renderTest(); save(); window.scrollTo({top: $("main").offsetTop - 10, behavior: "smooth"}); }
 function deck() {
   if (!S.deck) {
@@ -293,6 +302,7 @@ function renderCards() {
   $("learn").onclick = () => { const rest = d.filter(([a, b]) => !S.known[keyOf(a, b)]); if (rest.length) { S.deck = rest; S.cardI = 0; S.flipped = false; renderCards(); save(); } };
 }
 function render() {
+  quiet();
   chips();
   $("m-test").setAttribute("aria-pressed", S.mode === "test"); $("m-cards").setAttribute("aria-pressed", S.mode === "cards");
   if (S.mode === "test") renderTest(); else renderCards();
