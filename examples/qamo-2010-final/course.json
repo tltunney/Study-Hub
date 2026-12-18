@@ -1,0 +1,5096 @@
+{
+ "course": {
+  "code": "QAMO 2010",
+  "name": "Intro business economics",
+  "term": "Fall 2026"
+ },
+ "exam": {
+  "name": "Final",
+  "title": "QAMO 2010 final",
+  "cumulative": true,
+  "facts": [
+   "60 questions: 12 T/F + 48 MC",
+   "120 minutes",
+   "Formula sheet only"
+  ],
+  "stats": [
+   [
+    "60",
+    "questions (12 true/false, 48 multiple choice)"
+   ],
+   [
+    "120",
+    "minutes: about 2 minutes per question"
+   ]
+  ],
+  "checklist": [
+   [
+    "Before you start",
+    [
+     "Pencil and student ID",
+     "60 questions in 120 minutes: about 2 minutes each",
+     "Only the formula sheet is allowed"
+    ]
+   ],
+   [
+    "While you work",
+    [
+     "Underline NOT and EXCEPT in every question",
+     "Sketch the graph before you calculate",
+     "Check signs: markups and elasticities",
+     "Read prices from demand, not MR or MC"
+    ]
+   ],
+   [
+    "Last 10 minutes",
+    [
+     "Answer every question: no penalty for guessing",
+     "Recheck true/false on sunk costs and efficiency",
+     "Recheck tax and price-control directions",
+     "Make sure every bubble is filled"
+    ]
+   ]
+  ],
+  "tip": "Read every question twice, especially the ones that say NOT."
+ },
+ "parts": {
+  "1": "Foundations",
+  "2": "Firms & strategy",
+  "3": "Competitive markets"
+ },
+ "speak": {
+  "QAMO 2010": "Q A M O twenty-ten",
+  "Nvidia": "En-vidia",
+  "Coase": "Kohz"
+ },
+ "source_note": "Questions are new practice items built from your lectures and the Exam 1–3 and final practice keys.",
+ "links": {
+  "study": "",
+  "video": "",
+  "infographics": "",
+  "doc": "",
+  "hub": ""
+ },
+ "topics": [
+  {
+   "n": 1,
+   "part": 1,
+   "lecture": "Lectures 1.2–1.3",
+   "title": "Rational thinking",
+   "short": "Rational thinking",
+   "nav": "Rational thinking",
+   "big": "Economics assumes people <b>optimize</b>: they make purposeful choices, not necessarily selfish ones. Three tools follow: ignore <b>sunk costs</b>, count <b>opportunity costs</b>, and use <b>marginal analysis</b> to find the best choice.",
+   "rules": [
+    "<b>Optimizing</b> ≠ selfish. The big question: when does individual optimizing help the group (invisible hand) or hurt it (Prisoners' Dilemma)?",
+    "<b>Sunk cost</b>: already spent, can't be recovered. Decisions look <i>forward</i>, so a sunk cost can't be the only reason for a choice.",
+    "<b>Opportunity cost</b>: the value of the best alternative you give up.",
+    "<b>Marginal analysis</b>: compare nearby choices (5 vs 4 or 6), not far-away ones (5 vs 500)."
+   ],
+   "formulas": [
+    "Full cost = price paid + value of the best alternative given up"
+   ],
+   "example": {
+    "title": "Sunk cost: should you switch stocks?",
+    "setup": "You paid $150 for GM, now $100. Nvidia is also $100. At year-end GM will be $110 and Nvidia $200.",
+    "steps": [
+     "Look forward only. Keep GM: $100 → $110, a $10 gain.",
+     "Switch: $100 into Nvidia → $200, a $100 gain.",
+     "The $150 you paid is the same either way, so it can't change the decision."
+    ],
+    "answer": "Switch. Holding GM \"to get back to even\" is the sunk cost fallacy.",
+    "answer_card": "Switch to Nvidia: +$100 beats +$10. The $150 already paid is sunk, so it can’t decide anything."
+   },
+   "traps": [
+    "\"The basic assumption is that people are selfish\" is false: it's that people optimize.",
+    "Sunk costs can't be the sole reason for a decision.",
+    "Marginal means nearby choices. A flat spot is a candidate for the top, though it might be only a local top."
+   ],
+   "on_the_exam": [
+    "True/False on the core assumption and on sunk costs.",
+    "\"Should Lara go to yoga?\" style opportunity-cost questions.",
+    "Spotting marginal (one-step) comparisons."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig01.svg",
+     "caption": "Marginal analysis: keep stepping while profit rises; stop when the next step goes down."
+    },
+    {
+     "file": "figures/fig01b.svg",
+     "caption": "Opportunity cost: skipping work costs Lara her $70 wage on top of the $15 fee."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The basic assumption in economics is that people are:",
+     "o": [
+      "Selfish",
+      "Optimizing",
+      "Profit-maximizing",
+      "Irrational"
+     ],
+     "a": 1,
+     "why": "Economics assumes optimizing individuals: purposeful, rational choices. They need not be selfish or profit-obsessed."
+    },
+    {
+     "q": "You paid $40 for a concert ticket but feel sick tonight. What should decide whether you go?",
+     "o": [
+      "The $40 you already paid",
+      "How much you'd enjoy it tonight vs. staying home",
+      "Whether you can get a refund later",
+      "What your friends paid"
+     ],
+     "a": 1,
+     "why": "The $40 is sunk: you lose it either way. Optimizing is forward-looking, so compare tonight's benefits and costs only."
+    },
+    {
+     "q": "Lara gets $80 of enjoyment from a $15 yoga class. If she skips it she earns $70 at work (and work is neutral). Her full cost of going is:",
+     "o": [
+      "$15",
+      "$70",
+      "$85",
+      "$65"
+     ],
+     "a": 2,
+     "why": "Full cost = the $15 fee plus the $70 wage she gives up = $85. Since $85 > $80, she shouldn't go (if work is neither fun nor miserable)."
+    },
+    {
+     "q": "Marginal analysis means:",
+     "o": [
+      "Comparing your choice with nearby choices",
+      "Comparing your choice with the most extreme option",
+      "Ignoring costs",
+      "Averaging all options"
+     ],
+     "a": 0,
+     "why": "Marginal = one small step: 5 units vs 4 or 6. Take a step; if things improve, keep going."
+    },
+    {
+     "q": "Profit is $500 with 4 workers, $560 with 5, $580 with 6, $570 with 7. Marginal analysis says hire:",
+     "o": [
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "why": "4→5 adds $60, 5→6 adds $20, 6→7 loses $10. Stop at 6, the top of the hill."
+    }
+   ],
+   "cards": [
+    [
+     "Core assumption of economics",
+     "People are optimizing individuals: purposeful and rational, not necessarily selfish."
+    ],
+    [
+     "Sunk cost",
+     "Money already spent that can't be recovered. Never the sole reason for a decision."
+    ],
+    [
+     "Sunk cost fallacy",
+     "Letting past, unrecoverable spending drive a forward-looking choice."
+    ],
+    [
+     "Opportunity cost",
+     "The value of the best alternative you give up by choosing something."
+    ],
+    [
+     "Marginal analysis",
+     "Compare nearby choices. If a small step raises your payoff, keep going; if it lowers it, step back."
+    ],
+    [
+     "The big question of economics",
+     "When does individual optimization lead to good outcomes for the group?"
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Welcome to the QAMO 2010 final review: seventeen topics, one at a time. Topic one, rational thinking. Economics assumes people optimize. They make purposeful choices with what they know.",
+     {
+      "rb": "big",
+      "b": [
+       "# Rational thinking",
+       "People OPTIMIZE",
+       "(not \"people are selfish\")"
+      ],
+      "act": "wave",
+      "say": "Welcome!"
+     }
+    ],
+    [
+     "A",
+     "Wait, so the assumption isn't that everyone is selfish?",
+     {
+      "say": "Not selfish?"
+     }
+    ],
+    [
+     "N",
+     "No, and that's a classic true or false trap. Optimizing just means choosing on purpose. The big question is when one person's optimizing helps the group, like the invisible hand, and when it hurts the group, like the Prisoners' Dilemma.",
+     {
+      "emo": "!"
+     }
+    ],
+    [
+     "B",
+     "And three tools come out of that, right?",
+     {
+      "say": "Three tools?"
+     }
+    ],
+    [
+     "N",
+     "Right. Tool one: ignore sunk costs. A sunk cost is already spent and can't be recovered, so it can't be the reason for a choice.",
+     {
+      "rb": "rules",
+      "b": [
+       "# Three tools",
+       "1. Ignore SUNK costs",
+       "2. Count OPPORTUNITY cost",
+       "3. Think at the MARGIN"
+      ],
+      "card": "rules",
+      "act": "point"
+     }
+    ],
+    [
+     "N",
+     "Tool two: count opportunity cost, the value of the best alternative you give up. Tool three: marginal analysis. Compare nearby choices, like five baristas versus four or six, not five versus five hundred."
+    ],
+    [
+     "A",
+     "Can we try the stock example?",
+     {
+      "rb": "ex",
+      "say": "Stock example!",
+      "b": [
+       "# Sunk cost test",
+       "Paid $150 for GM, now $100",
+       "GM will be $110",
+       "Nvidia: $100 now, $200 later"
+      ]
+     }
+    ],
+    [
+     "N",
+     "You paid one hundred fifty dollars for a share of GM. It's now worth one hundred. Nvidia also costs one hundred. By the end of the year, GM will be worth one hundred ten, and Nvidia two hundred.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "My gut says hold GM until I get back to even.",
+     {
+      "say": "Hold till even?"
+     }
+    ],
+    [
+     "N",
+     "That gut feeling is the sunk cost fallacy. Look forward only. Keep GM, and your hundred dollars becomes one hundred ten. That's a ten dollar gain.",
+     {
+      "ba": [
+       "Keep GM: +$10"
+      ],
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Switch, and the same hundred dollars becomes two hundred. A hundred dollar gain.",
+     {
+      "emo": "idea",
+      "ba": [
+       "Switch: +$100"
+      ],
+      "say": "Switch: +$100"
+     }
+    ],
+    [
+     "N",
+     "And the one fifty you paid is the same in both cases, so it can't change the answer. Switch.",
+     {
+      "ba": [
+       "= SWITCH"
+      ],
+      "card": "answer"
+     }
+    ],
+    [
+     "B",
+     "So what are the traps on the exam?",
+     {
+      "rb": "trap",
+      "say": "The traps?"
+     }
+    ],
+    [
+     "N",
+     "Two. The basic assumption is optimizing, not selfishness. And marginal means nearby. A flat spot on a graph is a candidate for the top, but it might only be a local top.",
+     {
+      "card": "trap",
+      "b": [
+       "! \"People are selfish\": FALSE",
+       "! Flat spot = maybe local top"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Look forward, count what you give up, and compare the next step. Got it.",
+     {
+      "say": "Got it!",
+      "act": "jump"
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 2,
+   "part": 1,
+   "lecture": "Lecture 1.4",
+   "title": "Profit and value creation & capture",
+   "short": "Value creation",
+   "nav": "Value",
+   "big": "A product's <b>value created</b> is WTP − cost. The <b>price</b> splits that value between the customer (consumer surplus) and the firm (profit). When prices can change, the firm that creates the most value wins.",
+   "rules": [
+    "Revenue = money in = P × Q. Profit = revenue − cost.",
+    "<b>Prices fixed</b>: the customer buys whatever gives the most consumer surplus.",
+    "<b>Prices can change</b>: the firm creating the most value wins.",
+    "<b>Winner's highest price</b> = winner's WTP − loser's value created (the loser can give away all its value by pricing at cost)."
+   ],
+   "formulas": [
+    "Value created = WTP − Cost",
+    "Consumer surplus = WTP − Price",
+    "Profit per unit = Price − Cost"
+   ],
+   "example": {
+    "title": "Two jacket brands",
+    "setup": "North: WTP $200, price $170, cost $90. Summit: WTP $150, price $110, cost $70.",
+    "steps": [
+     "Value created: North 200 − 90 = $110; Summit 150 − 70 = $80.",
+     "Consumer surplus: North $30; Summit $40. Prices fixed → customer buys Summit.",
+     "Prices can change → North wins (more value).",
+     "Summit can offer at most $80 of surplus. North's max price = 200 − 80 = $120 (still $30 profit)."
+    ],
+    "answer": "Fixed prices: Summit. Flexible prices: North, at up to $120.",
+    "answer_card": "Fixed prices: Summit wins (CS $40 > $30). Flexible prices: North wins, charging up to $200 − $80 = $120."
+   },
+   "traps": [
+    "Revenue is money in; profit is money in minus money out.",
+    "CS needs the price. Given only WTP and cost, CS is \"not enough information.\"",
+    "Price can exceed WTP; then there's simply no sale."
+   ],
+   "on_the_exam": [
+    "Compute value created, CS or profit from a WTP / price / cost table.",
+    "\"If prices can change, which firm wins?\" → most value created.",
+    "\"Highest price the winner can charge\" → winner's WTP − loser's value."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig02.svg",
+     "caption": "Each bar runs from $0 to the customer's WTP. Cost, firm profit and consumer surplus stack up to it."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A firm earns $2,024 profit with costs of $5,139. Revenue is:",
+     "o": [
+      "$3,115",
+      "$5,139",
+      "$7,163",
+      "$2,024"
+     ],
+     "a": 2,
+     "why": "Profit = Revenue − Cost, so Revenue = Profit + Cost = 2,024 + 5,139 = $7,163."
+    },
+    {
+     "q": "Consumer surplus equals:",
+     "o": [
+      "WTP − Cost",
+      "WTP − Price",
+      "Price − Cost",
+      "WTP"
+     ],
+     "a": 1,
+     "why": "Consumer surplus is the customer's \"profit\": what they'd pay minus what they do pay."
+    },
+    {
+     "q": "Firm A: WTP $12, cost $10. Firm B: WTP $8, cost $7. If prices can change, who wins?",
+     "o": [
+      "Firm A",
+      "Firm B",
+      "They tie",
+      "Not enough information"
+     ],
+     "a": 0,
+     "why": "Value created: A = $2, B = $1. With flexible prices, the bigger value creator can always out-offer the other."
+    },
+    {
+     "q": "Sierra Mist: WTP 8.64, cost 3.15. 7 Up: WTP 7.52, cost 1.89. 7 Up wins. Its highest winning price is:",
+     "o": [
+      "$5.49",
+      "$2.03",
+      "$3.15",
+      "$7.36"
+     ],
+     "a": 1,
+     "why": "Sierra Mist can give up to 8.64 − 3.15 = 5.49 of surplus. 7 Up must match it: 7.52 − 5.49 = $2.03."
+    },
+    {
+     "q": "WTP is $35 and cost is $15. Consumer surplus is:",
+     "o": [
+      "$15",
+      "$20",
+      "$35",
+      "Not enough information"
+     ],
+     "a": 3,
+     "why": "CS = WTP − Price, and no price is given. ($20 is value created, not CS.)"
+    }
+   ],
+   "cards": [
+    [
+     "Revenue vs profit",
+     "Revenue = money in (P × Q). Profit = revenue − cost."
+    ],
+    [
+     "Value created",
+     "WTP − Cost. The whole pie."
+    ],
+    [
+     "Consumer surplus",
+     "WTP − Price. The customer's slice."
+    ],
+    [
+     "Value captured (profit per unit)",
+     "Price − Cost. The firm's slice."
+    ],
+    [
+     "Who wins if prices are fixed?",
+     "The product giving the customer the most consumer surplus."
+    ],
+    [
+     "Who wins if prices can change? Max price?",
+     "The firm creating the most value. Max price = winner's WTP − loser's value created."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic two: value creation and value capture. Value created is willingness to pay minus cost. The price then splits that value. The customer keeps consumer surplus, and the firm keeps profit.",
+     {
+      "rb": "big",
+      "b": [
+       "# Value = WTP − cost",
+       "Consumer surplus = WTP − price",
+       "Profit/unit = price − cost"
+      ]
+     }
+    ],
+    [
+     "A",
+     "So the price doesn't change how much value is created, just who gets it?",
+     {
+      "say": "Just splits it?"
+     }
+    ],
+    [
+     "N",
+     "Exactly. And keep revenue and profit straight. Revenue is money in, price times quantity. Profit is revenue minus cost.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "ba": [
+       "Revenue = P × Q",
+       "Profit = revenue − cost"
+      ]
+     }
+    ],
+    [
+     "B",
+     "Let's do the jackets.",
+     {
+      "rb": "ex",
+      "say": "Jackets!",
+      "b": [
+       "# Two jacket brands",
+       "North: WTP 200, P 170, cost 90",
+       "Summit: WTP 150, P 110, cost 70"
+      ]
+     }
+    ],
+    [
+     "N",
+     "North: willingness to pay two hundred dollars, price one seventy, cost ninety. Summit: willingness to pay one fifty, price one ten, cost seventy.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Value created. North is two hundred minus ninety, so one hundred ten. Summit is one fifty minus seventy, so eighty.",
+     {
+      "ba": [
+       "Value: North 110, Summit 80"
+      ],
+      "say": "110 vs 80"
+     }
+    ],
+    [
+     "B",
+     "Consumer surplus. North is two hundred minus one seventy, which is thirty. Summit is one fifty minus one ten, which is forty.",
+     {
+      "ba": [
+       "CS: North 30, Summit 40"
+      ],
+      "say": "30 vs 40"
+     }
+    ],
+    [
+     "N",
+     "If prices are fixed, the customer buys whatever gives the most surplus. So Summit wins.",
+     {
+      "ba": [
+       "Fixed prices → Summit"
+      ]
+     }
+    ],
+    [
+     "A",
+     "But what if prices can change?",
+     {
+      "say": "Prices can change?"
+     }
+    ],
+    [
+     "N",
+     "Then the firm that creates the most value wins, and that's North. Summit can give away at most its whole eighty dollars of value, by pricing at cost.",
+     {
+      "emo": "idea"
+     }
+    ],
+    [
+     "B",
+     "So North can charge up to two hundred minus eighty, which is one twenty, and still make thirty dollars of profit.",
+     {
+      "ba": [
+       "= North max P = 200 − 80 = $120"
+      ],
+      "card": "answer",
+      "say": "Up to $120!"
+     }
+    ],
+    [
+     "N",
+     "Two traps. If you're only given willingness to pay and cost, consumer surplus is not enough information, because it needs the price. And a price above willingness to pay simply means no sale.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! CS needs the PRICE",
+       "! Only WTP + cost →",
+       "!   \"not enough information\"",
+       "! P > WTP → no sale"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 3,
+   "part": 1,
+   "lecture": "Lecture 1.5",
+   "title": "Demand curves",
+   "short": "Demand curves",
+   "nav": "Demand",
+   "big": "A demand curve shows how much buyers want at each price. A change in the good's <b>own price</b> moves you <b>along</b> the curve. Anything else that changes willingness to pay <b>shifts</b> the whole curve.",
+   "rules": [
+    "Price on the vertical axis, quantity on the horizontal. Curves slope down (law of demand).",
+    "<b>Shifters</b>: tastes, income, prices of related goods, number of buyers, expectations.",
+    "<b>Substitutes</b> (coffee/tea): one's price up → other's demand up. <b>Complements</b> (coffee/creamer): one's price up → other's demand down.",
+    "<b>Normal</b> good: income up → demand up. <b>Inferior</b> good (ramen, bus tickets): income up → demand down."
+   ],
+   "formulas": [
+    "Read Q from P: plug P into Q = a − bP",
+    "Read P from Q: solve Q = a − bP for P"
+   ],
+   "example": {
+    "title": "Pizza demand: Q = 120 − 2P",
+    "setup": "Answer the four classic questions.",
+    "steps": [
+     "At $40: Q = 120 − 80 = 40 pizzas.",
+     "Free (P = 0): Q = 120.",
+     "Nobody buys (Q = 0): 0 = 120 − 2P → P = $60.",
+     "Price that sells 50: 50 = 120 − 2P → P = $35."
+    ],
+    "answer": "Plug in P to get Q; set Q and solve to get P.",
+    "answer_card": "P $40 → Q 40 · free → Q 120 · nobody buys at $60 · Q 50 needs P $35."
+   },
+   "traps": [
+    "Own price change = movement along the curve, never a shift.",
+    "Inferior goods flip the income effect.",
+    "Q = 10 + P breaks the law of demand; P = 10 − 3Q does not."
+   ],
+   "on_the_exam": [
+    "\"What happens to demand for X when the price of Y rises?\" (substitute or complement)",
+    "Income changes with normal vs inferior goods.",
+    "Plugging numbers into a demand equation."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig03.svg",
+     "caption": "A → B: the price fell, so buyers move along D0. D0 → D1: a shifter (like higher income) moves the whole curve."
+    }
+   ],
+   "quiz": [
+    {
+     "v": [
+      {
+       "q": "The price of coffee rises. Demand for tea (a substitute):",
+       "o": [
+        "Increases",
+        "Decreases",
+        "Is unchanged",
+        "Moves along its own demand curve"
+       ],
+       "a": 0,
+       "why": "Pricier coffee sends buyers to tea, so tea's whole demand curve shifts right."
+      },
+      {
+       "q": "The price of hot dogs rises. Demand for hot dog buns (a complement):",
+       "o": [
+        "Increases",
+        "Decreases",
+        "Is unchanged",
+        "Moves along its own demand curve"
+       ],
+       "a": 1,
+       "why": "Pricier hot dogs mean fewer hot dogs bought, so fewer buns: bun demand shifts left.",
+       "flip": true
+      },
+      {
+       "q": "The price of Uber rides falls. Demand for Lyft rides (a substitute):",
+       "o": [
+        "Increases",
+        "Decreases",
+        "Is unchanged",
+        "Moves along its own demand curve"
+       ],
+       "a": 1,
+       "why": "Cheaper Uber pulls riders away from Lyft, so Lyft demand shifts left."
+      },
+      {
+       "q": "The price of printers falls. Demand for printer ink (a complement):",
+       "o": [
+        "Increases",
+        "Decreases",
+        "Is unchanged",
+        "Moves along its own demand curve"
+       ],
+       "a": 0,
+       "why": "Cheaper printers mean more printers in use, so more ink is wanted: ink demand shifts right.",
+       "flip": true
+      },
+      {
+       "q": "The price of butter rises. Demand for margarine (a substitute):",
+       "o": [
+        "Increases",
+        "Decreases",
+        "Is unchanged",
+        "Moves along its own demand curve"
+       ],
+       "a": 0,
+       "why": "Pricier butter pushes buyers toward margarine, so margarine demand shifts right."
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "Textbook prices rise. For the demand curve for textbooks, this causes:",
+       "o": [
+        "Demand shifts left",
+        "Demand shifts right",
+        "A movement up along the demand curve",
+        "A movement down along the demand curve"
+       ],
+       "a": 2,
+       "why": "A good's own price change moves you along its demand curve: up, when the price rises."
+      },
+      {
+       "q": "Concert tickets get cheaper. For the demand curve for concert tickets, this causes:",
+       "o": [
+        "Demand shifts left",
+        "Demand shifts right",
+        "A movement up along the demand curve",
+        "A movement down along the demand curve"
+       ],
+       "a": 3,
+       "why": "Its own price fell, so you slide down along the same demand curve. Nothing shifts.",
+       "flip": false
+      },
+      {
+       "q": "Gas prices rise. For the demand curve for gasoline, this causes:",
+       "o": [
+        "Demand shifts left",
+        "Demand shifts right",
+        "A movement up along the demand curve",
+        "A movement down along the demand curve"
+       ],
+       "a": 2,
+       "why": "Gasoline's own price changed, so it's a movement up along its demand curve, not a shift."
+      },
+      {
+       "q": "Which change SHIFTS the demand curve for pizza, instead of moving along it?",
+       "o": [
+        "Pizza gets cheaper",
+        "Pizza gets more expensive",
+        "The price of chicken wings (a complement) falls",
+        "A coupon lowers the price of pizza"
+       ],
+       "a": 2,
+       "why": "A related good's price changes how much pizza people want at every price: a shift. Pizza's own price only moves you along the curve.",
+       "flip": true
+      },
+      {
+       "q": "Which change SHIFTS the demand curve for textbooks, instead of moving along it?",
+       "o": [
+        "Textbook prices rise",
+        "Textbook prices fall",
+        "More students enroll",
+        "A bookstore sale cuts the price"
+       ],
+       "a": 2,
+       "why": "More buyers raise demand at every price: the curve shifts right. Textbook price changes only move you along it.",
+       "flip": true
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "Student incomes rise 15%. Demand for long-distance bus tickets (an inferior good) will:",
+       "o": [
+        "Shift right",
+        "Shift left",
+        "Stay the same",
+        "Move up along the curve"
+       ],
+       "a": 1,
+       "why": "For an inferior good, higher income means people buy less of it: demand shifts left."
+      },
+      {
+       "q": "Incomes fall in a recession. Demand for instant ramen (an inferior good) will:",
+       "o": [
+        "Shift right",
+        "Shift left",
+        "Stay the same",
+        "Move up along the curve"
+       ],
+       "a": 0,
+       "why": "Lower income means more of an inferior good: demand shifts right.",
+       "flip": true
+      },
+      {
+       "q": "Incomes rise. Demand for restaurant meals (a normal good) will:",
+       "o": [
+        "Shift right",
+        "Shift left",
+        "Stay the same",
+        "Move up along the curve"
+       ],
+       "a": 0,
+       "why": "For a normal good, more income means more demand: it shifts right."
+      },
+      {
+       "q": "Incomes fall. Demand for new cars (a normal good) will:",
+       "o": [
+        "Shift right",
+        "Shift left",
+        "Stay the same",
+        "Move up along the curve"
+       ],
+       "a": 1,
+       "why": "Less income means less demand for a normal good: it shifts left.",
+       "flip": true
+      },
+      {
+       "q": "Incomes rise. Demand for used furniture (an inferior good for most students) will:",
+       "o": [
+        "Shift right",
+        "Shift left",
+        "Stay the same",
+        "Move up along the curve"
+       ],
+       "a": 1,
+       "why": "Higher income moves buyers away from an inferior good: demand shifts left."
+      }
+     ]
+    },
+    {
+     "gen": [
+      {
+       "q": "Demand is Q = {a} − {b}P. Quantity demanded at ${p} is:",
+       "params": [
+        {
+         "a": 400,
+         "b": 3,
+         "p": 15
+        },
+        {
+         "a": 500,
+         "b": 4,
+         "p": 25
+        },
+        {
+         "a": 900,
+         "b": 6,
+         "p": 70
+        }
+       ],
+       "answer": "a - b*p",
+       "wrong": [
+        "a - p",
+        "a + b*p",
+        "(a - p)/b"
+       ],
+       "why": "Plug in the price: Q = {a} − {b} × {p} = {ans}.",
+       "check": [
+        "a - b*p > 0"
+       ]
+      },
+      {
+       "flip": true,
+       "q": "Demand is Q = {a} − {b}P. What price sells exactly {q0} units?",
+       "params": [
+        {
+         "a": 120,
+         "b": 2,
+         "q0": 50
+        },
+        {
+         "a": 400,
+         "b": 4,
+         "q0": 100
+        }
+       ],
+       "answer": "(a - q0)/b",
+       "wrong": [
+        "(a + q0)/b",
+        "a - q0",
+        "q0/b"
+       ],
+       "opt": "${}",
+       "why": "Set Q = {q0}: {q0} = {a} − {b}P, so {b}P = {a} − {q0} and P = {ans}.",
+       "check": [
+        "q0 < a",
+        "(a - q0)/b > 0"
+       ]
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "Which equation violates the law of demand?",
+       "o": [
+        "Q = 5 − P",
+        "P = 10 − 3Q",
+        "Q = 10 − P/2",
+        "Q = 10 + P"
+       ],
+       "a": 3,
+       "why": "Q = 10 + P has quantity rising with price. All the others slope down."
+      },
+      {
+       "q": "Which equation violates the law of demand?",
+       "o": [
+        "Q = 50 − 2P",
+        "P = 40 + 0.5Q",
+        "Q = 30 − P/3",
+        "P = 25 − Q"
+       ],
+       "a": 1,
+       "why": "P = 40 + 0.5Q slopes up: a higher quantity comes with a higher price. The others slope down."
+      },
+      {
+       "q": "Which equation FOLLOWS the law of demand?",
+       "o": [
+        "Q = 80 + 4P",
+        "P = 20 + Q/4",
+        "Q = 3P − 6",
+        "Q = 60 − P"
+       ],
+       "a": 3,
+       "why": "Q = 60 − P slopes down: quantity falls as the price rises. The others slope up.",
+       "flip": true
+      },
+      {
+       "q": "Which equation violates the law of demand?",
+       "o": [
+        "P = 12 − 2Q",
+        "Q = 6 − P/2",
+        "Q = 3P − 6",
+        "Q = 24 − 2P"
+       ],
+       "a": 2,
+       "why": "Q = 3P − 6 rises with price, so it slopes up. The others slope down."
+      },
+      {
+       "q": "Which equation FOLLOWS the law of demand?",
+       "o": [
+        "P = 9 + Q",
+        "Q = 2P",
+        "P = 50 − Q/2",
+        "Q = 4P − 20"
+       ],
+       "a": 2,
+       "why": "P = 50 − Q/2 slopes down. The others have price and quantity rising together.",
+       "flip": true
+      }
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "Law of demand",
+     "Price up → quantity demanded down. Demand curves slope downward."
+    ],
+    [
+     "Movement along vs shift",
+     "Own price change → movement along the curve. Any other change in WTP → the whole curve shifts."
+    ],
+    [
+     "Substitutes",
+     "Bought instead of each other. Price of one up → demand for the other up."
+    ],
+    [
+     "Complements",
+     "Bought together. Price of one up → demand for the other down."
+    ],
+    [
+     "Normal vs inferior good",
+     "Normal: income up → demand up. Inferior: income up → demand down."
+    ],
+    [
+     "\"Demand increases\" means…",
+     "The entire demand curve shifts right: more wanted at every price."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic three: demand curves. A demand curve shows how much buyers want at each price. Price goes on the vertical axis, quantity on the horizontal, and the curve slopes down.",
+     {
+      "rb": "big",
+      "b": [
+       "# Demand curve",
+       "P vertical, Q horizontal",
+       "Own price → move ALONG",
+       "Anything else → SHIFT"
+      ]
+     }
+    ],
+    [
+     "B",
+     "And the big distinction is moving along the curve versus shifting it?",
+     {
+      "say": "Along vs shift?"
+     }
+    ],
+    [
+     "N",
+     "Yes. A change in the good's own price moves you along the curve. Anything else that changes willingness to pay shifts the whole curve: tastes, income, prices of related goods, the number of buyers, and expectations.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Related goods means substitutes and complements.",
+     {
+      "rb": "rules",
+      "say": "Subs & complements"
+     }
+    ],
+    [
+     "N",
+     "Right. Coffee and tea are substitutes. Tea gets pricier, and demand for coffee goes up. Coffee and creamer are complements. Coffee gets pricier, and demand for creamer goes down.",
+     {
+      "card": "rules",
+      "b": [
+       "Subs: P tea ↑ → D coffee ↑",
+       "Complements: P coffee ↑ →",
+       "   D creamer ↓"
+      ]
+     }
+    ],
+    [
+     "B",
+     "And income?",
+     {
+      "say": "Income?"
+     }
+    ],
+    [
+     "N",
+     "For a normal good, more income means more demand. For an inferior good, like ramen or bus tickets, more income means less demand.",
+     {
+      "ba": [
+       "Normal: income ↑ → D ↑",
+       "Inferior: income ↑ → D ↓"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Let's do pizza. Q equals one twenty minus two P.",
+     {
+      "rb": "ex",
+      "say": "Pizza time!",
+      "b": [
+       "# Pizza: Q = 120 − 2P"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Four classic questions. At forty dollars, how many pizzas?",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "One twenty minus eighty. Forty pizzas.",
+     {
+      "ba": [
+       "P = $40 → Q = 40"
+      ],
+      "say": "40 pizzas"
+     }
+    ],
+    [
+     "N",
+     "If pizza is free?"
+    ],
+    [
+     "A",
+     "Plug in zero. One hundred twenty.",
+     {
+      "ba": [
+       "P = 0 → Q = 120"
+      ],
+      "say": "120"
+     }
+    ],
+    [
+     "N",
+     "At what price does nobody buy?"
+    ],
+    [
+     "B",
+     "Set Q to zero. Zero equals one twenty minus two P, so P is sixty dollars.",
+     {
+      "ba": [
+       "Q = 0 → P = $60"
+      ],
+      "say": "$60"
+     }
+    ],
+    [
+     "N",
+     "And what price sells fifty?"
+    ],
+    [
+     "A",
+     "Fifty equals one twenty minus two P. Two P is seventy, so the price is thirty-five dollars.",
+     {
+      "ba": [
+       "= Q = 50 → P = $35"
+      ],
+      "card": "answer",
+      "emo": "idea",
+      "say": "$35!"
+     }
+    ],
+    [
+     "N",
+     "The traps: an own price change is never a shift. And an equation like Q equals ten plus P breaks the law of demand, because quantity rises with price.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! Own price: never a shift",
+       "! Q = 10 + P: not demand",
+       "! Inferior: income effect flips"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 4,
+   "part": 1,
+   "lecture": "Lecture 1.5",
+   "title": "Price discrimination",
+   "short": "Price discrimination",
+   "nav": "Price discrimination",
+   "big": "With one price for everyone, a firm must choose: a high price (fat margin, few sales) or a low price (many sales, thin margin). <b>Price discrimination</b> escapes that dilemma by charging different people different prices for the same thing.",
+   "rules": [
+    "<b>Price effect</b> (margin) and <b>volume effect</b> (sales) always move in opposite directions.",
+    "<b>1st degree, personalized</b>: a different price for each customer (need-based scholarships).",
+    "<b>2nd degree</b>: same menu for all, built so types sort themselves: <b>versioning</b> (Acrobat Pro vs Standard), <b>bundling</b> (Creative Suite, season pass), <b>hurdles</b> (coupons), <b>dynamic pricing</b> (peak vs off-peak).",
+    "<b>3rd degree, market segmentation</b>: different menus for groups you can identify (students, seniors, military). You prove who you are.",
+    "Why not do it? Not enough info, competition, resale, or it seems unfair."
+   ],
+   "example": {
+    "title": "Classify each practice",
+    "setup": "Ask: must you prove who you are? Same menu for everyone? Does price change with time?",
+    "steps": [
+     "Ski resort: seniors pay less → market segmentation.",
+     "Holidays cost more than weekdays → dynamic pricing.",
+     "Season pass cheaper than 20 day passes → bundling.",
+     "Coupon in the mailer → hurdle. Acrobat Pro vs Standard → versioning."
+    ],
+    "answer": "Prove-who-you-are = segmentation. Same menu, you choose = versioning, bundling, hurdle or dynamic pricing.",
+    "answer_card": "Seniors → segmentation · holidays → dynamic pricing · season pass → bundling · coupon → hurdle."
+   },
+   "traps": [
+    "Coupons are a hurdle, not segmentation: anyone can use one.",
+    "Military, student and senior discounts are segmentation.",
+    "Uniform pricing = one price for everyone."
+   ],
+   "on_the_exam": [
+    "\"Discounts for X is an example of…\" with these four labels as choices.",
+    "T/F: ski resorts price discriminate with student/senior discounts (True)."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig04.svg",
+     "caption": "Revenue is each rectangle's area. Uniform pricing forces one rectangle; price discrimination grabs pieces of both."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Discounts for members of the military are:",
+     "o": [
+      "Market segmentation",
+      "Dynamic pricing",
+      "Versioning, hurdles or bundling",
+      "Uniform pricing"
+     ],
+     "a": 0,
+     "why": "A different menu for an identifiable group that must prove who it is: market segmentation."
+    },
+    {
+     "q": "Coupons are an example of:",
+     "o": [
+      "Market segmentation",
+      "Dynamic pricing",
+      "Versioning, hurdles or bundling",
+      "Uniform pricing"
+     ],
+     "a": 2,
+     "why": "Everyone gets the same offer, but only those who bother to use the coupon pay less: a hurdle."
+    },
+    {
+     "q": "Charging more for Acrobat Pro than Acrobat Standard is:",
+     "o": [
+      "Market segmentation",
+      "Dynamic pricing",
+      "Versioning, hurdles or bundling",
+      "Personalized pricing"
+     ],
+     "a": 2,
+     "why": "Different versions of one product on the same menu for everyone: versioning."
+    },
+    {
+     "q": "Under the law of demand, the price effect and volume effect of a price change:",
+     "o": [
+      "Always move in the same direction",
+      "Always move in opposite directions",
+      "Are unrelated",
+      "Always cancel exactly"
+     ],
+     "a": 1,
+     "why": "Raise price: margin up (+), sales down (−). They always pull opposite ways."
+    },
+    {
+     "q": "Higher lift prices on holidays than on weekdays is:",
+     "o": [
+      "Market segmentation",
+      "Dynamic pricing",
+      "Bundling",
+      "Personalized pricing"
+     ],
+     "a": 1,
+     "why": "The price changes with timing and demand: dynamic pricing."
+    }
+   ],
+   "cards": [
+    [
+     "Uniform pricing dilemma",
+     "One price: choose a high margin with few sales or many sales with a thin margin."
+    ],
+    [
+     "1st degree price discrimination",
+     "Personalized pricing: each customer pays a different price. Needs detailed info (e.g. scholarships)."
+    ],
+    [
+     "2nd degree price discrimination",
+     "Same menu for everyone, designed so types self-select: versioning, bundling, hurdles, dynamic pricing."
+    ],
+    [
+     "3rd degree price discrimination",
+     "Market segmentation: different prices for identifiable groups (students, seniors, military)."
+    ],
+    [
+     "Hurdle example",
+     "Coupons: the patient or price-sensitive clip them; busy people pay full price."
+    ],
+    [
+     "Why a firm may not price discriminate",
+     "Lack of info, competition, customer resale, or fairness concerns."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic four: price discrimination. With one price for everyone, a firm faces a dilemma. A high price means a fat margin but few sales. A low price means lots of sales but a thin margin.",
+     {
+      "rb": "big",
+      "b": [
+       "# One price = a dilemma",
+       "High P: big margin, few sales",
+       "Low P: many sales, thin margin"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Because the price effect and the volume effect always move in opposite directions.",
+     {
+      "say": "Opposite directions"
+     }
+    ],
+    [
+     "N",
+     "Exactly. Price discrimination escapes the dilemma by charging different people different prices for the same thing. There are three degrees.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "b": [
+       "# Three degrees",
+       "1st: a price for each person",
+       "2nd: same menu, you choose",
+       "3rd: prove who you are"
+      ]
+     }
+    ],
+    [
+     "B",
+     "First degree is a different price for each person, like need-based scholarships.",
+     {
+      "say": "Scholarships"
+     }
+    ],
+    [
+     "N",
+     "Second degree is the same menu for everyone, built so people sort themselves. That includes versioning, like Acrobat Pro versus Standard, bundling, like a season pass, hurdles, like coupons, and dynamic pricing, like peak and off-peak.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "And third degree is market segmentation: different prices for groups you can identify, like students, seniors, or the military.",
+     {
+      "say": "Show your ID"
+     }
+    ],
+    [
+     "N",
+     "The test is simple. Do you have to prove who you are? Then it's segmentation. Same menu for everyone, and you choose? Then it's second degree.",
+     {
+      "emo": "idea"
+     }
+    ],
+    [
+     "B",
+     "Let's classify some. A ski resort where seniors pay less?",
+     {
+      "rb": "ex",
+      "say": "Ski resort?",
+      "b": [
+       "# Classify it"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Segmentation. You have to show your ID.",
+     {
+      "ba": [
+       "Seniors pay less → segmentation"
+      ],
+      "say": "Segmentation"
+     }
+    ],
+    [
+     "B",
+     "Holidays cost more than weekdays?",
+     {
+      "say": "Holidays?"
+     }
+    ],
+    [
+     "A",
+     "Dynamic pricing. And a season pass that's cheaper than twenty day passes is bundling. A coupon in the mailer is a hurdle.",
+     {
+      "ba": [
+       "Holidays cost more → dynamic",
+       "Season pass → bundling",
+       "= Coupon → hurdle"
+      ],
+      "card": "answer",
+      "say": "Bundling, hurdle"
+     }
+    ],
+    [
+     "N",
+     "That coupon is the trap. Anyone can use a coupon, so it's a hurdle, not segmentation. And firms skip price discrimination when they lack information, face competition, can't stop resale, or when it seems unfair.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "emo": "!",
+      "b": [
+       "! Coupon = hurdle,",
+       "!   NOT segmentation",
+       "Why not do it? No info,",
+       "competition, resale, unfair"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 5,
+   "part": 1,
+   "lecture": "Lecture 1.6",
+   "title": "Elasticity and total revenue",
+   "short": "Elasticity",
+   "nav": "Elasticity",
+   "big": "Elasticity measures how strongly buyers respond to price: the % change in quantity from a 1% price rise. Whether a price change raises or lowers revenue depends on it: <b>elastic</b> demand punishes price hikes, <b>inelastic</b> demand rewards them.",
+   "rules": [
+    "Demand elasticity is negative. |ε| > 1 elastic; |ε| < 1 inelastic; |ε| = 1 unit elastic.",
+    "Perfectly inelastic (ε = 0): vertical. Perfectly elastic (∞): horizontal.",
+    "Raise P: <b>price effect</b> (+) vs <b>volume effect</b> (−). Elastic → volume wins → TR falls. Inelastic → price wins → TR rises.",
+    "More elastic with: many substitutes, the long run, luxuries, a big share of the budget."
+   ],
+   "formulas": [
+    "ε = %ΔQ ÷ %ΔP",
+    "ε(A) = (Q<sub>B</sub> − Q<sub>A</sub>)/(P<sub>B</sub> − P<sub>A</sub>) × P<sub>A</sub>/Q<sub>A</sub>",
+    "Linear shortcut: ε = (coefficient on P) × P/Q"
+   ],
+   "example": {
+    "title": "Theater tickets: Q = 300 − 5P, price cut from $10 to $8",
+    "short_title": "Theater tickets: price cut from $10 to $8",
+    "setup": "Find the revenue change and explain it with elasticity.",
+    "steps": [
+     "At $10: Q = 250, TR = $2,500. At $8: Q = 260, TR = $2,080.",
+     "ΔTR = −$420.",
+     "Elasticity at $10: −5 × 10/250 = −0.2 → inelastic.",
+     "Inelastic → the price effect dominates, so a price cut loses revenue."
+    ],
+    "answer": "TR falls $420 because demand at $10 is inelastic.",
+    "answer_card": "TR falls $420 ($2,500 → $2,080) because ε = −5 × 10/250 = −0.2 at $10: inelastic."
+   },
+   "traps": [
+    "Forgetting × P/Q: the slope alone is a planted wrong answer.",
+    "\"Elasticity is always positive\" is false for demand.",
+    "−0.15 is inelastic: raising price raises revenue."
+   ],
+   "on_the_exam": [
+    "Compute ε from two points or an equation.",
+    "\"If demand is elastic and price rises, TR…\" (falls).",
+    "Which goods are more elastic (substitutes, long run, luxuries)."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig05.svg",
+     "caption": "Same straight line, different elasticity: elastic at high prices, inelastic at low prices, unit elastic in the middle."
+    },
+    {
+     "file": "figures/fig05b.svg",
+     "caption": "Revenue P × Q is highest at the unit-elastic price ($67.50 here)."
+    }
+   ],
+   "quiz": [
+    {
+     "gen": [
+      {
+       "q": "Price falls from ${p1} to ${p2} and sales rise from {q1} to {q2}. Elasticity at ${p1} is:",
+       "params": [
+        {
+         "p1": 10,
+         "p2": 8,
+         "q1": 80,
+         "q2": 100
+        },
+        {
+         "p1": 20,
+         "p2": 16,
+         "q1": 50,
+         "q2": 60
+        },
+        {
+         "p1": 5,
+         "p2": 4,
+         "q1": 200,
+         "q2": 220
+        }
+       ],
+       "calc": {
+        "slope": "(q2 - q1)/(p2 - p1)"
+       },
+       "answer": "slope*p1/q1",
+       "wrong": [
+        "slope*p2/q2",
+        "slope",
+        "-slope*p1/q1"
+       ],
+       "why": "Slope ΔQ/ΔP = ({q2} − {q1})/({p2} − {p1}) = {slope}. Multiply by P/Q at the starting point: {slope} × {p1}/{q1} = {ans}.",
+       "check": [
+        "q2 > q1",
+        "p2 < p1"
+       ]
+      },
+      {
+       "flip": true,
+       "q": "Elasticity at ${p} is {e} and {q} units sell. If the price rises 10%, about how many units sell?",
+       "params": [
+        {
+         "p": 10,
+         "e": -2,
+         "q": 500
+        },
+        {
+         "p": 20,
+         "e": -0.5,
+         "q": 800
+        }
+       ],
+       "answer": "q*(1 + e*0.10)",
+       "wrong": [
+        "q*(1 - e*0.10)",
+        "q*(1 + 0.10)",
+        "q*(1 + e*0.01)"
+       ],
+       "dp": 0,
+       "why": "%ΔQ ≈ ε × %ΔP = {e} × 10% = {pct}%, so about {fewer} fewer units sell: {q} − {fewer} = {ans}.",
+       "check": [
+        "e < 0"
+       ],
+       "calc": {
+        "pct": "e*10",
+        "fewer": "-q*e*0.10"
+       }
+      }
+     ]
+    },
+    {
+     "gen": [
+      {
+       "q": "Demand: Q = {a} − {b}P. Elasticity at P = ${p} is:",
+       "params": [
+        {
+         "a": 2000,
+         "b": 50,
+         "p": 30
+        },
+        {
+         "a": 300,
+         "b": 5,
+         "p": 20
+        },
+        {
+         "a": 1000,
+         "b": 10,
+         "p": 60
+        }
+       ],
+       "calc": {
+        "q0": "a - b*p"
+       },
+       "answer": "-b*p/q0",
+       "wrong": [
+        "-b",
+        "-b*p/a",
+        "-q0/(b*p)"
+       ],
+       "why": "Q = {a} − {b} × {p} = {q0}. ε = −{b} × {p}/{q0} = {ans}.",
+       "check": [
+        "q0 > 0"
+       ]
+      },
+      {
+       "flip": true,
+       "q": "Demand: Q = {a} − {b}P. At what price is demand unit elastic (ε = −1)?",
+       "params": [
+        {
+         "a": 2000,
+         "b": 50
+        },
+        {
+         "a": 600,
+         "b": 4
+        }
+       ],
+       "answer": "a/(2*b)",
+       "wrong": [
+        "a/b",
+        "a/(4*b)",
+        "a/(3*b)"
+       ],
+       "opt": "${}",
+       "why": "Unit elastic where −{b}P/({a} − {b}P) = −1, so {b}P = {a} − {b}P and P = {a}/(2 × {b}) = {ans}: the midpoint of the line.",
+       "check": [
+        "a > 0"
+       ]
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "Elasticity for mechanical pencils is −0.15. Raising the price will:",
+       "o": [
+        "Increase revenue, because demand is inelastic",
+        "Decrease revenue, because demand is elastic",
+        "Decrease revenue, because demand is inelastic",
+        "Not change revenue"
+       ],
+       "a": 0,
+       "why": "|−0.15| < 1 is inelastic: the price effect beats the volume effect, so revenue rises."
+      },
+      {
+       "q": "Elasticity for concert tickets is −2.4. Raising the price will:",
+       "o": [
+        "Increase revenue, because demand is inelastic",
+        "Decrease revenue, because demand is elastic",
+        "Decrease revenue, because demand is inelastic",
+        "Not change revenue"
+       ],
+       "a": 1,
+       "why": "|−2.4| > 1 is elastic: so many buyers leave that revenue falls.",
+       "flip": true
+      },
+      {
+       "q": "Elasticity for gasoline this week is −0.3. Raising the price will:",
+       "o": [
+        "Increase revenue, because demand is inelastic",
+        "Decrease revenue, because demand is elastic",
+        "Decrease revenue, because demand is inelastic",
+        "Not change revenue"
+       ],
+       "a": 0,
+       "why": "|−0.3| < 1 is inelastic, so the higher price brings in more revenue."
+      },
+      {
+       "q": "Elasticity for one brand of cereal is −3. Raising the price will:",
+       "o": [
+        "Increase revenue, because demand is inelastic",
+        "Decrease revenue, because demand is elastic",
+        "Decrease revenue, because demand is inelastic",
+        "Not change revenue"
+       ],
+       "a": 1,
+       "why": "|−3| > 1 is elastic: the volume effect wins and revenue falls."
+      },
+      {
+       "q": "Elasticity for a product is exactly −1. A small price increase will:",
+       "o": [
+        "Increase revenue, because demand is inelastic",
+        "Decrease revenue, because demand is elastic",
+        "Decrease revenue, because demand is inelastic",
+        "Not change revenue"
+       ],
+       "a": 3,
+       "why": "Unit elastic: the price and volume effects cancel, so revenue stays the same.",
+       "flip": true
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "Elasticity is −1.5 at the current price. A price increase will make revenue:",
+       "o": [
+        "Rise: price effect wins",
+        "Fall: volume effect wins",
+        "Rise: volume effect wins",
+        "Fall: price effect wins"
+       ],
+       "a": 1,
+       "why": "|−1.5| > 1 is elastic, so lost sales outweigh the higher price."
+      },
+      {
+       "q": "Elasticity is −0.4 at the current price. A price increase will make revenue:",
+       "o": [
+        "Rise: price effect wins",
+        "Fall: volume effect wins",
+        "Rise: volume effect wins",
+        "Fall: price effect wins"
+       ],
+       "a": 0,
+       "why": "|−0.4| < 1 is inelastic: the higher price outweighs the few lost sales."
+      },
+      {
+       "q": "Elasticity is −0.4 at the current price. A price cut will make revenue:",
+       "o": [
+        "Rise: price effect wins",
+        "Fall: volume effect wins",
+        "Rise: volume effect wins",
+        "Fall: price effect wins"
+       ],
+       "a": 3,
+       "why": "Inelastic: the lower price on every unit outweighs the few extra sales, so revenue falls.",
+       "flip": true
+      },
+      {
+       "q": "Elasticity is −2 at the current price. A price cut will make revenue:",
+       "o": [
+        "Rise: price effect wins",
+        "Fall: volume effect wins",
+        "Rise: volume effect wins",
+        "Fall: price effect wins"
+       ],
+       "a": 2,
+       "why": "Elastic: the extra sales outweigh the lower price, so revenue rises.",
+       "flip": true
+      },
+      {
+       "q": "Elasticity is −0.8 at the current price. A price increase will make revenue:",
+       "o": [
+        "Rise: price effect wins",
+        "Fall: volume effect wins",
+        "Rise: volume effect wins",
+        "Fall: price effect wins"
+       ],
+       "a": 0,
+       "why": "|−0.8| < 1 is inelastic, so revenue rises when the price goes up."
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "Demand is most likely to be inelastic for a good that is:",
+       "o": [
+        "A luxury",
+        "Bought over a long time horizon",
+        "A large share of the budget",
+        "A necessity"
+       ],
+       "a": 3,
+       "why": "Necessities have few substitutes, so buyers barely react to price."
+      },
+      {
+       "q": "Demand is most likely to be elastic for a good that:",
+       "o": [
+        "Has many close substitutes",
+        "Is a necessity",
+        "Is a tiny share of the budget",
+        "Is needed right away"
+       ],
+       "a": 0,
+       "why": "With close substitutes, buyers switch easily when the price rises.",
+       "flip": true
+      },
+      {
+       "q": "Which change makes demand for a good more elastic?",
+       "o": [
+        "More time for buyers to adjust",
+        "Fewer substitutes",
+        "It becomes a necessity",
+        "It becomes a smaller share of the budget"
+       ],
+       "a": 0,
+       "why": "Given time, buyers find alternatives, so they respond more to price."
+      },
+      {
+       "q": "Demand for which good is most likely inelastic?",
+       "o": [
+        "One brand of bottled water",
+        "Table salt",
+        "Vacation airline tickets",
+        "Restaurant dinners"
+       ],
+       "a": 1,
+       "why": "Salt is cheap, a necessity and a tiny share of the budget: buyers barely react."
+      },
+      {
+       "q": "Demand for which good is most likely elastic?",
+       "o": [
+        "Electricity next week",
+        "Tap water",
+        "Table salt",
+        "One specific brand of sneakers"
+       ],
+       "a": 3,
+       "why": "One brand of sneakers has many close substitutes, so buyers switch easily.",
+       "flip": true
+      }
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "Price elasticity of demand",
+     "% change in quantity demanded from a 1% price increase. Negative for demand."
+    ],
+    [
+     "Elastic vs inelastic",
+     "|ε| > 1 elastic (very responsive). |ε| < 1 inelastic. |ε| = 1 unit elastic."
+    ],
+    [
+     "Formula 2 for elasticity",
+     "(Q_B − Q_A)/(P_B − P_A) × P_A/Q_A. A = point asked about, B = any other point on the curve."
+    ],
+    [
+     "Elastic demand + price increase",
+     "Volume effect dominates → total revenue falls."
+    ],
+    [
+     "Inelastic demand + price increase",
+     "Price effect dominates → total revenue rises."
+    ],
+    [
+     "What makes demand more elastic?",
+     "Many substitutes, the long run, luxuries, a large share of the budget."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic five: elasticity and total revenue. Let's start with a puzzle. A movie theater cuts its ticket price from ten dollars to eight, and it sells more tickets. So why does it end up with less money?",
+     {
+      "rb": "big",
+      "b": [
+       "# Elasticity & revenue",
+       "Price cut → more tickets ...",
+       "... but LESS money?"
+      ],
+      "say": "A puzzle"
+     }
+    ],
+    [
+     "A",
+     "Wait. More customers, and less money? That sounds impossible.",
+     {
+      "say": "Less money?"
+     }
+    ],
+    [
+     "N",
+     "It happens all the time, and elasticity explains it. Elasticity measures how strongly buyers react to a price change: the percent change in quantity demanded, divided by the percent change in price.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "b": [
+       "# ε = %ΔQ ÷ %ΔP",
+       "How strongly buyers react"
+      ]
+     }
+    ],
+    [
+     "B",
+     "So it's a sensitivity score. A big number means buyers are touchy. A small number means they shrug it off.",
+     {
+      "say": "Sensitivity score"
+     }
+    ],
+    [
+     "N",
+     "Exactly. For demand it's always negative, because price and quantity move in opposite directions. So we compare its size, ignoring the minus sign, to one.",
+     {
+      "ba": [
+       "|ε| > 1: elastic",
+       "|ε| < 1: inelastic",
+       "|ε| = 1: unit elastic"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Give me something real. What's elastic, and what isn't?",
+     {
+      "say": "Something real?"
+     }
+    ],
+    [
+     "N",
+     "Think about one brand of coffee. If that shop raises its price, you just walk next door, so demand is elastic. Table salt is the opposite: it's cheap, you need it, and you barely notice the price. Picture rough numbers like these: about negative two and a half for one coffee brand, and about negative point two for salt.",
+     {
+      "bars": [
+       [
+        "One coffee brand",
+        2.5,
+        "ε ≈ −2.5"
+       ],
+       [
+        "Table salt",
+        0.2,
+        "ε ≈ −0.2"
+       ]
+      ]
+     }
+    ],
+    [
+     "B",
+     "And demand gets more elastic when there are more substitutes, more time to adjust, when it's a luxury, or when it's a big part of your budget.",
+     {
+      "b": [
+       "# More elastic when ...",
+       "Many substitutes",
+       "Long run: time to adjust",
+       "Luxury, not necessity",
+       "Big share of the budget"
+      ],
+      "say": "Four drivers"
+     }
+    ],
+    [
+     "N",
+     "Now, why does this matter for money? When you raise a price, two forces fight. The price effect: you earn more on every unit you still sell. The volume effect: you lose the sales from everyone who walks away.",
+     {
+      "b": [
+       "# Raise P: two forces",
+       "Price effect: + on units kept",
+       "Volume effect: − units lost"
+      ]
+     }
+    ],
+    [
+     "A",
+     "So whichever effect is bigger wins?",
+     {
+      "say": "Bigger one wins?"
+     }
+    ],
+    [
+     "N",
+     "Exactly. If demand is elastic, the volume effect wins, so raising the price lowers total revenue. If demand is inelastic, the price effect wins, so raising the price raises revenue. Cutting the price does the opposite.",
+     {
+      "ba": [
+       "Elastic: volume wins → TR ↓",
+       "Inelastic: price wins → TR ↑"
+      ]
+     }
+    ],
+    [
+     "B",
+     "Okay, back to the theater. Let's solve the puzzle.",
+     {
+      "rb": "ex",
+      "say": "The puzzle!"
+     }
+    ],
+    [
+     "N",
+     "Demand is Q equals three hundred minus five P. At ten dollars, how many tickets sell?",
+     {
+      "b": [
+       "# Q = 300 − 5P"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Three hundred minus fifty. Two hundred fifty tickets. So revenue is ten times two fifty: twenty-five hundred dollars.",
+     {
+      "ba": [
+       "P $10: Q 250, TR $2,500"
+      ],
+      "say": "$2,500"
+     }
+    ],
+    [
+     "B",
+     "At eight dollars, it's three hundred minus forty, which is two sixty tickets. Eight times two sixty is two thousand eighty dollars.",
+     {
+      "ba": [
+       "P $8: Q 260, TR $2,080"
+      ],
+      "say": "$2,080"
+     }
+    ],
+    [
+     "N",
+     "Ten more customers, but revenue fell by four hundred twenty dollars.",
+     {
+      "bars": [
+       [
+        "Revenue at $10",
+        2500,
+        "$2,500"
+       ],
+       [
+        "Revenue at $8",
+        2080,
+        "$2,080"
+       ]
+      ],
+      "big": "−$420"
+     }
+    ],
+    [
+     "A",
+     "So demand must be inelastic here. Can we prove it?",
+     {
+      "say": "Prove it?"
+     }
+    ],
+    [
+     "N",
+     "Use the shortcut for a straight-line demand curve. Elasticity equals the coefficient on P, times P over Q. That's negative five, times ten over two fifty.",
+     {
+      "b": [
+       "# ε = (ΔQ/ΔP) × P/Q",
+       "= −5 × 10/250",
+       "= −0.2"
+      ]
+     }
+    ],
+    [
+     "B",
+     "Negative point two. That's way smaller than one in size, so it's inelastic.",
+     {
+      "big": "ε = −0.2",
+      "say": "Inelastic!"
+     }
+    ],
+    [
+     "N",
+     "Right. Customers barely react. The price fell twenty percent, but the quantity rose only four percent. The price effect dominates, so the price cut loses money.",
+     {
+      "ba": [
+       "%ΔP = −20%, %ΔQ = +4%",
+       "= Inelastic → cut loses TR"
+      ],
+      "card": "answer"
+     }
+    ],
+    [
+     "A",
+     "So the theater should have raised the price instead!",
+     {
+      "emo": "idea",
+      "say": "Raise it!"
+     }
+    ],
+    [
+     "N",
+     "At ten dollars, yes. A small price increase would bring in more revenue. But careful: elasticity changes along a straight-line demand curve. It's inelastic at low prices and elastic at high prices.",
+     {
+      "b": [
+       "! ε changes along the line",
+       "Low P → inelastic",
+       "High P → elastic"
+      ]
+     }
+    ],
+    [
+     "B",
+     "So what does the exam try to trick us with?",
+     {
+      "rb": "trap",
+      "say": "The tricks?"
+     }
+    ],
+    [
+     "N",
+     "Three traps. First, the slope alone, negative five, is a planted wrong answer. Always multiply by P over Q. Second, negative point one five is inelastic, so a price increase raises revenue. Third, a vertical demand curve is perfectly inelastic, and a horizontal one is perfectly elastic.",
+     {
+      "card": "trap",
+      "b": [
+       "! Slope alone ≠ elasticity",
+       "! −0.15: inelastic → P ↑ TR ↑",
+       "! Vertical = perfectly inelastic",
+       "! Horizontal = perfectly elastic"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Quick recap. Elasticity is the percent change in quantity over the percent change in price.",
+     {
+      "cam": "wide",
+      "say": "Recap"
+     }
+    ],
+    [
+     "B",
+     "Bigger than one in size means elastic, and price cuts raise revenue. Smaller than one means inelastic, and price increases raise revenue."
+    ],
+    [
+     "N",
+     "And always compute it as the coefficient times P over Q. That's elasticity.",
+     {
+      "say": "That's it!"
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 6,
+   "part": 1,
+   "lecture": "Lecture 1.7 (Cost-a-palooza)",
+   "title": "Costs, averages and the shutdown rule",
+   "short": "Costs",
+   "nav": "Costs",
+   "big": "Every cost is <b>fixed</b> (same at any output) or <b>variable</b> (rises with output). Divide by Q for averages. Profit per unit is P − ATC, which gives two different tests: enter only if P > ATC; once fixed costs are sunk, stay open as long as P > AVC.",
+   "rules": [
+    "<b>Fixed</b>: rent, a lease, salon chairs, a website domain. <b>Variable</b>: ingredients, shampoo, hourly labor.",
+    "In TC = 200 + 2Q + 4Q², the term with no Q is FC; the rest is VC.",
+    "<b>Before committing</b>: enter only if you can get P > ATC.",
+    "<b>After committing</b> (lease signed = sunk): keep operating if P > AVC; shut down if P < AVC."
+   ],
+   "formulas": [
+    "TC = FC + VC",
+    "ATC = TC/Q, AFC = FC/Q, AVC = VC/Q",
+    "ATC = AFC + AVC",
+    "Profit = Q × (P − ATC)"
+   ],
+   "example": {
+    "title": "Everything from TC = 200 + 2Q + 4Q² at Q = 4",
+    "short_title": "Every cost from TC = 200 + 2Q + 4Q² at Q = 4",
+    "setup": "Find FC, VC, TC and all three averages.",
+    "steps": [
+     "FC = 200. VC = 2(4) + 4(16) = 72. TC = 272.",
+     "ATC = 272/4 = $68.",
+     "AFC = 200/4 = $50. AVC = 72/4 = $18.",
+     "Check: 50 + 18 = 68 ✓"
+    ],
+    "answer": "Donut shop twist: rent $3,000, $1/donut, 2,000 sold at $2. ATC = $2.50 > P, so don't sign. Already signed? P = $2 > AVC = $1, so stay open (lose $1,000 instead of $3,000).",
+    "answer_card": "FC 200, VC 72, TC 272; ATC $68 = AFC $50 + AVC $18. Donut shop: don’t sign (ATC $2.50 > $2), but once signed stay open (P $2 > AVC $1)."
+   },
+   "traps": [
+    "Fixed cost never changes with Q, but average fixed cost does.",
+    "\"Total\" vs \"average\": both appear as choices.",
+    "The shutdown test uses AVC, not ATC, once fixed costs are sunk."
+   ],
+   "on_the_exam": [
+    "Split a TC equation into FC and VC; compute ATC, AFC, AVC.",
+    "Find AFC from TC, Q and AVC.",
+    "Classify a cost as fixed or variable."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig06.svg",
+     "caption": "TC = 200 + 2Q + 4Q². AFC shrinks as Q grows, AVC rises, and ATC = AFC + AVC is U-shaped. At Q = 4: 68 = 50 + 18."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "TC = 200 + 2Q + 4Q². Average total cost at Q = 4 is:",
+     "o": [
+      "$50",
+      "$68",
+      "$18",
+      "$72"
+     ],
+     "a": 1,
+     "why": "TC(4) = 200 + 8 + 64 = 272. ATC = 272/4 = $68."
+    },
+    {
+     "q": "Same TC. Average variable cost at Q = 4 is:",
+     "o": [
+      "$50",
+      "$68",
+      "$18",
+      "$72"
+     ],
+     "a": 2,
+     "why": "VC = 2(4) + 4(16) = 72. AVC = 72/4 = $18."
+    },
+    {
+     "q": "A firm makes 800 units; TC is $3,200 and AVC is $2. AFC is:",
+     "o": [
+      "$2",
+      "$4",
+      "$16",
+      "$1,600"
+     ],
+     "a": 0,
+     "why": "TVC = 2 × 800 = 1,600; TFC = 3,200 − 1,600 = 1,600; AFC = 1,600/800 = $2."
+    },
+    {
+     "q": "Which does NOT change when output changes?",
+     "o": [
+      "Fixed cost",
+      "Average fixed cost",
+      "Variable cost",
+      "Average variable cost"
+     ],
+     "a": 0,
+     "why": "Fixed cost is constant. Average fixed cost (FC/Q) still changes as Q changes."
+    },
+    {
+     "q": "Your lease is signed. You should keep your shop open as long as price exceeds:",
+     "o": [
+      "Total cost",
+      "Average total cost",
+      "Variable cost",
+      "Average variable cost"
+     ],
+     "a": 3,
+     "why": "Rent is sunk. If P > AVC, each sale covers its own costs and chips away at the rent, so staying open loses less."
+    }
+   ],
+   "cards": [
+    [
+     "Fixed cost",
+     "Same at every output level (rent, lease, equipment). FC never changes with Q."
+    ],
+    [
+     "Variable cost",
+     "Rises with output (ingredients, materials, hourly labor)."
+    ],
+    [
+     "The three averages",
+     "ATC = TC/Q, AFC = FC/Q, AVC = VC/Q, and ATC = AFC + AVC."
+    ],
+    [
+     "Profit per unit",
+     "P − ATC. Total profit = Q × (P − ATC)."
+    ],
+    [
+     "Enter the market if…",
+     "You can make P > ATC (cover every cost)."
+    ],
+    [
+     "After fixed costs are sunk, stay open if…",
+     "P > AVC. Shut down if P < AVC."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic six: costs, averages, and the shutdown rule. Every cost is either fixed, the same at any output, or variable, rising with output.",
+     {
+      "rb": "big",
+      "b": [
+       "# TC = FC + VC",
+       "ATC = TC/Q",
+       "AFC = FC/Q, AVC = VC/Q",
+       "ATC = AFC + AVC"
+      ]
+     }
+    ],
+    [
+     "B",
+     "Fixed is rent, a lease, salon chairs, a website domain. Variable is ingredients, shampoo, hourly labor.",
+     {
+      "say": "Rent vs ingredients"
+     }
+    ],
+    [
+     "N",
+     "Divide each total by quantity to get the averages. And in an equation like total cost equals two hundred plus two Q plus four Q squared, the term without a Q is the fixed cost. Everything else is variable.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Let's do that one at Q equals four.",
+     {
+      "rb": "ex",
+      "say": "At Q = 4",
+      "b": [
+       "# TC = 200 + 2Q + 4Q², Q = 4"
+      ]
+     }
+    ],
+    [
+     "B",
+     "Fixed cost is two hundred. Variable cost is two times four plus four times sixteen, which is seventy-two. So total cost is two seventy-two.",
+     {
+      "ba": [
+       "FC 200, VC 72, TC 272"
+      ],
+      "say": "TC = 272"
+     }
+    ],
+    [
+     "A",
+     "Average total cost is two seventy-two over four. Sixty-eight dollars.",
+     {
+      "ba": [
+       "ATC = 272/4 = $68"
+      ],
+      "say": "$68"
+     }
+    ],
+    [
+     "B",
+     "Average fixed cost is fifty, average variable cost is eighteen, and fifty plus eighteen is sixty-eight. It checks.",
+     {
+      "ba": [
+       "= AFC $50 + AVC $18 = $68"
+      ],
+      "card": "answer",
+      "say": "It checks!"
+     }
+    ],
+    [
+     "N",
+     "Now the two decision tests. Before you commit, enter only if the price is above average total cost. After you commit, the lease is a sunk cost, so stay open as long as the price is above average variable cost.",
+     {
+      "b": [
+       "# Two tests",
+       "Before: enter if P > ATC",
+       "After (sunk): stay if P > AVC"
+      ],
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Like the donut shop?",
+     {
+      "say": "Donut shop?"
+     }
+    ],
+    [
+     "N",
+     "Rent is three thousand dollars, each donut costs a dollar to make, and you'd sell two thousand at two dollars each. Average total cost is two fifty, above the price, so don't sign the lease.",
+     {
+      "ba": [
+       "Donuts: ATC $2.50 > P $2",
+       "→ don't sign"
+      ]
+     }
+    ],
+    [
+     "B",
+     "But if I already signed, two dollars beats the one dollar variable cost. So I stay open and lose one thousand instead of three thousand.",
+     {
+      "ba": [
+       "= Signed: P $2 > AVC $1 → stay"
+      ],
+      "emo": "idea",
+      "say": "Stay open!"
+     }
+    ],
+    [
+     "N",
+     "The trap: once fixed costs are sunk, the shutdown test uses average variable cost, not average total cost. And fixed cost never changes with Q, but average fixed cost does.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! Shutdown test uses AVC",
+       "! FC is constant; AFC falls"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 7,
+   "part": 1,
+   "lecture": "Lecture 2.1",
+   "title": "Marginal cost and efficient scale",
+   "short": "Efficient scale",
+   "nav": "MC & scale",
+   "big": "<b>Marginal cost</b> is the cost of one more unit. When MC is below average cost it pulls the average down; above it, it pulls the average up. So MC crosses ATC exactly at ATC's lowest point: <b>efficient scale</b>.",
+   "rules": [
+    "MC per unit = ΔTC ÷ ΔQ. MC rises eventually (diminishing marginal product).",
+    "GPA analogy: a next grade below your average lowers it; above it raises it.",
+    "<b>Economies of scale</b>: ATC falling. <b>Diseconomies</b>: ATC rising. Output and TC both doubling = constant ATC (neither).",
+    "Minimum ATC is also the <b>break-even price</b>."
+   ],
+   "formulas": [
+    "MC = ΔTC ÷ ΔQ",
+    "Efficient scale: set MC = ATC, solve for Q",
+    "Lowest ATC = ATC at that Q"
+   ],
+   "example": {
+    "title": "TC = 8 + 2Q², MC = 4Q",
+    "setup": "Find efficient scale and the lowest possible ATC.",
+    "steps": [
+     "ATC = TC/Q = 8/Q + 2Q.",
+     "Set ATC = MC: 8/Q + 2Q = 4Q → 8/Q = 2Q.",
+     "8 = 2Q² → Q² = 4 → Q = 2.",
+     "Lowest ATC = 8/2 + 2(2) = $8. Check MC(2) = 8 ✓"
+    ],
+    "answer": "Efficient scale Q = 2; minimum ATC $8. Diseconomies check: TC = 2Q² − 4Q + 12 has ATC $26.80 at 15 and $36.60 at 20, so ATC is rising there.",
+    "answer_card": "Efficient scale Q = 2; minimum ATC = $8 = MC(2)."
+   },
+   "traps": [
+    "\"MC above ATC means ATC is rising\" is TRUE.",
+    "Doubling output and doubling cost isn't economies of scale.",
+    "MC is the cost of one more unit, not TC/Q and not VC/Q."
+   ],
+   "on_the_exam": [
+    "MC per unit from two (Q, TC) points (e.g. $50,000 ÷ 2,000 students = $25).",
+    "Efficient scale with algebra, then plug into ATC.",
+    "Economies vs diseconomies by comparing ATC at two outputs."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig07.svg",
+     "caption": "ATC = 400/Q + 6 + Q and MC = 6 + 2Q. Left of Q = 20, ATC falls (economies of scale); right of it, ATC rises (diseconomies)."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Enrollment rises from 10,000 to 12,000; monthly costs rise from $500,000 to $550,000. MC per student:",
+     "o": [
+      "$25",
+      "$41.67",
+      "$45.83",
+      "$50"
+     ],
+     "a": 0,
+     "why": "ΔTC/ΔQ = 50,000/2,000 = $25."
+    },
+    {
+     "q": "TC = 8 + 2Q² and MC = 4Q. Efficient scale is:",
+     "o": [
+      "Q = 2",
+      "Q = 4",
+      "Q = 6",
+      "Q = 8"
+     ],
+     "a": 0,
+     "why": "ATC = 8/Q + 2Q. Set equal to 4Q: 8/Q = 2Q → Q² = 4 → Q = 2."
+    },
+    {
+     "q": "When MC is above ATC, ATC is:",
+     "o": [
+      "Rising",
+      "Falling",
+      "Constant",
+      "At its minimum"
+     ],
+     "a": 0,
+     "why": "A marginal unit costing more than the average pulls the average up."
+    },
+    {
+     "q": "Output doubles and total cost doubles. The firm has:",
+     "o": [
+      "Economies of scale",
+      "Diseconomies of scale",
+      "Constant ATC",
+      "Rising MC"
+     ],
+     "a": 2,
+     "why": "TC/Q stays the same when both double, so ATC is constant."
+    },
+    {
+     "q": "TC = 2Q² − 4Q + 12. Between Q = 15 and Q = 20, the firm has:",
+     "o": [
+      "Falling variable cost",
+      "Rising fixed cost",
+      "Economies of scale",
+      "Diseconomies of scale"
+     ],
+     "a": 3,
+     "why": "ATC(15) = 26.8 and ATC(20) = 36.6. ATC rising = diseconomies of scale."
+    }
+   ],
+   "cards": [
+    [
+     "Marginal cost",
+     "The extra cost of one more unit: ΔTC ÷ ΔQ."
+    ],
+    [
+     "Why MC crosses ATC at its minimum",
+     "MC below the average pulls it down; above pulls it up (like a GPA)."
+    ],
+    [
+     "Efficient scale",
+     "Output where ATC is lowest: MC = ATC (with MC rising)."
+    ],
+    [
+     "Economies of scale",
+     "ATC falls as output rises (left of efficient scale)."
+    ],
+    [
+     "Diseconomies of scale",
+     "ATC rises as output rises (right of efficient scale)."
+    ],
+    [
+     "Break-even price",
+     "Minimum ATC. Below it, P < ATC at every output."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic seven: marginal cost and efficient scale. Marginal cost is the cost of one more unit: the change in total cost divided by the change in quantity.",
+     {
+      "rb": "big",
+      "b": [
+       "# MC = ΔTC ÷ ΔQ",
+       "MC < ATC → ATC falls",
+       "MC > ATC → ATC rises",
+       "MC = ATC at min ATC"
+      ]
+     }
+    ],
+    [
+     "A",
+     "And it works like a GPA, right?",
+     {
+      "say": "Like a GPA?"
+     }
+    ],
+    [
+     "N",
+     "Exactly. If your next grade is below your average, your average falls. If it's above, your average rises. Marginal cost does the same thing to average total cost.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "So marginal cost crosses average total cost right at the bottom of that curve.",
+     {
+      "say": "At the bottom!",
+      "emo": "idea"
+     }
+    ],
+    [
+     "N",
+     "Yes. That lowest point is efficient scale. While average cost is falling, you have economies of scale. When it's rising, diseconomies. And the minimum of average total cost is also the break-even price.",
+     {
+      "rb": "rules",
+      "card": "rules"
+     }
+    ],
+    [
+     "A",
+     "Let's find one. Total cost is eight plus two Q squared, and marginal cost is four Q.",
+     {
+      "rb": "ex",
+      "say": "Let's find it",
+      "b": [
+       "# TC = 8 + 2Q², MC = 4Q"
+      ]
+     }
+    ],
+    [
+     "B",
+     "Average total cost is eight over Q, plus two Q.",
+     {
+      "ba": [
+       "ATC = 8/Q + 2Q"
+      ],
+      "say": "ATC first"
+     }
+    ],
+    [
+     "N",
+     "Now set it equal to marginal cost.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Eight over Q plus two Q equals four Q, so eight over Q equals two Q. That gives Q squared equals four, so Q is two.",
+     {
+      "ba": [
+       "8/Q = 2Q → Q² = 4 → Q = 2"
+      ],
+      "say": "Q = 2"
+     }
+    ],
+    [
+     "B",
+     "The lowest average cost is eight over two plus two times two. Eight dollars. And marginal cost at two is also eight. It checks.",
+     {
+      "ba": [
+       "= min ATC = $8 = MC(2)"
+      ],
+      "card": "answer",
+      "emo": "idea",
+      "say": "$8, it checks"
+     }
+    ],
+    [
+     "N",
+     "Trap time. True or false: when marginal cost is above average total cost, average total cost is rising. That's true. But doubling output while doubling cost is neither economies nor diseconomies of scale, because average cost didn't change.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! MC > ATC → ATC rising: TRUE",
+       "! Double Q and TC →",
+       "!   constant ATC (neither)"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 8,
+   "part": 2,
+   "lecture": "Lectures 2.1–2.2",
+   "title": "Profit max with quantity: MR = MC",
+   "short": "MR = MC",
+   "nav": "MR = MC",
+   "big": "Make one more unit if it adds more revenue than cost. <b>Marginal revenue = marginal cost</b> is the guide to the profit-maximizing quantity for every firm. Then read the price off the <b>demand</b> curve.",
+   "rules": [
+    "MR per unit = ΔTR ÷ ΔQ. MC per unit = ΔTC ÷ ΔQ.",
+    "MR > MC → make more. MR < MC → make less. MR = MC → best candidate.",
+    "With market power, selling more means cutting price on <i>every</i> unit, so MR < P. A price-taker has MR = P, so it sets P = MC.",
+    "Revenue max ≠ profit max: costs matter."
+   ],
+   "formulas": [
+    "Profit max: MR = MC",
+    "Price-taker: P = MR = MC",
+    "Then P from the demand curve"
+   ],
+   "example": {
+    "title": "Table method",
+    "setup": "P = 10, 9, 8, 7, 6, 5 at Q = 0, 2, 4, 6, 8, 10; total cost rises $8 every 2 units (MC = $4).",
+    "steps": [
+     "Revenue = P × Q: 0, 18, 32, 42, 48, 50.",
+     "MR per unit (÷2): 9, 7, 5, 3, 1.",
+     "4 → 6: MR $5 > MC $4, expand. 6 → 8: MR $3 < MC $4, stop.",
+     "Profit peaks at Q = 6 ($14); revenue peaks at Q = 10."
+    ],
+    "answer": "Equation method: 20 − Q/15 = 4 → Q = 240, then 240 = 600 − 30P → P = $12.",
+    "answer_card": "Table: profit peaks at Q = 6 ($14). Equations: MR = MC → Q = 240 → P = $12 from demand."
+   },
+   "traps": [
+    "After MR = MC, get the price from DEMAND, not from MR or MC.",
+    "\"Per unit\" means divide by the change in Q.",
+    "\"Profit is maximized when revenue is maximized\" is false."
+   ],
+   "on_the_exam": [
+    "MR, MC and profit from a P / Q / TC table.",
+    "MR = MC with given equations, then price from demand (popsicle truck).",
+    "Which Q maximizes profit vs revenue."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig08.svg",
+     "caption": "Demand P = 20 − Q/30, MR = 20 − Q/15, MC = $4. MR = MC at Q = 240; the demand curve gives P = $12."
+    },
+    {
+     "file": "figures/fig08b.svg",
+     "caption": "Profit by quantity from the table below the worked example: it peaks at Q = 6, not where revenue peaks (Q = 10)."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Revenue goes from $8 at Q = 2 to $12 at Q = 4. MR per unit is:",
+     "o": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "why": "ΔTR/ΔQ = (12 − 8)/(4 − 2) = 4/2 = 2."
+    },
+    {
+     "q": "Demand Q = 500 − 20P, MR = 25 − 0.1Q, MC = 2. Profit-maximizing quantity:",
+     "o": [
+      "200",
+      "230",
+      "250",
+      "320"
+     ],
+     "a": 1,
+     "why": "Set MR = MC: 25 − 0.1Q = 2 → 0.1Q = 23 → Q = 230."
+    },
+    {
+     "q": "Same firm (Q = 230). Profit-maximizing price:",
+     "o": [
+      "$2",
+      "$5",
+      "$9.50",
+      "$13.50"
+     ],
+     "a": 3,
+     "why": "Plug Q into demand: 230 = 500 − 20P → 20P = 270 → P = $13.50."
+    },
+    {
+     "q": "\"Profit is always maximized when revenue is maximized.\"",
+     "o": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "why": "Profit = revenue − cost. Extra units that raise revenue may cost more than they bring in."
+    },
+    {
+     "q": "For a price-taking firm, MR = MC simplifies to:",
+     "o": [
+      "P = MC",
+      "P > MR",
+      "P = ATC",
+      "MR = 0"
+     ],
+     "a": 0,
+     "why": "A price-taker sells every extra unit at the market price, so MR = P and the rule becomes P = MC."
+    }
+   ],
+   "cards": [
+    [
+     "Profit-max rule (quantity)",
+     "Produce where MR = MC. More if MR > MC, less if MR < MC."
+    ],
+    [
+     "Marginal revenue per unit",
+     "Change in total revenue ÷ change in quantity."
+    ],
+    [
+     "Why MR < P with market power",
+     "To sell one more, you cut the price on every unit you sell."
+    ],
+    [
+     "After finding Q from MR = MC…",
+     "Plug Q into the DEMAND curve to get the price."
+    ],
+    [
+     "Price-taker version",
+     "MR = P, so profit max is P = MC."
+    ],
+    [
+     "Revenue max vs profit max",
+     "Different! Costs mean the profit peak comes at a lower quantity."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic eight: profit maximization with quantity. The rule for every firm: make one more unit if it adds more revenue than cost. So set marginal revenue equal to marginal cost.",
+     {
+      "rb": "big",
+      "b": [
+       "# MR = MC",
+       "MR > MC → make more",
+       "MR < MC → make less",
+       "Then P from DEMAND"
+      ]
+     }
+    ],
+    [
+     "B",
+     "And marginal revenue is the change in total revenue divided by the change in quantity.",
+     {
+      "say": "ΔTR ÷ ΔQ"
+     }
+    ],
+    [
+     "N",
+     "Right. With market power, selling one more means cutting the price on every unit, so marginal revenue is below price. A price taker has marginal revenue equal to price, so it just sets price equal to marginal cost.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Let's do the table.",
+     {
+      "rb": "ex",
+      "say": "Table time",
+      "b": [
+       "# Table method",
+       "P:  10   9   8   7   6   5",
+       "Q:   0   2   4   6   8  10",
+       "MC = $4 per unit"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Prices go from ten down to five, at quantities zero, two, four, up to ten. Total cost rises eight dollars every two units, so marginal cost is four dollars.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "Revenue is P times Q: zero, eighteen, thirty-two, forty-two, forty-eight, fifty.",
+     {
+      "ba": [
+       "TR: 0  18  32  42  48  50"
+      ],
+      "say": "P × Q"
+     }
+    ],
+    [
+     "A",
+     "Marginal revenue per unit, dividing by two: nine, seven, five, three, one.",
+     {
+      "ba": [
+       "MR:    9   7   5   3   1"
+      ],
+      "say": "Divide by 2"
+     }
+    ],
+    [
+     "N",
+     "Going from four to six, marginal revenue is five, more than four. Expand. From six to eight, it's three, less than four. Stop."
+    ],
+    [
+     "B",
+     "So profit peaks at six units, with fourteen dollars of profit, even though revenue keeps climbing all the way to ten.",
+     {
+      "ba": [
+       "= Profit max at Q = 6 ($14)"
+      ],
+      "card": "answer",
+      "emo": "idea",
+      "say": "Q = 6!"
+     }
+    ],
+    [
+     "N",
+     "With equations, it's the same idea. If marginal revenue is twenty minus Q over fifteen and marginal cost is four, then Q is two forty. Plug that into demand, Q equals six hundred minus thirty P, and the price is twelve dollars.",
+     {
+      "b": [
+       "# Equation method",
+       "MR = 20 − Q/15 = 4 → Q = 240",
+       "Demand: 240 = 600 − 30P",
+       "= P = $12"
+      ]
+     }
+    ],
+    [
+     "A",
+     "And that's the trap. You read the price from demand, not from marginal revenue or marginal cost.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "say": "Price from demand!"
+     }
+    ],
+    [
+     "N",
+     "Also, profit is not maximized where revenue is maximized. Costs matter.",
+     {
+      "b": [
+       "! P comes from DEMAND",
+       "! Max revenue ≠ max profit"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 9,
+   "part": 2,
+   "lecture": "Lecture 2.2",
+   "title": "Profit max with price: the Lerner rule",
+   "short": "Lerner rule",
+   "nav": "Lerner rule",
+   "big": "Raise the price 1% and profit changes three ways: higher margin (+), fewer sales (−), lower costs (+). They balance where the <b>Lerner markup equals −1/elasticity</b>. Less elastic demand → bigger markup.",
+   "rules": [
+    "Compute both sides: actual (P − MC)/P vs target −1/ε.",
+    "Actual > target → markup too high → lower the price. Actual < target → raise it.",
+    "Markup is always between 0 and 1, so a profit-maximizing firm never prices where demand is inelastic.",
+    "Less elastic demand (fancy chocolate) → higher markup than elastic demand (cheap chocolate)."
+   ],
+   "formulas": [
+    "(P − MC)/P = −1/ε",
+    "Solve for P: P = MC ÷ (1 + 1/ε)",
+    "Solve for ε: ε = −1 ÷ markup"
+   ],
+   "example": {
+    "title": "The three question types",
+    "setup": "Same rule, three directions.",
+    "steps": [
+     "<b>Check a price</b>: MC $5, P $15, ε −2. Actual (15 − 5)/15 = 0.67 > target 0.5 → lower the price.",
+     "<b>Solve for P</b>: MC $10, ε −2. (P − 10)/P = 0.5 → P − 10 = 0.5P → 0.5P = 10 → P = $20.",
+     "<b>Shortcut</b>: MC $1, ε −1.1 → P = 1 ÷ (1 − 0.909) ≈ $11.",
+     "<b>Solve for ε</b>: P $3, MC $1 → markup 2/3 → ε = −1.5. P $2, MC $1 → markup 0.5 → ε = −2."
+    ],
+    "answer": "Firm A in step 1 should cut from $15 to $10 (= 5 ÷ 0.5).",
+    "answer_card": "Check: 0.67 > 0.5 → lower P. Solve for P: $20. Solve for ε: −1.5."
+   },
+   "traps": [
+    "A markup is positive; a negative answer means a dropped sign.",
+    "Any elasticity between −1 and 0 can't be a profit-maximizing point.",
+    "Move all P terms to one side before dividing."
+   ],
+   "on_the_exam": [
+    "\"Is this price optimal?\" (too high / too low / just right).",
+    "\"Find the profit-maximizing price\" from MC and ε.",
+    "T/F: markup 0.5 means ε = −2 (True)."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig09.svg",
+     "caption": "Optimal markup = 1/|ε|. The red zone (|ε| < 1) is never optimal: there, raising price would raise revenue and cut costs."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Elasticity is −1.5. The profit-maximizing markup is:",
+     "o": [
+      "0.67",
+      "1.5",
+      "−0.67",
+      "0.33"
+     ],
+     "a": 0,
+     "why": "Markup = −1/ε = −1/(−1.5) = 0.67."
+    },
+    {
+     "q": "MC = $10 and ε = −2. Profit-maximizing price:",
+     "o": [
+      "$10",
+      "$15",
+      "$20",
+      "$30"
+     ],
+     "a": 2,
+     "why": "(P − 10)/P = 0.5 → P − 10 = 0.5P → 0.5P = 10 → P = 20."
+    },
+    {
+     "q": "MC = $5, P = $15, ε = −2. The firm should:",
+     "o": [
+      "Keep its price",
+      "Lower its price",
+      "Raise its price",
+      "Cut output"
+     ],
+     "a": 1,
+     "why": "Actual markup 10/15 = 0.67 exceeds the target 0.5, so the price is too high."
+    },
+    {
+     "q": "MC = $1 and ε = −1.1. Profit-maximizing price:",
+     "o": [
+      "$0.91",
+      "$1.91",
+      "$10",
+      "$11"
+     ],
+     "a": 3,
+     "why": "P = MC ÷ (1 + 1/ε) = 1 ÷ (1 − 0.909) = 1 ÷ 0.091 ≈ $11."
+    },
+    {
+     "q": "According to the inverse elasticity rule, price should be set higher when demand is:",
+     "o": [
+      "More elastic",
+      "Less elastic",
+      "Unit elastic",
+      "Perfectly elastic"
+     ],
+     "a": 1,
+     "why": "Less responsive buyers tolerate a bigger markup: smaller |ε| → larger −1/ε."
+    }
+   ],
+   "cards": [
+    [
+     "Lerner rule",
+     "(P − MC)/P = −1/ε. Markup equals negative inverse elasticity."
+    ],
+    [
+     "Markup too high?",
+     "If (P − MC)/P > −1/ε, lower the price; if below, raise it."
+    ],
+    [
+     "Solve for the optimal price",
+     "P = MC ÷ (1 + 1/ε). E.g. MC 10, ε −2 → P = 20."
+    ],
+    [
+     "Solve for elasticity",
+     "ε = −1 ÷ markup. P 3, MC 1 → markup 2/3 → ε = −1.5."
+    ],
+    [
+     "Never price where demand is…",
+     "Inelastic. Raising price there boosts revenue and cuts costs."
+    ],
+    [
+     "Less elastic demand means…",
+     "A higher price relative to MC."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic nine: setting the price with the Lerner rule. Raise your price one percent and profit changes three ways: a higher margin, fewer sales, and lower costs from making less.",
+     {
+      "rb": "big",
+      "b": [
+       "# Lerner rule",
+       "(P − MC)/P = −1/ε"
+      ]
+     }
+    ],
+    [
+     "A",
+     "And those balance where the markup equals negative one over elasticity.",
+     {
+      "say": "Markup = −1/ε"
+     }
+    ],
+    [
+     "N",
+     "Exactly. The left side is the actual markup: price minus marginal cost, over price. The right side is the target. If actual is above target, your price is too high, so lower it. If it's below, raise it.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "ba": [
+       "Actual > target → lower P",
+       "Actual < target → raise P"
+      ],
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "And less elastic demand means a bigger markup. Fancy chocolate gets a higher markup than cheap chocolate.",
+     {
+      "say": "Fancy chocolate"
+     }
+    ],
+    [
+     "N",
+     "And the markup is always between zero and one, so a profit-maximizing firm never prices where demand is inelastic.",
+     {
+      "emo": "!"
+     }
+    ],
+    [
+     "A",
+     "Three question types. First, check a price.",
+     {
+      "rb": "ex",
+      "say": "Check a price",
+      "b": [
+       "# 1. Check a price",
+       "MC $5, P $15, ε = −2"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Marginal cost five dollars, price fifteen, elasticity negative two. The actual markup is ten over fifteen, point six seven. The target is one half. Actual is higher, so lower the price.",
+     {
+      "ba": [
+       "Actual 10/15 = 0.67",
+       "Target 1/2 = 0.5",
+       "= Too high → LOWER P"
+      ],
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "Second, solve for the price. Marginal cost ten, elasticity negative two. P minus ten, over P, equals one half. So P minus ten equals half of P. Half of P is ten, and P is twenty dollars.",
+     {
+      "b": [
+       "# 2. Solve for P",
+       "MC $10, ε = −2",
+       "(P − 10)/P = 0.5",
+       "0.5P = 10 → P = $20"
+      ],
+      "say": "P = $20"
+     }
+    ],
+    [
+     "A",
+     "Third, solve for elasticity. Price three, marginal cost one. The markup is two thirds, so elasticity is negative one point five.",
+     {
+      "b": [
+       "# 3. Solve for ε",
+       "P $3, MC $1 → markup 2/3",
+       "= ε = −1 ÷ (2/3) = −1.5"
+      ],
+      "card": "answer",
+      "emo": "idea",
+      "say": "ε = −1.5"
+     }
+    ],
+    [
+     "N",
+     "Watch the signs. A markup is positive, so a negative answer means you dropped a minus sign. And any elasticity between negative one and zero can't be a profit-maximizing point.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! Markup is positive",
+       "! −1 < ε < 0: never optimal",
+       "! Move P terms before dividing"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 10,
+   "part": 2,
+   "lecture": "Lectures 2.3–2.4",
+   "title": "Pareto efficiency and gains from trade",
+   "short": "Pareto & trade",
+   "nav": "Pareto & trade",
+   "big": "An outcome is <b>Pareto efficient</b> when nobody can be made better off without making someone worse off. Trade creates <b>Pareto improvements</b>, even when one side is better at everything, thanks to <b>comparative advantage</b>.",
+   "rules": [
+    "<b>Pareto improvement</b>: someone better off, nobody worse off. <b>Efficient</b>: no improvement possible.",
+    "There can be many efficient outcomes: say \"<b>a</b> Pareto efficient outcome.\" Efficient ≠ fair.",
+    "Zero-sum games: every outcome is efficient. Two outcomes may not be comparable at all.",
+    "<b>Comparative advantage</b>: lower opportunity cost. <b>Coase</b>: free bargaining reaches a Pareto efficient outcome. <b>Law of One Price</b>: cheaply traded goods cost the same everywhere (arbitrage)."
+   ],
+   "formulas": [
+    "Opportunity cost of 1 unit = what you give up per hour ÷ what you make per hour"
+   ],
+   "example": {
+    "title": "Mog and Ooga: gains from trade",
+    "setup": "3 hours each, want equal fish and mushrooms. Ooga: 3 mushrooms/hr or 6 fish/hr. Mog: 2 mushrooms/hr or 1 fish/hr.",
+    "steps": [
+     "Opportunity cost of a mushroom: Mog ½ fish; Ooga 2 fish → Mog has the comparative advantage in mushrooms.",
+     "Alone: Mog gets 2 and 2; Ooga 6 and 6. Total 8 and 8.",
+     "Specialize: Mog makes 6 mushrooms; Ooga makes 4 mushrooms + 10 fish. Total 10 and 10.",
+     "Mog trades 3 mushrooms for 3 fish: Mog 3 and 3, Ooga 7 and 7."
+    ],
+    "answer": "Both gain, though Ooga is better at both tasks.",
+    "answer_card": "Specialize and trade 3 mushrooms for 3 fish: Mog 3 + 3, Ooga 7 + 7. Both gain."
+   },
+   "traps": [
+    "(1, 0) is efficient even though it's unfair.",
+    "Neither (1, 0) nor (0, 1) is a Pareto improvement over the other.",
+    "Coase leads to \"a\" efficient outcome, not necessarily an equitable one."
+   ],
+   "on_the_exam": [
+    "Is outcome X Pareto efficient? Which outcomes are Pareto improvements?",
+    "Comparative advantage definition (gains even if one is better at everything).",
+    "Law of One Price → goods that are easily and cheaply traded."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig10.svg",
+     "caption": "Plot each outcome. It's efficient if no other outcome sits to its northeast (at least as good for both, better for one)."
+    },
+    {
+     "file": "figures/fig10b.svg",
+     "caption": "Mog and Ooga each end up with more fish and more mushrooms after specializing and trading."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A game has outcomes (1, 0) and (0, 1). Which is true?",
+     "o": [
+      "(1, 0) is a Pareto improvement over (0, 1)",
+      "(0, 1) is a Pareto improvement over (1, 0)",
+      "Neither is a Pareto improvement over the other",
+      "Both are inefficient"
+     ],
+     "a": 2,
+     "why": "Each makes one player better off and the other worse off, so neither improves on the other."
+    },
+    {
+     "q": "In a zero-sum game like Rock Paper Scissors, how many outcomes are Pareto efficient?",
+     "o": [
+      "None",
+      "One",
+      "Only the ties",
+      "All of them"
+     ],
+     "a": 3,
+     "why": "Any move that helps one player hurts the other, so no outcome has a Pareto improvement."
+    },
+    {
+     "q": "Comparative advantage says countries can gain from trade:",
+     "o": [
+      "Only if each is better at something",
+      "Even if one is better at everything",
+      "Never; self-reliance is best",
+      "Only with tariffs"
+     ],
+     "a": 1,
+     "why": "What matters is opportunity cost, not absolute ability. Trade pays even when one side is better at both."
+    },
+    {
+     "q": "The Coase Theorem says free bargaining leads to:",
+     "o": [
+      "The Pareto efficient outcome",
+      "A Pareto efficient outcome",
+      "An equitable outcome",
+      "Equal shares"
+     ],
+     "a": 1,
+     "why": "People keep trading until no Pareto improvement is left: a Pareto efficient outcome, not necessarily a fair one."
+    },
+    {
+     "q": "The Law of One Price holds for goods that are:",
+     "o": [
+      "Used everywhere",
+      "Easily and cheaply traded",
+      "Legal everywhere",
+      "Subject to economies of scale"
+     ],
+     "a": 1,
+     "why": "If trade is cheap, any price gap gets arbitraged away (buy low, sell high)."
+    }
+   ],
+   "cards": [
+    [
+     "Pareto improvement",
+     "A change that makes at least one person better off and nobody worse off."
+    ],
+    [
+     "Pareto efficient",
+     "No Pareto improvement is possible."
+    ],
+    [
+     "Efficiency vs equity",
+     "Unrelated: giving one kid all the cake is efficient."
+    ],
+    [
+     "Comparative advantage",
+     "Lower opportunity cost. Trade helps even when one side is better at everything."
+    ],
+    [
+     "Coase Theorem",
+     "With nothing blocking bargaining, people trade to a Pareto efficient outcome."
+    ],
+    [
+     "Law of One Price",
+     "Easily and cheaply traded goods sell for similar prices everywhere (else arbitrage)."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic ten: Pareto efficiency and gains from trade. An outcome is Pareto efficient when nobody can be made better off without making someone else worse off.",
+     {
+      "rb": "big",
+      "b": [
+       "# Pareto efficient:",
+       "no one can gain without",
+       "someone else losing"
+      ]
+     }
+    ],
+    [
+     "B",
+     "And a Pareto improvement is a change that makes someone better off and nobody worse off.",
+     {
+      "say": "Nobody worse off"
+     }
+    ],
+    [
+     "N",
+     "Right. There can be many efficient outcomes, not just one. And efficient doesn't mean fair. One person getting everything can still be efficient.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "emo": "!",
+      "ba": [
+       "Many efficient outcomes",
+       "Efficient ≠ fair"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Then what's comparative advantage?",
+     {
+      "say": "Comparative adv.?"
+     }
+    ],
+    [
+     "N",
+     "Having the lower opportunity cost. Trade creates Pareto improvements even when one side is better at everything. Let's prove it with Mog and Ooga.",
+     {
+      "rb": "ex",
+      "b": [
+       "# 3 hours each",
+       "Ooga: 3 mush OR 6 fish /hr",
+       "Mog:  2 mush OR 1 fish /hr"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Each has three hours and wants equal amounts of fish and mushrooms. Ooga makes three mushrooms or six fish an hour. Mog makes two mushrooms or one fish.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "Opportunity cost of a mushroom: Mog gives up half a fish, Ooga gives up two fish. So Mog has the comparative advantage in mushrooms.",
+     {
+      "ba": [
+       "Mushroom: Mog ½ fish, Ooga 2"
+      ],
+      "say": "Mog: mushrooms"
+     }
+    ],
+    [
+     "A",
+     "Alone, Mog gets two of each, and Ooga gets six of each. Eight and eight in total.",
+     {
+      "ba": [
+       "Alone: Mog 2+2, Ooga 6+6"
+      ],
+      "say": "8 and 8"
+     }
+    ],
+    [
+     "N",
+     "Now specialize. Mog makes six mushrooms. Ooga makes four mushrooms and ten fish. That's ten and ten in total.",
+     {
+      "ba": [
+       "Specialize: 10 and 10"
+      ]
+     }
+    ],
+    [
+     "B",
+     "Then Mog trades three mushrooms for three fish. Mog ends up with three and three, and Ooga with seven and seven.",
+     {
+      "ba": [
+       "= Trade: Mog 3+3, Ooga 7+7"
+      ],
+      "card": "answer",
+      "emo": "idea",
+      "say": "Both gain!"
+     }
+    ],
+    [
+     "A",
+     "Both are better off, even though Ooga is better at both jobs.",
+     {
+      "say": "Even Ooga gains",
+      "act": "jump"
+     }
+    ],
+    [
+     "N",
+     "Traps: free bargaining, the Coase theorem, reaches a Pareto efficient outcome, not necessarily a fair one. And in a zero-sum game, every outcome is efficient.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! (1, 0) is efficient but unfair",
+       "! Coase → efficient, not fair",
+       "! Zero-sum: all outcomes efficient"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 11,
+   "part": 2,
+   "lecture": "Lecture 2.5",
+   "title": "Sequential games",
+   "short": "Sequential games",
+   "nav": "Sequential games",
+   "big": "When players take turns, solve with <b>backward induction</b>: look ahead and reason back. Start at the last decisions, have each player take their own best payoff, and work toward the first move.",
+   "rules": [
+    "Payoffs are (Player 1, Player 2). Each player cares only about their own number.",
+    "Solve the last moves first, cross out losing branches, then step back one move at a time.",
+    "Players anticipate: a branch with a great payoff for you may never be reached.",
+    "Backward induction does not guarantee efficiency: here (3, 2) loses to (4, 2)."
+   ],
+   "example": {
+    "title": "Solving the tree in the picture",
+    "setup": "P1 picks A, B or C. After A, P2 picks (4, 2) or (1, 5). After B, P2 picks e (P1 then picks (6, 1) or (2, 3)) or f (3, 2). C ends at (2, 4).",
+    "steps": [
+     "After B then e, P1 takes (6, 1) since 6 > 2.",
+     "P2 after B compares e (she'd get 1) with f (2). She picks f → (3, 2).",
+     "P2 after A takes (1, 5) since 5 > 2.",
+     "P1 compares A → 1, B → 3, C → 2. He picks B."
+    ],
+    "answer": "Predicted outcome (3, 2). Efficient outcomes: (4, 2), (1, 5), (6, 1), (2, 4).",
+    "answer_card": "P1 picks B → predicted (3, 2). It’s Pareto inefficient: (4, 2) is better for P1 and no worse for P2."
+   },
+   "traps": [
+    "Backward induction is for sequential games; dominant strategies are for simultaneous ones.",
+    "Use each player's own payoff at their own decision node.",
+    "The predicted outcome can be Pareto inefficient."
+   ],
+   "on_the_exam": [
+    "\"What is the predicted outcome?\" on a 6–7 leaf tree.",
+    "Is a given outcome Pareto efficient? How many outcomes are?",
+    "Melting pie: the first offer is accepted. Centipede: take the money at once."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig11.svg",
+     "caption": "Red: last moves. Green: Player 2 anticipates them and picks f. Purple: Player 1 compares A = 1, B = 3, C = 2 and picks B. Prediction: (3, 2)."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Backward induction means:",
+     "o": [
+      "Starting at the first move",
+      "Starting at the last moves and reasoning back",
+      "Picking the best total payoff",
+      "Finding dominant strategies"
+     ],
+     "a": 1,
+     "why": "Look ahead and reason back: solve the final decisions first."
+    },
+    {
+     "q": "P1 picks Left or Right. Left → P2 picks (3, 3) or (1, 4). Right → P2 picks (2, 1) or (4, 0). Predicted outcome:",
+     "o": [
+      "(3, 3)",
+      "(1, 4)",
+      "(2, 1)",
+      "(4, 0)"
+     ],
+     "a": 2,
+     "why": "Left → P2 takes (1, 4). Right → P2 takes (2, 1). P1 compares 1 vs 2 and goes Right."
+    },
+    {
+     "q": "In the melting ice cream pie game (any number of rounds):",
+     "o": [
+      "Bargaining always breaks down",
+      "The first offer is accepted",
+      "The pie always melts",
+      "The split is always 50/50"
+     ],
+     "a": 1,
+     "why": "Both look ahead, so Player 1 offers just enough to beat what Player 2 gets by waiting, and she accepts. The outcome is efficient."
+    },
+    {
+     "q": "In the centipede game with $1 million on the table, backward induction says Player 1 should:",
+     "o": [
+      "Take $1 and continue",
+      "Take $2 and end the game immediately",
+      "Wait until the end",
+      "Split evenly"
+     ],
+     "a": 1,
+     "why": "The last mover ends it, so the one before ends it first, unraveling all the way back to the first move."
+    },
+    {
+     "q": "Is the predicted outcome of a sequential game always Pareto efficient?",
+     "o": [
+      "Yes",
+      "No"
+     ],
+     "a": 1,
+     "why": "No. In the topic's tree the prediction (3, 2) is beaten by (4, 2)."
+    }
+   ],
+   "cards": [
+    [
+     "Backward induction",
+     "Look ahead and reason back: solve the last decisions first, then step back."
+    ],
+    [
+     "At each decision node…",
+     "The player moving picks their own highest payoff."
+    ],
+    [
+     "Why can't Player 1 get (6, 1)?",
+     "Player 2 moves before that branch and steers away from it."
+    ],
+    [
+     "Melting ice cream pie lesson",
+     "The first offer is accepted; delay is costly, so settle early."
+    ],
+    [
+     "Centipede game prediction",
+     "Take the money immediately, even with $1 million on the table."
+    ],
+    [
+     "Efficiency of the prediction",
+     "Not guaranteed: check for an outcome better for both."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic eleven: sequential games. When players take turns, solve with backward induction. Look ahead, and reason back.",
+     {
+      "rb": "big",
+      "b": [
+       "# Backward induction",
+       "Start at the LAST moves",
+       "Each takes own best payoff",
+       "Step back one move at a time"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Payoffs are written as player one, then player two, and each player only cares about their own number.",
+     {
+      "say": "Own number only"
+     }
+    ],
+    [
+     "N",
+     "Right. Start at the last decision, have that player take their best payoff, cross out the losing branch, and step back one move at a time.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "Let's solve the tree.",
+     {
+      "rb": "ex",
+      "say": "Solve the tree",
+      "b": [
+       "# The tree",
+       "A → P2: (4, 2) or (1, 5)",
+       "B → P2: e or f",
+       "   e → P1: (6, 1) or (2, 3)",
+       "   f → (3, 2)",
+       "C → (2, 4)"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Player one picks A, B, or C. After A, player two picks four-two or one-five. After B, player two picks e, and then player one picks six-one or two-three. Or she picks f, which ends at three-two. And C ends at two-four.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Last move first. After B and then e, player one takes six-one, because six beats two.",
+     {
+      "b": [
+       "# Solve from the end",
+       "B, e → P1 takes (6, 1)"
+      ],
+      "say": "6 beats 2"
+     }
+    ],
+    [
+     "B",
+     "So player two, after B, compares e, where she'd get one, with f, where she gets two. She picks f, three-two.",
+     {
+      "ba": [
+       "B → P2 picks f → (3, 2)"
+      ],
+      "say": "She picks f"
+     }
+    ],
+    [
+     "A",
+     "After A, player two takes one-five, because five beats two.",
+     {
+      "ba": [
+       "A → P2 picks (1, 5)"
+      ],
+      "say": "5 beats 2"
+     }
+    ],
+    [
+     "N",
+     "Now player one compares. A gives him one, B gives him three, C gives him two. He picks B, and the predicted outcome is three-two.",
+     {
+      "ba": [
+       "= P1: A 1, B 3, C 2 → B (3, 2)"
+      ],
+      "card": "answer",
+      "emo": "idea"
+     }
+    ],
+    [
+     "B",
+     "But four-two is better for player one, and just as good for player two.",
+     {
+      "say": "(4, 2) is better!",
+      "emo": "?"
+     }
+    ],
+    [
+     "N",
+     "Exactly, so backward induction doesn't guarantee efficiency. The efficient outcomes here are four-two, one-five, six-one, and two-four. And backward induction is for sequential games. Dominant strategies are for simultaneous ones.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! Prediction can be inefficient",
+       "! Sequential → backward ind.",
+       "! Simultaneous → dominant"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 12,
+   "part": 2,
+   "lecture": "Lectures 2.6–2.7",
+   "title": "Simultaneous games and the Prisoners' Dilemma",
+   "short": "Simultaneous games",
+   "nav": "Simultaneous games",
+   "big": "When players move at once, look for a <b>dominant strategy</b>: best no matter what the other does. In a <b>Prisoners' Dilemma</b>, both players' dominant strategies lead to an outcome both dislike. With 3+ players it's the <b>Tragedy of the Commons</b>.",
+   "rules": [
+    "<b>Underlining</b>: P1 compares first numbers down each column; P2 compares second numbers across each row.",
+    "<b>Prisoners' Dilemma</b> = 2 players + symmetric + both have dominant strategies + those lead to a Pareto inefficient outcome.",
+    "Fixes: moral persuasion, information and education fail (strategies are dominant). Change the <b>incentives</b>, or let players negotiate a binding deal.",
+    "<b>Tragedy of the Commons</b>: 3+ players, same structure (traffic, overfishing, climate, peacock tails). Fix: \"mutual coercion mutually agreed upon.\"",
+    "Rock Paper Scissors: no dominant strategy; zero-sum, so every outcome is efficient."
+   ],
+   "example": {
+    "title": "Is it a Prisoners' Dilemma?",
+    "setup": "Use the Focus / Goof Off matrix in the picture.",
+    "steps": [
+     "P1: Goof Off beats Focus vs Focus (9 > 8) and vs Goof Off (5 > 3) → dominant.",
+     "P2: same by symmetry → dominant.",
+     "Predicted (5, 5). But (8, 8) is better for both → Pareto inefficient.",
+     "Symmetric + dominant strategies + inefficient outcome → Prisoners' Dilemma."
+    ],
+    "answer": "Efficient outcomes: (8, 8), (3, 9), (9, 3). Only (5, 5) is inefficient.",
+    "answer_card": "Goof Off is dominant for both → (5, 5), yet (8, 8) is better for both: a Prisoners’ Dilemma."
+   },
+   "traps": [
+    "Both having dominant strategies doesn't make it a PD: the outcome must also be inefficient.",
+    "A smoker's own risk isn't a tragedy of the commons; secondhand smoke is.",
+    "Dominant = best regardless of the other's move, by definition."
+   ],
+   "on_the_exam": [
+    "Which game is a PD? Who has a dominant strategy?",
+    "Count the Pareto efficient outcomes in a 2×2.",
+    "\"As the boss, what fixes this?\" → change incentives."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig12b.svg",
+     "caption": "Social/private investment game, 60 students: private pays you $2; social pays everyone $1. Private is dominant, so everyone gets $2 instead of $60."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A dominant strategy is one that:",
+     "o": [
+      "Gives the highest total payoff",
+      "Is best no matter what the other player does",
+      "Is chosen by most players",
+      "Makes the game fair"
+     ],
+     "a": 1,
+     "why": "That's the definition: your best move against every possible move by the other player."
+    },
+    {
+     "q": "Payoffs: Up/Left (8,8), Up/Right (3,9), Down/Left (9,3), Down/Right (5,5). This game:",
+     "o": [
+      "Has no dominant strategies",
+      "Is a Prisoners' Dilemma",
+      "Has a Pareto efficient prediction",
+      "Has only P1 with a dominant strategy"
+     ],
+     "a": 1,
+     "why": "Down and Right are dominant, giving (5, 5), but (8, 8) is better for both: a PD."
+    },
+    {
+     "q": "Payoffs: Up/Left (5,5), Up/Right (2,3), Down/Left (3,2), Down/Right (1,1). This game:",
+     "o": [
+      "Is a Prisoners' Dilemma",
+      "Has dominant strategies but is not a PD",
+      "Has no dominant strategies",
+      "Is zero-sum"
+     ],
+     "a": 1,
+     "why": "Up and Left are dominant and lead to (5, 5), which is best for both, so it's efficient: no dilemma."
+    },
+    {
+     "q": "As CEO, how do you fix a Prisoners' Dilemma between two employees?",
+     "o": [
+      "Moral persuasion",
+      "Give them more information",
+      "Teach them game theory",
+      "Change the incentive structure"
+     ],
+     "a": 3,
+     "why": "Their strategies are dominant, so only changing the payoffs (incentives) changes behavior."
+    },
+    {
+     "q": "Which is NOT a tragedy of the commons?",
+     "o": [
+      "Overfishing",
+      "Traffic congestion",
+      "A smoker risking their own lung cancer",
+      "Climate change"
+     ],
+     "a": 2,
+     "why": "The smoker bears their own risk; no shared resource is overused by many players."
+    }
+   ],
+   "cards": [
+    [
+     "Dominant strategy",
+     "Best for a player no matter what the other players do."
+    ],
+    [
+     "Underlining method",
+     "P1: best first number in each column. P2: best second number in each row."
+    ],
+    [
+     "Prisoners' Dilemma (4 parts)",
+     "Two players, symmetric, both have dominant strategies, outcome is Pareto inefficient."
+    ],
+    [
+     "Tragedy of the Commons",
+     "The Prisoners' Dilemma with 3+ players (traffic, fisheries, climate)."
+    ],
+    [
+     "How to fix a PD",
+     "Change incentives, or allow binding negotiation. Persuasion, info and education fail."
+    ],
+    [
+     "Rock Paper Scissors",
+     "No dominant strategy; zero-sum, so every outcome is Pareto efficient."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic twelve: simultaneous games and the Prisoners' Dilemma. When players move at the same time, look for a dominant strategy: a choice that's best no matter what the other player does.",
+     {
+      "rb": "big",
+      "b": [
+       "# Dominant strategy:",
+       "best no matter what",
+       "the other player does"
+      ]
+     }
+    ],
+    [
+     "A",
+     "And the underlining trick finds them.",
+     {
+      "say": "Underline!"
+     }
+    ],
+    [
+     "N",
+     "Yes. For player one, compare the first numbers down each column. For player two, compare the second numbers across each row.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "ba": [
+       "P1: first numbers, down",
+       "P2: second numbers, across"
+      ],
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "Let's use Focus or Goof Off.",
+     {
+      "rb": "ex",
+      "say": "Focus or Goof Off",
+      "b": [
+       "# Focus / Goof Off",
+       "Both Focus: (8, 8)",
+       "Both Goof Off: (5, 5)",
+       "One goofs: goofer 9, focuser 3"
+      ]
+     }
+    ],
+    [
+     "N",
+     "If both focus, they get eight each. If both goof off, five each. If one focuses and the other goofs off, the focuser gets three and the goof-off gets nine.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "Player one: if the other focuses, goofing off gives nine instead of eight. If the other goofs off, goofing off gives five instead of three. So goof off is dominant.",
+     {
+      "ba": [
+       "P1: 9 > 8 and 5 > 3 → Goof"
+      ],
+      "say": "Goof Off wins"
+     }
+    ],
+    [
+     "B",
+     "Same for player two, by symmetry. So the prediction is five-five.",
+     {
+      "ba": [
+       "P2 same → predict (5, 5)"
+      ],
+      "say": "(5, 5)"
+     }
+    ],
+    [
+     "N",
+     "But eight-eight is better for both, so the outcome is Pareto inefficient. Two players, symmetric, dominant strategies, inefficient outcome. That's a Prisoners' Dilemma.",
+     {
+      "ba": [
+       "= (8, 8) better → PD"
+      ],
+      "card": "answer",
+      "emo": "idea"
+     }
+    ],
+    [
+     "A",
+     "So how do you fix one?",
+     {
+      "say": "How to fix it?"
+     }
+    ],
+    [
+     "N",
+     "Moral persuasion and education fail, because the strategies are dominant. You change the incentives, or let the players sign a binding deal. With three or more players, the same structure is the Tragedy of the Commons, like traffic or overfishing.",
+     {
+      "b": [
+       "# Fixes",
+       "Change incentives",
+       "Binding deal",
+       "3+ players: Tragedy of",
+       "  the Commons"
+      ]
+     }
+    ],
+    [
+     "B",
+     "And the trap?",
+     {
+      "rb": "trap",
+      "say": "The trap?"
+     }
+    ],
+    [
+     "N",
+     "Both players having dominant strategies doesn't make it a Prisoners' Dilemma. The outcome must also be inefficient. And a smoker's own risk isn't a tragedy of the commons. Secondhand smoke is.",
+     {
+      "card": "trap",
+      "b": [
+       "! Dominant + INEFFICIENT",
+       "!   = Prisoners' Dilemma",
+       "! Own smoking risk: not",
+       "!   a tragedy of commons"
+      ]
+     }
+    ]
+   ],
+   "links": {},
+   "art_html": "<table style=\"width:100%;border-collapse:collapse;text-align:center;font-size:15px;background:#fff;color:#1f2937;border-radius:6px;overflow:hidden\"><tr><th></th><th style=\"padding:8px\">P2: Focus</th><th style=\"padding:8px\">P2: Goof Off</th></tr><tr><th style=\"padding:8px\">P1: Focus</th><td style=\"padding:12px;background:#e8f5ec;font-weight:700\">8, 8<br><small>best for both</small></td><td style=\"padding:12px\">3, <u>9</u></td></tr><tr><th style=\"padding:8px\">P1: Goof Off</th><td style=\"padding:12px\"><u>9</u>, 3</td><td style=\"padding:12px;background:#fdecea;font-weight:700\"><u>5</u>, <u>5</u><br><small>predicted</small></td></tr></table>"
+  },
+  {
+   "n": 13,
+   "part": 2,
+   "lecture": "Lectures 2.3 and 2.8",
+   "title": "Auctions",
+   "short": "Auctions",
+   "nav": "Auctions",
+   "big": "In every auction your strategy is a number. In <b>English</b> and <b>second-price</b> auctions, bidding your true WTP is a dominant strategy. In <b>first-price</b> and <b>Dutch</b> auctions you shade your bid. On average, all four bring the seller the same revenue.",
+   "rules": [
+    "<b>Bathroom story</b>: English ≡ 2nd-price sealed (\"keep raising up to $X\" = \"write $X\"). Dutch ≡ 1st-price sealed.",
+    "Why shade? Paying your own bid at full WTP leaves zero consumer surplus.",
+    "How much to shade depends on rivals, so there's no dominant strategy (exact amount not on the exam).",
+    "<b>Revenue equivalence</b>: shaded bids paid in full vs honest bids at second price cancel out on average.",
+    "<b>Winner's curse</b> (common value, like a jar of pennies): the winner usually overestimated most."
+   ],
+   "example": {
+    "title": "Why bidding your WTP is dominant in a 2nd-price auction",
+    "short_title": "Why bidding your WTP is dominant (2nd-price)",
+    "setup": "Ana values the item at $100; Ben bids $80.",
+    "steps": [
+     "Bid $100: Ana wins and pays $80. Surplus $20.",
+     "Underbid $70: Ben wins; Ana loses a $20 gain.",
+     "Overbid $120: still pays $80, no gain; if Ben had bid $110, she'd pay $110 for a $100 item.",
+     "Truthful bidding is never worse and sometimes better → dominant."
+    ],
+    "answer": "In a 1st-price auction, Ana's best bid depends on Ben's (bid $66 if he bids $65), so no dominant strategy.",
+    "answer_card": "In a 2nd-price auction, bidding your value ($100) is never worse and sometimes better: dominant."
+   },
+   "traps": [
+    "English is equivalent to SECOND-price, not first-price.",
+    "Revenue equivalence (auctions) ≠ tax equivalence (who's taxed).",
+    "Backward induction doesn't apply to sealed bids: they're simultaneous."
+   ],
+   "on_the_exam": [
+    "\"Each bidder in a Dutch auction has a dominant strategy\" (False).",
+    "Which auction is the English auction equivalent to? (2nd-price)",
+    "What revenue equivalence implies (seller indifferent between 1st and 2nd price)."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig13b.svg",
+     "caption": "Ana ($100) beats Ben ($80) and pays about $80 in an English or second-price auction, keeping $20 of consumer surplus."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The bathroom story shows an English auction is strategically equivalent to:",
+     "o": [
+      "A Dutch auction",
+      "A 1st-price sealed-bid auction",
+      "A 2nd-price sealed-bid auction",
+      "None of these"
+     ],
+     "a": 2,
+     "why": "\"Keep raising up to $X\" works exactly like writing down $X when the winner pays the second-highest value."
+    },
+    {
+     "q": "In a 1st-price sealed-bid auction, each bidder should:",
+     "o": [
+      "Bid their WTP",
+      "Shade their bid",
+      "Bid above WTP",
+      "Use backward induction"
+     ],
+     "a": 1,
+     "why": "Bidding full WTP and paying it leaves zero surplus, so you bid less."
+    },
+    {
+     "q": "Each bidder in a Dutch (descending) auction has a dominant strategy.",
+     "o": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "why": "Your best click point depends on when rivals would click, so no single strategy is always best."
+    },
+    {
+     "q": "Revenue equivalence suggests that:",
+     "o": [
+      "Sellers needn't strongly prefer 1st- over 2nd-price sealed bids",
+      "A tax on sellers raises the same revenue as one on buyers",
+      "All bidders always bid their WTP",
+      "Dutch auctions earn the most"
+     ],
+     "a": 0,
+     "why": "On average the four standard auctions earn the same; the second option describes tax equivalence."
+    },
+    {
+     "q": "In which auction is truthful bidding a dominant strategy?",
+     "o": [
+      "1st-price sealed bid",
+      "Dutch",
+      "2nd-price sealed bid",
+      "All of them"
+     ],
+     "a": 2,
+     "why": "In a second-price auction your bid decides only whether you win, not what you pay."
+    }
+   ],
+   "cards": [
+    [
+     "English (ascending) auction",
+     "Price rises until one bidder is left. Dominant: stay in up to your WTP."
+    ],
+    [
+     "2nd-price sealed bid",
+     "Highest bid wins, pays the second-highest bid. Dominant: bid your WTP."
+    ],
+    [
+     "1st-price sealed bid and Dutch",
+     "Pay your own bid. No dominant strategy: shade below WTP."
+    ],
+    [
+     "Strategic equivalences",
+     "English ≡ 2nd-price sealed; Dutch ≡ 1st-price sealed (bathroom story)."
+    ],
+    [
+     "Revenue equivalence",
+     "Standard auctions earn the seller the same revenue on average."
+    ],
+    [
+     "Winner's curse",
+     "In common-value auctions, the winner tends to be whoever overestimated most."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic thirteen: auctions. In every auction, your strategy is a number: how high you'll go, or what you'll write down.",
+     {
+      "rb": "big",
+      "b": [
+       "# Four auctions",
+       "English ≡ 2nd-price sealed",
+       "Dutch ≡ 1st-price sealed"
+      ]
+     }
+    ],
+    [
+     "B",
+     "And the four types pair up.",
+     {
+      "say": "They pair up?"
+     }
+    ],
+    [
+     "N",
+     "Right, that's the bathroom story. In an English auction, keep raising up to X is the same as writing X in a second-price sealed bid. A Dutch auction, where the price falls until someone clicks, is the same as a first-price sealed bid.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "And in English and second-price auctions, bidding your true willingness to pay is dominant.",
+     {
+      "say": "Bid your true WTP"
+     }
+    ],
+    [
+     "N",
+     "Exactly. Let's see why. Ana values an item at one hundred dollars. Ben bids eighty, in a second-price auction.",
+     {
+      "rb": "ex",
+      "b": [
+       "# 2nd-price auction",
+       "Ana values $100, Ben bids $80"
+      ]
+     }
+    ],
+    [
+     "A",
+     "If Ana bids one hundred, she wins and pays eighty, the second-highest bid. Her surplus is twenty.",
+     {
+      "ba": [
+       "Bid 100: win, pay 80 → +$20"
+      ],
+      "say": "+$20"
+     }
+    ],
+    [
+     "B",
+     "If she underbids at seventy, Ben wins, and she gives up that twenty dollar gain.",
+     {
+      "ba": [
+       "Bid 70: lose → $0"
+      ],
+      "say": "She loses"
+     }
+    ],
+    [
+     "A",
+     "If she overbids at one twenty, she still pays eighty, so there's no gain. But if Ben had bid one ten, she'd pay one ten for a one hundred dollar item.",
+     {
+      "ba": [
+       "Bid 120: risk paying > $100"
+      ],
+      "say": "Overbid risk"
+     }
+    ],
+    [
+     "N",
+     "So truthful bidding is never worse, and sometimes better. That's a dominant strategy.",
+     {
+      "ba": [
+       "= Truthful bid is dominant"
+      ],
+      "card": "answer",
+      "emo": "idea"
+     }
+    ],
+    [
+     "B",
+     "And in a first-price auction?",
+     {
+      "say": "First-price?"
+     }
+    ],
+    [
+     "N",
+     "You shade your bid below your value, because paying your full value leaves zero surplus. How much to shade depends on your rivals, so there's no dominant strategy. On average, all four auctions bring the seller the same revenue. That's revenue equivalence.",
+     {
+      "b": [
+       "# 1st-price & Dutch",
+       "Shade your bid",
+       "No dominant strategy",
+       "Revenue equivalence"
+      ]
+     }
+    ],
+    [
+     "A",
+     "And the winner's curse?",
+     {
+      "say": "Winner's curse?"
+     }
+    ],
+    [
+     "N",
+     "In common value auctions, like a jar of pennies, the winner is usually whoever overestimated the most. And the trap: English is equivalent to second-price, not first-price.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! English ≡ SECOND-price",
+       "! Revenue equivalence ≠",
+       "!   tax equivalence",
+       "! Sealed bids: no backward ind."
+      ]
+     }
+    ]
+   ],
+   "links": {},
+   "art_html": "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;color:#1f2937;padding:8px;border-radius:6px;font-size:13px\"><div style=\"background:#e8f5ec;padding:8px;border-radius:5px\"><b>English (ascending)</b><br>Price rises; last bidder left wins.<br><b style=\"color:#15803d\">Dominant: bid up to WTP</b></div><div style=\"background:#e8f5ec;padding:8px;border-radius:5px\"><b>2nd-price sealed</b><br>Highest bid wins, pays 2nd-highest.<br><b style=\"color:#15803d\">Dominant: bid exactly WTP</b></div><div style=\"background:#fff4e6;padding:8px;border-radius:5px\"><b>Dutch (descending)</b><br>Price falls; first click wins.<br><b style=\"color:#b45309\">No dominant strategy: shade</b></div><div style=\"background:#fff4e6;padding:8px;border-radius:5px\"><b>1st-price sealed</b><br>Highest bid wins, pays own bid.<br><b style=\"color:#b45309\">No dominant strategy: shade</b></div></div>"
+  },
+  {
+   "n": 14,
+   "part": 3,
+   "lecture": "Lecture 3.1",
+   "title": "Competitive markets and supply & demand",
+   "short": "Supply & demand",
+   "nav": "Competitive markets",
+   "big": "In <b>perfect competition</b>, every buyer and seller is too small to move the price. Firms produce where <b>P = MC</b>, so the supply curve is the market's marginal cost curve. The price settles where quantity demanded equals quantity supplied.",
+   "rules": [
+    "Market types: monopoly (1 seller), oligopoly (few), monopsony (1 buyer), oligopsony, monopolistic competition, perfect competition.",
+    "Perfect competition needs many buyers and sellers <b>and</b> each must be small.",
+    "<b>Invisible hand</b> (1st welfare theorem): complete, competitive markets + perfect info → a Pareto efficient outcome (equity not included). 2nd theorem: redistribution can reach any efficient outcome.",
+    "Demand shifters: tastes, income, related prices, buyers, taxes on buyers. Supply shifters: input costs, technology, sellers, weather, taxes on sellers."
+   ],
+   "formulas": [
+    "Equilibrium: Q<sub>D</sub> = Q<sub>S</sub>",
+    "Competitive firm: P = MC",
+    "Market revenue = P* × Q*"
+   ],
+   "example": {
+    "title": "Q = 20 + 2P and Q = 50 − 3P",
+    "setup": "Find the equilibrium and market revenue.",
+    "steps": [
+     "Demand is the one where Q falls as P rises: Q<sub>D</sub> = 50 − 3P.",
+     "Set equal: 20 + 2P = 50 − 3P → 5P = 30 → P* = $6.",
+     "Q: 20 + 12 = 32 and 50 − 18 = 32 ✓",
+     "Revenue = 6 × 32 = $192."
+    ],
+    "answer": "Bulldozer operators: schools close → supply ↓ (P ↑ Q ↓); cheaper bulldozers → demand ↑; payroll tax on operators → supply ↓.",
+    "answer_card": "P* = $6, Q* = 32, market revenue $192."
+   },
+   "traps": [
+    "\"Lots of buyers and sellers\" isn't enough: each must be small too.",
+    "A tax on sellers shifts supply; a sales tax on buyers shifts demand.",
+    "Above equilibrium there's excess SUPPLY, not excess demand."
+   ],
+   "on_the_exam": [
+    "Solve two equations for P* and Q*, then revenue.",
+    "\"How will X affect the market?\" (four-shift table).",
+    "Why equilibrium is where the curves cross (Q<sub>D</sub> = Q<sub>S</sub>)."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig14.svg",
+     "caption": "Above $6, sellers want more than buyers (surplus) and the price falls. Below $6, there's a shortage and the price rises."
+    },
+    {
+     "file": "figures/fig14b.svg",
+     "caption": "Solid = before, dashed = after. Shift demand and price and quantity move together; shift supply and they move opposite ways."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Supply Q = 20 + 2P, demand Q = 50 − 3P. Equilibrium price:",
+     "o": [
+      "$6",
+      "$8",
+      "$10",
+      "$5"
+     ],
+     "a": 0,
+     "why": "20 + 2P = 50 − 3P → 5P = 30 → P = 6 (Q = 32)."
+    },
+    {
+     "q": "A harmful insect destroys half the carrot crop. In the carrot market:",
+     "o": [
+      "Demand increases",
+      "Demand decreases",
+      "Supply increases",
+      "Supply decreases"
+     ],
+     "a": 3,
+     "why": "At any price, farmers have fewer carrots to sell: supply shifts left."
+    },
+    {
+     "q": "Bulldozers get cheaper. For bulldozer operators, price and quantity:",
+     "o": [
+      "Both rise",
+      "Price rises, quantity falls",
+      "Price falls, quantity rises",
+      "Both fall"
+     ],
+     "a": 0,
+     "why": "Bulldozers and operators are complements: cheaper machines raise demand for operators."
+    },
+    {
+     "q": "If a market has lots of buyers and sellers, it's perfectly competitive.",
+     "o": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "why": "Each must also be small relative to the market (Apple is one of many phone makers but not small)."
+    },
+    {
+     "q": "In a competitive market:",
+     "o": [
+      "Everyone is a price-taker",
+      "The price is where supply meets demand",
+      "Both of these",
+      "Neither"
+     ],
+     "a": 2,
+     "why": "Price-takers trade at the market price, which is set where the curves cross."
+    }
+   ],
+   "cards": [
+    [
+     "Perfect competition",
+     "Many buyers and sellers, each small relative to the market: all price-takers."
+    ],
+    [
+     "Competitive firm's rule",
+     "MR = MC becomes P = MC, so supply = the marginal cost curve."
+    ],
+    [
+     "Equilibrium",
+     "The price where quantity demanded equals quantity supplied."
+    ],
+    [
+     "Four shifts",
+     "D right: P↑ Q↑. D left: P↓ Q↓. S right: P↓ Q↑. S left: P↑ Q↓."
+    ],
+    [
+     "First welfare theorem",
+     "Complete, competitive markets + perfect info → a Pareto efficient outcome (ignores equity)."
+    ],
+    [
+     "Diamond-water paradox",
+     "Prices come from both supply (cost) and demand (WTP)."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic fourteen: competitive markets. In perfect competition, every buyer and seller is too small to move the price. Lots of them isn't enough. Each one must also be small.",
+     {
+      "rb": "big",
+      "b": [
+       "# Perfect competition",
+       "Many buyers & sellers",
+       "... and each one SMALL",
+       "Firms produce where P = MC"
+      ]
+     }
+    ],
+    [
+     "A",
+     "And firms produce where price equals marginal cost.",
+     {
+      "say": "P = MC"
+     }
+    ],
+    [
+     "N",
+     "Right, so the supply curve is the market's marginal cost curve. The price settles where quantity demanded equals quantity supplied.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "And the invisible hand says complete, competitive markets with perfect information give a Pareto efficient outcome.",
+     {
+      "say": "Invisible hand"
+     }
+    ],
+    [
+     "N",
+     "That's the first welfare theorem. Efficient, but not necessarily fair. The second welfare theorem says redistribution can reach any efficient outcome."
+    ],
+    [
+     "A",
+     "Let's solve one. Q equals twenty plus two P, and Q equals fifty minus three P.",
+     {
+      "rb": "ex",
+      "say": "Solve it",
+      "b": [
+       "# Find the equilibrium",
+       "Q = 20 + 2P",
+       "Q = 50 − 3P"
+      ]
+     }
+    ],
+    [
+     "N",
+     "First, which one is demand?",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "The one where quantity falls as price rises. Fifty minus three P.",
+     {
+      "ba": [
+       "Demand: Q = 50 − 3P"
+      ],
+      "say": "50 − 3P"
+     }
+    ],
+    [
+     "A",
+     "Set them equal. Twenty plus two P equals fifty minus three P. Five P equals thirty, so P is six dollars.",
+     {
+      "ba": [
+       "5P = 30 → P* = $6"
+      ],
+      "say": "P* = $6"
+     }
+    ],
+    [
+     "B",
+     "Quantity is twenty plus twelve, so thirty-two. Check: fifty minus eighteen is also thirty-two.",
+     {
+      "ba": [
+       "Q* = 32 ✓"
+      ],
+      "say": "Q* = 32"
+     }
+    ],
+    [
+     "N",
+     "And market revenue is six times thirty-two, one hundred ninety-two dollars.",
+     {
+      "ba": [
+       "= Revenue = 6 × 32 = $192"
+      ],
+      "card": "answer",
+      "emo": "idea"
+     }
+    ],
+    [
+     "A",
+     "What about shifts?",
+     {
+      "say": "Shifts?"
+     }
+    ],
+    [
+     "N",
+     "Demand shifts with tastes, income, related prices, the number of buyers, and taxes on buyers. Supply shifts with input costs, technology, the number of sellers, weather, and taxes on sellers. The trap: above equilibrium there's excess supply, not excess demand.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! Above eq: excess SUPPLY",
+       "! Tax on sellers → supply",
+       "! Sales tax on buyers → demand"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 15,
+   "part": 3,
+   "lecture": "Lectures 3.2, 3.3, 3.5",
+   "title": "Taxes",
+   "short": "Taxes",
+   "nav": "Taxes",
+   "big": "A per-unit tax drives a wedge between what buyers pay and what sellers keep. It doesn't matter who is legally taxed (<b>tax equivalence</b>); the <b>less elastic side pays more</b> of it.",
+   "rules": [
+    "<b>Tax on buyers</b>: replace P with (P + t) in demand; demand shifts down by t. You solve for the price sellers get.",
+    "<b>Tax on sellers</b>: replace P with (P − t) in supply; supply shifts up by t. You solve for the price buyers pay.",
+    "Buyers' burden = new price paid − old price. Sellers' burden = old price − new price kept. They add up to t.",
+    "Revenue = t × new Q. Burden ratio (buyers ÷ sellers) = ε<sub>S</sub> ÷ |ε<sub>D</sub>|."
+   ],
+   "formulas": [
+    "Buyers: Q<sub>D</sub>(P + t)",
+    "Sellers: Q<sub>S</sub>(P − t)",
+    "burden<sub>B</sub> ÷ burden<sub>S</sub> = ε<sub>S</sub> ÷ |ε<sub>D</sub>|"
+   ],
+   "example": {
+    "title": "$0.60 tax, Q<sub>D</sub> = 16 − 10P, Q<sub>S</sub> = −8 + 20P",
+    "short_title": "A $0.60 tax, QD = 16 − 10P, QS = −8 + 20P",
+    "setup": "Before the tax: P = $0.80, Q = 8.",
+    "steps": [
+     "On buyers: 16 − 10(P + 0.6) = −8 + 20P → P = $0.60 to sellers; buyers pay $1.20; Q = 4.",
+     "On sellers instead: 16 − 10P = −8 + 20(P − 0.6) → buyers pay $1.20; sellers keep $0.60. Same!",
+     "Burdens: buyers +$0.40, sellers −$0.20. Revenue 0.60 × 4 = $2.40.",
+     "Check: ε<sub>D</sub> = −1, ε<sub>S</sub> = 2 → ratio 2 = 0.40 ÷ 0.20 ✓"
+    ],
+    "answer": "On a graph: the tax is the VERTICAL gap between the old and new curve.",
+    "answer_card": "Buyers pay $1.20 (+$0.40), sellers keep $0.60 (−$0.20), Q = 4, revenue $2.40."
+   },
+   "traps": [
+    "Tax equivalence ≠ 50/50 split.",
+    "A tax on buyers shifts demand LEFT (down), not right.",
+    "Check whether your solved P is the buyers' or the sellers' price."
+   ],
+   "on_the_exam": [
+    "The tax graph block: tax size and who, both equilibria, burdens, ratio, elasticities.",
+    "Write the new curve for a tax on buyers or sellers.",
+    "Perfectly elastic / inelastic supply: who bears it all?"
+   ],
+   "figures": [
+    {
+     "file": "figures/fig15.svg",
+     "caption": "QD = 16 − 10P, QS = −8 + 20P, $0.60 tax on buyers. Green = tax revenue; red = deadweight loss."
+    },
+    {
+     "file": "figures/fig15b.svg",
+     "caption": "Burden split under different elasticities. Perfectly inelastic supply: sellers pay it all. Perfectly elastic supply: buyers pay it all."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A $2 tax on sellers with Q<sub>S</sub> = 20 + 2P changes supply to:",
+     "o": [
+      "Q = 20 + 2(P − 2)",
+      "Q = 20 + 2(P + 2)",
+      "Demand changes instead",
+      "No change"
+     ],
+     "a": 0,
+     "why": "Sellers keep P − 2, so replace P with (P − 2) in supply."
+    },
+    {
+     "q": "Before a tax buyers paid $0.80. Now they pay sellers $0.60 plus a $0.60 tax. Buyers' burden per unit:",
+     "o": [
+      "$0.20 more",
+      "$0.40 more",
+      "$0.60 more",
+      "$0.20 less"
+     ],
+     "a": 1,
+     "why": "They now pay $1.20 in total: 1.20 − 0.80 = $0.40 more."
+    },
+    {
+     "q": "Elasticity of demand is −1 and of supply is 2. The buyers' share of a tax is:",
+     "o": [
+      "Half the sellers'",
+      "Equal to the sellers'",
+      "Twice the sellers'",
+      "Zero"
+     ],
+     "a": 2,
+     "why": "Burden ratio = ε<sub>S</sub>/|ε<sub>D</sub>| = 2/1: demand is less elastic, so buyers pay twice as much."
+    },
+    {
+     "q": "Supply is perfectly inelastic (vertical). A tax's burden falls:",
+     "o": [
+      "Entirely on buyers",
+      "Entirely on sellers",
+      "Equally",
+      "On nobody"
+     ],
+     "a": 1,
+     "why": "Sellers can't change quantity, so they absorb the whole tax (short-run apartments)."
+    },
+    {
+     "q": "The tax equivalence result says:",
+     "o": [
+      "The burden is always split equally",
+      "The effects are the same whether buyers or sellers are taxed",
+      "Sellers always pay more",
+      "Taxes should be equal across goods"
+     ],
+     "a": 1,
+     "why": "Legal incidence doesn't matter; the split depends on elasticities."
+    }
+   ],
+   "cards": [
+    [
+     "Tax on buyers (algebra)",
+     "Replace P with (P + t) in the demand curve. Supply unchanged."
+    ],
+    [
+     "Tax on sellers (algebra)",
+     "Replace P with (P − t) in the supply curve. Demand unchanged."
+    ],
+    [
+     "Tax burdens",
+     "Buyers: new price paid − old. Sellers: old − new price kept. Sum = the tax."
+    ],
+    [
+     "Who pays more?",
+     "The less elastic side. Burden ratio B/S = ε_S / |ε_D|."
+    ],
+    [
+     "Tax equivalence",
+     "Same outcome whether buyers or sellers are legally taxed. NOT a 50/50 split."
+    ],
+    [
+     "Extreme cases",
+     "Vertical (perfectly inelastic) supply: sellers pay all. Horizontal (perfectly elastic) supply: buyers pay all."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic fifteen: taxes. A per-unit tax drives a wedge between what buyers pay and what sellers keep.",
+     {
+      "rb": "big",
+      "b": [
+       "# Per-unit tax t",
+       "Buyers: QD(P + t)",
+       "Sellers: QS(P − t)",
+       "Same result either way"
+      ]
+     }
+    ],
+    [
+     "A",
+     "And it doesn't matter who's legally taxed.",
+     {
+      "say": "Who pays it?"
+     }
+    ],
+    [
+     "N",
+     "That's tax equivalence. To tax buyers, replace P with P plus t in demand, and you solve for the price sellers get. To tax sellers, replace P with P minus t in supply, and you solve for the price buyers pay.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "Let's do the sixty cent tax. Demand is sixteen minus ten P, and supply is negative eight plus twenty P.",
+     {
+      "rb": "ex",
+      "say": "60¢ tax",
+      "b": [
+       "# t = $0.60",
+       "QD = 16 − 10P",
+       "QS = −8 + 20P"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Before the tax, the price is eighty cents and the quantity is eight.",
+     {
+      "ba": [
+       "Before: P = $0.80, Q = 8"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Tax the buyers. Sixteen minus ten times P plus point six equals negative eight plus twenty P. That gives sixty cents for sellers, so buyers pay a dollar twenty, and Q is four.",
+     {
+      "ba": [
+       "After: buyers $1.20, sellers $0.60",
+       "Q = 4"
+      ],
+      "say": "Q falls to 4"
+     }
+    ],
+    [
+     "B",
+     "Tax the sellers instead, and you get the same thing. Buyers pay a dollar twenty, and sellers keep sixty cents.",
+     {
+      "say": "Same answer!"
+     }
+    ],
+    [
+     "N",
+     "Now the burdens. Buyers pay forty cents more than before. Sellers keep twenty cents less. Together, that's the sixty cent tax.",
+     {
+      "b": [
+       "# Burdens",
+       "Buyers: 1.20 − 0.80 = $0.40",
+       "Sellers: 0.80 − 0.60 = $0.20"
+      ],
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "And revenue is sixty cents times four. Two dollars forty.",
+     {
+      "ba": [
+       "= Revenue = 0.60 × 4 = $2.40"
+      ],
+      "card": "answer",
+      "say": "$2.40"
+     }
+    ],
+    [
+     "N",
+     "The less elastic side pays more. Here demand elasticity is negative one, and supply elasticity is two. So buyers carry twice the burden: forty cents versus twenty.",
+     {
+      "ba": [
+       "εD = −1, εS = 2 → 2 : 1"
+      ],
+      "emo": "idea"
+     }
+    ],
+    [
+     "B",
+     "The traps?",
+     {
+      "rb": "trap",
+      "say": "Traps?"
+     }
+    ],
+    [
+     "N",
+     "Tax equivalence doesn't mean a fifty-fifty split. A tax on buyers shifts demand down, not up. And always check whether the price you solved for is the buyers' price or the sellers' price.",
+     {
+      "card": "trap",
+      "b": [
+       "! Equivalence ≠ 50/50 split",
+       "! Buyer tax: demand DOWN",
+       "! Buyers' price or sellers'?"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 16,
+   "part": 3,
+   "lecture": "Lectures 3.4, 3.5, 3.7",
+   "title": "Margins, deadweight loss and externalities",
+   "short": "Externalities",
+   "nav": "DWL & externalities",
+   "big": "Supply is the <b>marginal cost</b> curve and demand is the <b>marginal benefit</b> curve. Competitive markets trade every unit worth more than it costs. Taxes and <b>externalities</b> break that, creating <b>deadweight loss</b>.",
+   "rules": [
+    "Tax on sellers shifts the <b>MC curve up</b> by t; tax on buyers shifts the <b>MB curve down</b> by t.",
+    "<b>Deadweight loss</b>: value of trades that no longer happen (MB > MC). Size = ½ × tax × lost quantity.",
+    "<b>Externality</b>: cost or benefit landing on third parties. Social cost = private + external.",
+    "Negative externality → overproduction → <b>tax</b> (internalize it). Positive externality → underproduction → <b>subsidy</b>."
+   ],
+   "formulas": [
+    "MSC = MPC + external cost",
+    "DWL = ½ × wedge × ΔQ"
+   ],
+   "example": {
+    "title": "Correcting pollution",
+    "setup": "Demand Q = 200 − P. Supply (private MC) Q = P − 40. External cost $20/unit.",
+    "steps": [
+     "Market: 200 − P = P − 40 → P = $120, Q = 80.",
+     "Social cost curve: add $20 → Q = (P − 20) − 40 = P − 60.",
+     "Efficient: 200 − P = P − 60 → P = $130, Q = 70.",
+     "A $20 tax on sellers moves the market to Q = 70."
+    ],
+    "answer": "Overproduction of 10 units; DWL = ½ × 20 × 10 = $100.",
+    "answer_card": "Market Q 80 vs efficient Q 70; a $20 tax on sellers fixes it; DWL = ½ × 20 × 10 = $100."
+   },
+   "traps": [
+    "Social cost = private + external, not minus.",
+    "Negative externality → too much → tax. Positive → too little → subsidy.",
+    "Your own risk (smoking) isn't an externality."
+   ],
+   "on_the_exam": [
+    "Social cost from private + external numbers.",
+    "Best way to fix a negative externality (tax).",
+    "Definition: costs/benefits to third parties."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig16.svg",
+     "caption": "Demand P = 200 − Q, private MC P = 40 + Q, $20 pollution per unit. The market makes 80; the efficient amount is 70. Red = deadweight loss."
+    },
+    {
+     "file": "figures/fig16b.svg",
+     "caption": "Three neighbors: each gadget sale pays its two traders +$100 but costs all three $80 in pollution. After all three trades, everyone is down $40."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Private cost $100, external pollution cost $30. Social cost per unit:",
+     "o": [
+      "$70",
+      "$100",
+      "$130",
+      "$150"
+     ],
+     "a": 2,
+     "why": "Social cost = private + external = 100 + 30 = $130."
+    },
+    {
+     "q": "One way a government could fix a negative externality:",
+     "o": [
+      "Tax the market",
+      "Subsidize the market",
+      "Buy more of the product",
+      "Hire workers to make more"
+     ],
+     "a": 0,
+     "why": "A tax equal to the external cost makes producers face full social cost, cutting output to the efficient level."
+    },
+    {
+     "q": "A tax on sellers shifts the marginal cost curve:",
+     "o": [
+      "Up",
+      "Down",
+      "Not at all",
+      "Left only for buyers"
+     ],
+     "a": 0,
+     "why": "Each unit now costs the seller t more to supply."
+    },
+    {
+     "q": "Which best defines an externality?",
+     "o": [
+      "A cost or benefit to those in the transaction",
+      "A cost or benefit to third parties outside the transaction",
+      "Private minus social cost",
+      "A government payment"
+     ],
+     "a": 1,
+     "why": "Externalities land on people outside the deal, from production or consumption."
+    },
+    {
+     "q": "Vaccinations create a positive externality. The market produces:",
+     "o": [
+      "Too much, so tax it",
+      "Too little, so subsidize it",
+      "The efficient amount",
+      "Nothing"
+     ],
+     "a": 1,
+     "why": "Buyers ignore the benefit to others, so the market makes too little; a subsidy fixes it."
+    }
+   ],
+   "cards": [
+    [
+     "Supply = ?  Demand = ?",
+     "Supply = marginal cost curve. Demand = marginal benefit curve."
+    ],
+    [
+     "Tax and the curves",
+     "Tax on sellers: MC up by t. Tax on buyers: MB down by t."
+    ],
+    [
+     "Deadweight loss",
+     "Value lost from trades that no longer happen. ½ × tax × lost quantity."
+    ],
+    [
+     "Externality",
+     "A cost or benefit that falls on third parties outside the transaction."
+    ],
+    [
+     "Marginal social cost",
+     "Marginal private cost + external cost."
+    ],
+    [
+     "Fixes",
+     "Negative externality → tax (internalize). Positive externality → subsidy."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Topic sixteen: deadweight loss and externalities. Think in margins. Supply is the marginal cost curve, and demand is the marginal benefit curve.",
+     {
+      "rb": "big",
+      "b": [
+       "# Supply = MC",
+       "# Demand = MB",
+       "Trade every unit with MB > MC"
+      ]
+     }
+    ],
+    [
+     "A",
+     "So a competitive market trades every unit that's worth more than it costs.",
+     {
+      "say": "Every good trade"
+     }
+    ],
+    [
+     "N",
+     "Exactly. Taxes and externalities break that. Deadweight loss is the value of trades that no longer happen, even though marginal benefit is above marginal cost. Its size is one half, times the tax, times the lost quantity.",
+     {
+      "rb": "rules",
+      "ba": [
+       "DWL = ½ × wedge × ΔQ"
+      ],
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "And an externality is a cost or benefit that lands on someone outside the trade.",
+     {
+      "say": "Third parties"
+     }
+    ],
+    [
+     "N",
+     "Right. Social cost is private cost plus external cost. A negative externality causes overproduction, so you tax it. A positive externality causes underproduction, so you subsidize it.",
+     {
+      "card": "rules",
+      "b": [
+       "# MSC = MPC + external",
+       "Negative → too much → TAX",
+       "Positive → too little → SUBSIDY"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Let's correct some pollution.",
+     {
+      "rb": "ex",
+      "say": "Fix pollution",
+      "b": [
+       "# Pollution",
+       "D: Q = 200 − P",
+       "S (private): Q = P − 40",
+       "External cost $20/unit"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Demand is Q equals two hundred minus P. Private supply is Q equals P minus forty. And each unit causes twenty dollars of pollution.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "Market outcome: two hundred minus P equals P minus forty, so P is one twenty and Q is eighty.",
+     {
+      "ba": [
+       "Market: P $120, Q 80"
+      ],
+      "say": "Q = 80"
+     }
+    ],
+    [
+     "A",
+     "Social cost adds twenty, so social supply is Q equals P minus sixty. Set that equal to demand, and P is one thirty, and Q is seventy.",
+     {
+      "ba": [
+       "Efficient: P $130, Q 70"
+      ],
+      "say": "Q = 70"
+     }
+    ],
+    [
+     "N",
+     "So the market overproduces by ten units. A twenty dollar tax on sellers moves it to seventy."
+    ],
+    [
+     "B",
+     "And the deadweight loss is one half, times twenty, times ten. One hundred dollars.",
+     {
+      "ba": [
+       "= DWL = ½ × 20 × 10 = $100"
+      ],
+      "card": "answer",
+      "emo": "idea",
+      "say": "DWL = $100"
+     }
+    ],
+    [
+     "N",
+     "Traps: social cost is private plus external, never minus. And your own risk, like smoking, isn't an externality.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "! Social = private PLUS external",
+       "! Own risk ≠ externality"
+      ]
+     }
+    ]
+   ],
+   "links": {}
+  },
+  {
+   "n": 17,
+   "part": 3,
+   "lecture": "Lecture 3.6",
+   "title": "Market curves and price controls",
+   "short": "Price controls",
+   "nav": "Price controls",
+   "big": "Market curves add up <b>quantities</b> across people at each price. A <b>price ceiling</b> (maximum) binds only below equilibrium and causes a shortage. A <b>price floor</b> (minimum) binds only above equilibrium and causes a surplus.",
+   "rules": [
+    "Market demand/supply = (number of each type) × (each one's quantity), added at the same price.",
+    "<b>Ceiling</b> (rent control): binding if below equilibrium → excess demand (shortage).",
+    "<b>Floor</b> (minimum wage, EV price support): binding if above equilibrium → excess supply (surplus).",
+    "Units traded = the smaller of Q<sub>D</sub> and Q<sub>S</sub>. Binding controls are Pareto inefficient; people bargain around them (under-the-table pay)."
+   ],
+   "formulas": [
+    "Market Q = Σ (count × individual Q)",
+    "Shortage = Q<sub>D</sub> − Q<sub>S</sub> at the ceiling",
+    "Surplus = Q<sub>S</sub> − Q<sub>D</sub> at the floor"
+   ],
+   "example": {
+    "title": "Building market demand",
+    "setup": "50 buyers with Q = 30 − P and 50 buyers with Q = 20 − 2P.",
+    "steps": [
+     "50(30 − P) = 1500 − 50P and 50(20 − 2P) = 1000 − 100P.",
+     "Add: Q<sub>D</sub> = 2500 − 150P (valid for P ≤ $10).",
+     "At P = $5: 2500 − 750 = 1,750.",
+     "Check: 50 × 25 + 50 × 10 = 1,250 + 500 = 1,750 ✓"
+    ],
+    "answer": "Ten firms each with Q = 500P − 25 at P = $2.80: 10 × 1,375 = 13,750.",
+    "answer_card": "QD = 2500 − 150P for P ≤ $10; at $5, QD = 1,750."
+   },
+   "traps": [
+    "Floor binds ABOVE equilibrium; ceiling binds BELOW. Easy to flip under pressure.",
+    "A ceiling never causes a surplus; a floor never causes a shortage.",
+    "Add quantities, never prices, to build market curves."
+   ],
+   "on_the_exam": [
+    "Read shortage/surplus off a graph at the control price.",
+    "Binding or nonbinding? (floor of $16 vs equilibrium $14).",
+    "Market quantity from many identical buyers or firms."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig17.svg",
+     "caption": "QD = 100 − 2P, QS = 3P − 50, equilibrium $30 and 40. Ceiling $25 → shortage 50 − 25 = 25. Floor $35 → surplus 55 − 30 = 25."
+    },
+    {
+     "file": "figures/fig17b.svg",
+     "caption": "Two buyers: Q = 30 − P and Q = 20 − 2P. At $5 they want 25 + 10 = 35. Above $10 only buyer 1 buys, so the market curve kinks."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Equilibrium price is $14. A price floor of $16 is:",
+     "o": [
+      "Nonbinding",
+      "Binding, causing a surplus",
+      "Binding, causing a shortage",
+      "Illegal"
+     ],
+     "a": 1,
+     "why": "A floor above equilibrium forces the price up: sellers offer more than buyers want."
+    },
+    {
+     "q": "Equilibrium is $12 and 36m gallons. A ceiling at $8 where Q<sub>S</sub> = 24m and Q<sub>D</sub> = 48m causes:",
+     "o": [
+      "Excess demand of 24m",
+      "Excess supply of 12m",
+      "No effect",
+      "A market price of $16"
+     ],
+     "a": 0,
+     "why": "$8 < $12 binds. Shortage = 48 − 24 = 24m gallons."
+    },
+    {
+     "q": "10 buyers each with Q = 200 − 5P. Market quantity at P = $20:",
+     "o": [
+      "100",
+      "300",
+      "1,000",
+      "4,500"
+     ],
+     "a": 2,
+     "why": "Each buys 200 − 100 = 100; ten buyers buy 1,000."
+    },
+    {
+     "q": "A price ceiling set ABOVE the equilibrium price:",
+     "o": [
+      "Causes a shortage",
+      "Causes a surplus",
+      "Has no effect",
+      "Lowers the price"
+     ],
+     "a": 2,
+     "why": "The market price is already below the ceiling, so it doesn't bind."
+    },
+    {
+     "q": "Binding price controls are:",
+     "o": [
+      "Pareto efficient",
+      "Pareto inefficient",
+      "Always equitable",
+      "Irrelevant to trade"
+     ],
+     "a": 1,
+     "why": "They block trades that buyers and sellers both want, leaving a deadweight loss."
+    }
+   ],
+   "cards": [
+    [
+     "Building a market curve",
+     "Add quantities across buyers (or sellers) at the same price."
+    ],
+    [
+     "Price ceiling",
+     "A legal maximum. Binds if below equilibrium → shortage (excess demand)."
+    ],
+    [
+     "Price floor",
+     "A legal minimum. Binds if above equilibrium → surplus (excess supply)."
+    ],
+    [
+     "Units actually traded under a binding control",
+     "The smaller of quantity demanded and quantity supplied."
+    ],
+    [
+     "Nonbinding control",
+     "Ceiling above or floor below equilibrium: no effect."
+    ],
+    [
+     "Why controls are inefficient",
+     "They block mutually beneficial trades; people bargain around them (Coase)."
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Last one. Topic seventeen: market curves and price controls. To build a market curve, add up quantities across people at each price. Never add prices.",
+     {
+      "rb": "big",
+      "b": [
+       "# Market curve",
+       "Add QUANTITIES at each price",
+       "Never add prices"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Let's build one.",
+     {
+      "rb": "ex",
+      "say": "Build one",
+      "b": [
+       "# Market demand",
+       "50 buyers: Q = 30 − P",
+       "50 buyers: Q = 20 − 2P"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Fifty buyers each have Q equals thirty minus P, and fifty buyers each have Q equals twenty minus two P.",
+     {
+      "act": "point"
+     }
+    ],
+    [
+     "B",
+     "Multiply each by fifty. Fifteen hundred minus fifty P, and one thousand minus one hundred P.",
+     {
+      "ba": [
+       "1500 − 50P and 1000 − 100P"
+      ],
+      "say": "Times 50"
+     }
+    ],
+    [
+     "A",
+     "Add them up: twenty-five hundred minus one fifty P, valid for prices up to ten dollars.",
+     {
+      "ba": [
+       "QD = 2500 − 150P (P ≤ $10)"
+      ],
+      "say": "Add them"
+     }
+    ],
+    [
+     "N",
+     "At five dollars, that's twenty-five hundred minus seven fifty, which is seventeen fifty. Check: fifty times twenty-five, plus fifty times ten, is also seventeen fifty.",
+     {
+      "ba": [
+       "= At P = $5: QD = 1,750"
+      ],
+      "card": "answer",
+      "emo": "idea"
+     }
+    ],
+    [
+     "B",
+     "Now price controls.",
+     {
+      "rb": "rules",
+      "say": "Price controls",
+      "b": [
+       "# Price controls",
+       "Ceiling: binds BELOW eq.",
+       "  → shortage",
+       "Floor: binds ABOVE eq.",
+       "  → surplus"
+      ]
+     }
+    ],
+    [
+     "N",
+     "A price ceiling is a maximum, like rent control. It only binds if it's below equilibrium, and then it causes a shortage. A price floor is a minimum, like the minimum wage. It only binds above equilibrium, and then it causes a surplus.",
+     {
+      "card": "rules",
+      "act": "point"
+     }
+    ],
+    [
+     "A",
+     "And the quantity actually traded is the smaller of quantity demanded and quantity supplied.",
+     {
+      "ba": [
+       "Traded = smaller of QD, QS"
+      ],
+      "say": "The smaller one"
+     }
+    ],
+    [
+     "N",
+     "Right. Binding controls are Pareto inefficient, so people bargain around them, like under-the-table pay.",
+     {
+      "emo": "!"
+     }
+    ],
+    [
+     "B",
+     "And the trap is flipping them.",
+     {
+      "rb": "trap",
+      "say": "Don't flip them!"
+     }
+    ],
+    [
+     "N",
+     "Exactly. A floor binds above equilibrium, a ceiling binds below. A ceiling never causes a surplus, and a floor never causes a shortage. That's every topic. Good luck on the final!",
+     {
+      "card": "trap",
+      "act": "wave",
+      "b": [
+       "! Floor binds ABOVE",
+       "! Ceiling binds BELOW",
+       "= Good luck on the final!"
+      ],
+      "say": "Good luck!"
+     }
+    ]
+   ],
+   "links": {}
+  }
+ ]
+}

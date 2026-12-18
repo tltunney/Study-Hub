@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="claude:search" content="@@SEARCH@@">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--band:#0b1f4b;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0f1d42);--ink:light-dark(#10162b,#e9edf7);--mute:light-dark(#4a5470,#a7b1cc);--line:light-dark(#d9dfeb,#22315c);--acc:light-dark(#c40e53,#ff5c95);--blue:light-dark(#1240e0,#8fb0ff);--ok:light-dark(#15803d,#5cc79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:14px}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:36px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--band);color:#fff;padding:36px 0 40px}
+.band h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+.band p{color:#c9d3ee;margin:10px 0 0;max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.clock{background:#13306e;border-radius:12px;padding:18px 20px}
+.clock b{display:block;font:800 clamp(34px,5vw,48px)/1 "Red Hat Display",sans-serif;color:#fff}
+.clock span{color:#c9d3ee;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.facts li{background:#13306e;border-radius:999px;padding:6px 14px;font-size:14px;color:#e6ecfb}
+</style>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>@@H1@@</h1>
+      <p>@@INTRO@@</p>
+      <ul class="facts">@@FACTS@@</ul>
+    </div>
+    <div class="clock" aria-live="polite"@@CLOCKHIDE@@><b id="left">@@WHEN@@</b><span id="leftsub">@@CLOCKSUB@@</span></div>
+  </div>
+</header>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:12px;padding:0;margin:0;list-style:none;counter-reset:s}
+@media(max-width:960px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.plan{grid-template-columns:minmax(0,1fr)}}
+.plan li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:s}
+.plan li::before{content:"Step " counter(s);display:block;font:700 13px "Red Hat Text",sans-serif;color:var(--acc);margin-bottom:4px}
+.plan h3{font-size:18px;margin-bottom:6px}
+.plan p{margin:0;font-size:15px;color:var(--mute)}
+.plan .t{display:block;margin-top:8px;font-size:13px;color:var(--ink);font-weight:700}
+</style>
+@@PLAN@@
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool h3{font-size:21px}
+.tool p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.kind{font-size:13px;font-weight:700;color:var(--blue)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--band);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit;align-self:flex-start}
+:root[data-theme=dark] .go{background:#2a4ea8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .go{background:#2a4ea8}}
+.go:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go[disabled]{opacity:.55;cursor:default}
+.msg{font-size:13px;color:var(--mute);min-height:1em}
+</style>
+<section style="padding-top:8px">
+  <div class="wrap">
+    <h2>Every study tool</h2>
+    <div class="tools">@@TOOLS@@</div>
+  </div>
+</section>
+
+<style>
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.parts{grid-template-columns:minmax(0,1fr)}}
+.part{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.part h3{font-size:19px;margin-bottom:8px}
+.part ol{margin:0;padding:0;list-style:none}
+.part li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.part li:first-child{border-top:0}
+.part .n{font-weight:700;width:1.7em;color:var(--acc)}
+.part .nm{flex:1 1 12em}
+.part .lk{display:flex;gap:14px;font-size:14px;flex-basis:100%;padding-left:calc(1.7em + 10px)}
+</style>
+<section style="padding-top:8px">
+  <div class="wrap">
+    <h2>Jump to a topic</h2>
+    <div class="parts" id="parts"></div>
+  </div>
+</section>
+
+<style>
+.older{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.older a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--ink);font-weight:500}
+.older a:hover{border-color:var(--blue)}
+.note{color:var(--mute);font-size:15px;max-width:70ch}
+footer{background:var(--band);color:#c9d3ee;padding:22px 0;font-size:14px}
+</style>
+@@EARLIER@@
+<footer><div class="wrap">@@TIP@@</div></footer>
+
+<script>
+{
+const CFG = @@CFG@@;
+const PARTS = CFG.parts;
+document.getElementById("parts").innerHTML = PARTS.map(([h, ts]) =>
+  `<div class="part">${h ? `<h3>${h}</h3>` : ""}<ol>${ts.map(t =>
+    `<li><span class="n">${t.n}</span><span class="nm">${t.title}</span><span class="lk">${t.links.map(([l, u]) => `<a href="${u}">${l}</a>`).join("")}</span></li>`).join("")}</ol></div>`).join("");
+const EXAM = CFG.start ? new Date(CFG.start) : null, END = CFG.end ? new Date(CFG.end) : EXAM;
+const left = document.getElementById("left"), sub = document.getElementById("leftsub");
+function tick() {
+  if (!EXAM) return;
+  const now = new Date(), ms = EXAM - now;
+  if (now >= END) { left.textContent = CFG.examName + " is done"; sub.textContent = "Nice work."; return; }
+  if (ms <= 0) { left.textContent = CFG.examName + " in progress"; sub.textContent = ""; return; }
+  const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4);
+  left.textContent = h >= 48 ? Math.round(h / 24) + " days to go" : `${h}h ${String(m).padStart(2, "0")}m to go`;
+  sub.textContent = CFG.until;
+}
+tick(); if (EXAM) setInterval(tick, 30000);
+
+const btns = [...document.querySelectorAll(".dl")];
+let dls = null;
+(async () => { try { dls = await window.claude?.use?.("downloads"); } catch (e) { dls = null; }
+  if (!dls) btns.forEach(b => { b.disabled = true; b.nextElementSibling.textContent = "Downloads aren't available in this view. Open this page on claude.ai to download."; });
+})();
+btns.forEach(b => b.addEventListener("click", async () => {
+  const msg = b.nextElementSibling;
+  if (!dls) { msg.textContent = "Downloads aren't available in this view."; return; }
+  msg.textContent = "Preparing…";
+  try {
+    const r = await fetch(b.dataset.f);
+    if (!r.ok) throw { message: "The file couldn't be loaded." };
+    await dls.save({ filename: b.dataset.n, data: await r.blob() });
+    msg.textContent = "Saved.";
+  } catch (e) {
+    msg.textContent = e && e.code === "declined" ? "Download cancelled." : e && e.code === "rate_limited" ? "Another download prompt is open. Try again in a moment." : "That didn't work. Try again, or open this page on claude.ai.";
+  }
+}));
+}
+</script>
+</body>
+</html>

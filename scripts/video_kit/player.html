@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="claude:search" content="@@SEARCH@@">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one 'screen' (illustration + reveal cards) with a caption bar and transport controls beneath.
+   Palette: navy ground, blue accent (Maya captions use orange), green for answers, red for traps. */
+:root{
+  --bg:#0f1729; --panel:#17223a; --panel2:#1f2d4a; --fg:#e8e6df; --muted:#9fb0c2; --line:#34475c;
+  --brass:#8fb0ff; --sea:#5cc79a; --brick:#ff8f7a; --ink-on-accent:#0f1b33; --maya:#ffa45c;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#eceff3; --panel:#ffffff; --panel2:#e2e8ef; --fg:#18222e; --muted:#4f6174; --line:#c3cfdb;
+  --brass:#1240e0; --sea:#15803d; --brick:#b42318; --ink-on-accent:#ffffff; --maya:#b4480c; color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#eceff3; --panel:#ffffff; --panel2:#e2e8ef; --fg:#18222e; --muted:#4f6174; --line:#c3cfdb;
+  --brass:#1240e0; --sea:#15803d; --brick:#b42318; --ink-on-accent:#ffffff; --maya:#b4480c; color-scheme:light;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,5vw,38px);margin:0;line-height:1.1;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;gap:16px;min-width:0}
+.sceneHead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.chip{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);font-weight:600}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,4vw,30px);margin:0;text-wrap:balance}
+.screen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+@media (max-width:720px){.screen{grid-template-columns:minmax(0,1fr)}}
+.art{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+.art svg{display:block;width:100%;height:auto;max-height:300px}
+.cards{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--panel2);border-radius:8px;padding:10px 14px;border-left:4px solid var(--brass);min-width:0}
+.card.sea{border-color:var(--sea)} .card.brick{border-color:var(--brick)}
+.card b{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+.card p{margin:0;overflow-wrap:anywhere}
+.card q{font-family:var(--display);font-size:17px;quotes:none}
+
+/* progressive reveal only while playing; at rest everything is visible */
+.rv{transition:opacity .5s ease,transform .5s ease}
+.stage[data-live="1"] .rv:not(.on){opacity:0;transform:translateY(8px)}
+@media (prefers-reduced-motion:reduce){.rv{transition:none}}
+
+/* svg palette */
+svg text{font-family:var(--body)}
+.art svg text{fill:var(--fg);font-size:13px}
+.art svg .m{fill:var(--muted)} .art svg .d{font-family:var(--display);font-size:18px}
+.sf{fill:var(--panel2)} .sl{stroke:var(--line);fill:none;stroke-width:2}
+.fb{fill:var(--brass)} .fs{fill:var(--sea)} .fr{fill:var(--brick)} .fg{fill:var(--fg)}
+.sb{stroke:var(--brass);fill:none;stroke-width:3} .ss{stroke:var(--sea);fill:none;stroke-width:3} .sr{stroke:var(--brick);fill:none;stroke-width:3}
+.dash{stroke-dasharray:6 6}
+
+.caption{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-height:92px;display:flex;flex-direction:column;gap:4px}
+.who{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.who.A{color:var(--maya)} .who.B{color:var(--sea)}
+.line{font-size:clamp(16px,2.4vw,19px);margin:0;max-width:70ch}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .3s}
+
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+button,select{font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--brass)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button.play{background:var(--brass);color:var(--ink-on-accent);border-color:var(--brass);font-weight:700;min-width:112px}
+.sp{flex:1}
+.note{color:var(--muted);font-size:13px;margin:0}
+.scenes{display:flex;flex-wrap:wrap;gap:8px}
+.scenes button{padding:6px 12px;font-size:13px;min-height:34px}
+.scenes button[aria-current="true"]{background:var(--brass);color:var(--ink-on-accent);border-color:var(--brass);font-weight:700}
+.ep{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ep a{color:var(--brass);font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.ep a:hover{border-color:var(--brass)}
+.bar{cursor:pointer;height:8px}
+.time{font-variant-numeric:tabular-nums}
+/* cartoon theatre (fixed palette: it is a 'video' window) */
+.theatre.small .nm{font-size:19px}
+.theatre{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#2d2533;min-width:0}
+.theatre svg{display:block;width:100%;height:auto}
+.theatre text{font-family:var(--body)}
+.actor{transition:transform 1.25s ease-in-out}
+.actor .flip{transition:transform .35s ease}
+.actor .nm{font-size:11px;font-weight:700;fill:#fff;stroke:#1b1b1b;stroke-width:3px;paint-order:stroke;letter-spacing:.02em}
+.actor .bob{animation:breathe 3.2s ease-in-out infinite}
+.actor.walk .bob{animation:walkbob .32s ease-in-out infinite alternate}
+.actor.walk .lgA{animation:legA .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.actor.walk .lgB{animation:legA .32s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 0}
+.actor.talk .mouth{animation:talk .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.actor.sit .legs{display:none}
+.actor.sit .pose{transform:translateY(17px)}
+.actor .pose{transition:transform .4s}
+.actor[data-act="wave"] .arm,.actor[data-act="point"] .arm{animation:wave .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 8%}
+.actor[data-act="point"] .arm{animation:none;transform:rotate(-80deg);transform-box:fill-box;transform-origin:50% 8%}
+.actor[data-act="sew"] .arm{animation:sew .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 8%}
+.actor[data-act="jump"] .bob{animation:jump .5s ease-in-out infinite alternate}
+.actor[data-act="shake"] .bob{animation:shake .14s linear infinite alternate}
+.actor[data-act="bow"] .bob{animation:none;transform:rotate(14deg);transform-box:fill-box;transform-origin:50% 100%}
+.actor[data-act="slump"] .bob{animation:none;transform:translateY(4px) rotate(6deg);transform-box:fill-box;transform-origin:50% 100%}
+.actor[data-act="puff"] .bob{animation:shake .2s linear infinite alternate}
+.spin{animation:spin 7s linear infinite;transform-box:fill-box;transform-origin:center}
+.spin.rev{animation-direction:reverse;animation-duration:4.5s}
+.belt{animation:belt 1s linear infinite}
+.glow{animation:glow 1.6s ease-in-out infinite alternate}
+.float{animation:float 1.4s ease-in-out infinite alternate}
+.drip{animation:drip 1.1s ease-in infinite}.drip.d2{animation-delay:.5s}
+.puff{animation:puff 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.flick{animation:float .5s ease-in-out infinite alternate}
+.shaft{animation:glow 4s ease-in-out infinite alternate}
+.bub,.prop,.rib{animation:pop .35s ease-out}
+.prop text{paint-order:stroke;stroke:#fffaf0;stroke-width:3px;stroke-linejoin:round}
+.prop rect+text,.prop g text{stroke:none}
+@keyframes breathe{50%{transform:translateY(-1.5px)}}
+@keyframes walkbob{to{transform:translateY(-4px)}}
+@keyframes legA{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes talk{from{transform:scaleY(.5)}to{transform:scaleY(2.6)}}
+@keyframes wave{from{transform:rotate(-30deg)}to{transform:rotate(-120deg)}}
+@keyframes sew{from{transform:rotate(-20deg)}to{transform:rotate(-55deg)}}
+@keyframes jump{to{transform:translateY(-14px)}}
+@keyframes shake{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes belt{to{stroke-dashoffset:-28}}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@keyframes float{to{transform:translateY(-6px)}}
+@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(16px);opacity:0}}
+@keyframes puff{from{transform:scale(.6);opacity:1}to{transform:scale(1.5) translateY(-10px);opacity:0}}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.theatre *{animation:none!important;transition:none!important}}
+.who.N{color:var(--brass)}
+.art img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;padding:6px}
+.art img+img,.art table+img,.art div+img{margin-top:8px}
+.card p{font-size:14.5px}
+.ep a{white-space:nowrap}
+
+</style>
+<div class="wrap">
+  <header>
+    <h1>@@H1@@</h1>
+    <span class="sub">@@SUB@@</span>
+  </header>
+  <nav class="ep" aria-label="Other study tools">@@LINKS@@</nav>
+
+  <section class="stage" id="stage" aria-live="off">
+    <div class="sceneHead"><span class="chip" id="chip"></span><h2 id="title"></h2></div>
+    <div class="theatre" id="theatre"></div>
+    <div class="caption" aria-live="off">
+      <span class="who N" id="who">Prof</span>
+      <p class="line" id="line"></p>
+    </div>
+    <div class="bar" id="bar" role="slider" aria-label="Seek within scene" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="prog"></i></div>
+    <div class="ctrl">
+      <button id="prev" aria-label="Previous scene">◀ Prev</button>
+      <button id="play" class="play">▶ Play</button>
+      <button id="next" aria-label="Next scene">Next ▶</button>
+      <span class="note time" id="time">0:00</span>
+      <span class="sp"></span>
+      <label for="speed" class="note">Speed</label>
+      <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select>
+    </div>
+    <div class="screen" aria-label="Study notes">
+      <div class="art" id="art" role="group" aria-label="Graphs for this topic"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <nav class="scenes" id="scenes" aria-label="Scenes"></nav>
+  <p class="note" id="foot">One scene per topic, about 1½ to 2 minutes each, voiced by a professor and two students (AI voices). The whiteboard fills in as they work each example, and the cards below the captions show the big idea, the key formula, the answer and the exam trap. Press Play to run every topic back to back, or pick one. Space plays or pauses; arrow keys change topic.</p>
+</div>
+
+<script>
+(function(){
+@@ANIM@@
+@@EPISODE@@
+var CUES=@@CUES@@;
+var AUDIO='@@AUDIODIR@@/';
+var $=function(i){return document.getElementById(i)};
+var stage=$('stage'),art=$('art'),cards=$('cards'),chip=$('chip'),title=$('title'),who=$('who'),lineEl=$('line'),prog=$('prog'),bar=$('bar'),
+    playBtn=$('play'),speed=$('speed'),nav=$('scenes'),timeEl=$('time');
+var WHO={N:'Prof',A:'Maya',B:'Leo'};ANIM.mount($('theatre'));
+var au=new Audio();au.preload='auto';
+var si=0,li=-1,playing=false,raf=0;
+
+function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2)}
+function renderScene(i,live){
+  si=i;var sc=S[i];ANIM.setScene(sc.anim||null);ANIM.apply(live?-1:0,true);chip.textContent=sc.ch;title.textContent=sc.title;art.innerHTML=sc.art;
+  cards.innerHTML=sc.cards.map(function(c){
+    return '<div class="card rv '+(c.c||'')+'" data-at="'+c.at+'"><b>'+c.h+'</b><p>'+(c.q?'<q>'+c.q+'</q>':c.t)+'</p></div>'}).join('');
+  stage.dataset.live=live?'1':'0';
+  Array.prototype.forEach.call(nav.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
+  try{var h='#topic-'+(S[i].tn||i+1);if(location.hash!==h)history.replaceState(null,'',h)}catch(e){}
+  if(!live){var f=sc.lines[0];who.textContent=WHO[f[0]];who.className='who '+f[0];lineEl.textContent=f[1];prog.style.width='0';timeEl.textContent='0:00'}
+  li=-1;
+}
+function reveal(upto){Array.prototype.forEach.call(stage.querySelectorAll('.rv'),function(e){
+  if(+e.dataset.at<=upto)e.classList.add('on');else e.classList.remove('on')})}
+function lineAt(t){var c=CUES[si],k=0;for(var j=0;j<c.length;j++){if(t>=c[j][0]-0.05)k=j;else break}return k}
+function tick(){
+  if(!playing)return;
+  var t=au.currentTime,k=lineAt(t);
+  if(k!==li){li=k;var L=S[si].lines[k];who.textContent=WHO[L[0]];who.className='who '+L[0];lineEl.textContent=L[1];reveal(k);ANIM.apply(k,false)}
+  var d=au.duration||CUES[si][CUES[si].length-1][1];
+  prog.style.width=Math.min(100,t/d*100)+'%';bar.setAttribute('aria-valuenow',Math.round(t/d*100));
+  timeEl.textContent=fmt(t)+' / '+fmt(d);
+  raf=requestAnimationFrame(tick);
+}
+function load(i){au.src=AUDIO+'s'+i+'.mp3';au.playbackRate=parseFloat(speed.value)||1}
+function startScene(i,at){
+  renderScene(i,true);reveal(-1);load(i);
+  var go=function(){if(at){try{au.currentTime=at}catch(e){}}var p=au.play();if(p&&p.catch)p.catch(function(){pause()})};
+  go();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+au.addEventListener('ended',function(){
+  if(!playing)return;
+  if(si<S.length-1)startScene(si+1);
+  else{playing=false;playBtn.textContent='↻ Replay';renderScene(si,false);prog.style.width='100%'}
+});
+au.addEventListener('error',function(){console.log('audioerr',au.error&&au.error.code,au.src);if(playing){lineEl.textContent='Audio could not be loaded. Check your connection and press Play again.';pause()}});
+function play(){
+  if(playBtn.textContent.indexOf('Replay')>-1){si=0;renderScene(0,false)}
+  playing=true;playBtn.textContent='❚❚ Pause';
+  if(au.src&&au.src.indexOf('s'+si+'.mp3')>-1&&au.currentTime>0&&!au.ended){stage.dataset.live='1';au.play();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+  else startScene(si);
+}
+function pause(){playing=false;au.pause();cancelAnimationFrame(raf);playBtn.textContent='▶ Play'}
+playBtn.onclick=function(){playing?pause():play()};
+function go(n){n=Math.max(0,Math.min(S.length-1,n));if(playing){startScene(n)}else{au.pause();au.removeAttribute('src');renderScene(n,false)}}
+$('next').onclick=function(){go(si+1)};$('prev').onclick=function(){go(si-1)};
+speed.onchange=function(){au.playbackRate=parseFloat(speed.value)||1};
+function seekTo(x){var r=bar.getBoundingClientRect(),f=Math.max(0,Math.min(1,(x-r.left)/r.width));
+  if(!playing){playing=true;playBtn.textContent='❚❚ Pause';startScene(si,(au.duration||CUES[si][CUES[si].length-1][1])*f);return}
+  au.currentTime=(au.duration||CUES[si][CUES[si].length-1][1])*f}
+bar.addEventListener('click',function(e){seekTo(e.clientX)});
+bar.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){au.currentTime+=5;e.preventDefault();e.stopPropagation()}else if(e.key==='ArrowLeft'){au.currentTime=Math.max(0,au.currentTime-5);e.preventDefault();e.stopPropagation()}});
+document.addEventListener('keydown',function(e){
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target===bar)return;
+  if(e.code==='Space'){e.preventDefault();playBtn.click()}
+  else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
+S.forEach(function(sc,k){var b=document.createElement('button');b.textContent=sc.nav||sc.ch;
+  b.onclick=function(){go(k)};nav.appendChild(b)});
+function hashScene(){var m=/^#topic-(\d+)$/.exec(location.hash);if(!m)return -1;for(var k=0;k<S.length;k++)if((S[k].tn||k+1)===+m[1])return k;return -1}
+renderScene(Math.max(0,hashScene()),false);
+window.addEventListener('hashchange',function(){var n=hashScene();if(n>=0&&n!==si)go(n)});
+window.__ep={go:function(i){renderScene(i,false)},A:ANIM,S:S};
+window.addEventListener('pagehide',function(){au.pause()});
+})();
+</script>
