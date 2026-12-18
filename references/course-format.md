@@ -87,7 +87,7 @@ and refuses the build if a check fails or two choices come out the same.
 ```
 
 - `{name}` in `q`/`why` is a parameter or `calc` value; `{ans}` is the formatted right answer.
-- `formula` + `where` show under the question before it's answered, so the student knows what goes where.
+- Every question with numbers needs `formula` + `where` (also on `v` versions and single questions); they show under the question before it's answered, so the student knows what goes where.
 - `steps` drive the wrong-answer explainer: descending lines, one part of the equation each, equals signs lined
   up, each with what it does underneath; `wrong_why` opens it by naming the mistake behind the choice picked.
   Working values keep 4 decimals so every line's arithmetic checks out (verify.py recomputes them).
@@ -104,6 +104,8 @@ and refuses the build if a check fails or two choices come out the same.
   {"q": "Elasticity for one brand of cereal is −3. Raising the price will:", "o": ["…"], "a": 1, "why": "…", "flip": true}
 ]}
 ```
+
+**Two-part questions**: give the second part `"after": k` (the 0-based index of the earlier question in the same topic). It always comes later in the test, also in the mixed mock, and shows the earlier question in a "From question k" box.
 
 **Single question**: `{"q", "o", "a", "why"}`. Allowed, but it repeats on every retry (the validator warns).
 

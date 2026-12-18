@@ -112,6 +112,7 @@ main{padding:22px 0 40px}
 .fc .hint{margin-top:14px;font-size:13px;opacity:.75}
 .tally{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:12px;flex-wrap:wrap}
 .tally b{color:var(--ink)}
+.ref{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--cob);background:var(--zone);border-radius:6px;font-size:15px}.ref span{display:block;font-size:12px;font-weight:700;color:var(--cob);margin-bottom:2px}
 .formula{margin:8px 0 14px;padding:10px 14px;border-radius:10px;background:var(--zone);font-size:17px;max-width:620px}
 .formula p{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:700}.formula span{font-size:12px;font-weight:700;color:var(--mut)}
 .formula dl{margin:8px 0 0;display:grid;gap:3px;font-size:14px}.formula dl div{display:flex;gap:8px}.formula dt{font-weight:700;min-width:2.6em}.formula dd{margin:0;color:var(--mut)}
@@ -148,15 +149,21 @@ function shuffle(a, seed) { a = a.slice(); let s = seed || 7; for (let i = a.len
 // Every question has up to 5 versions (new numbers, new correct answer). Attempt N on a topic uses version N,
 // and the choices are shuffled differently on every attempt, so a retry tests the method, not your memory.
 const attempt = () => S.tries[S.topic] || 0;
-function build(n, k, at) {
-  const V = topicBy(n).quiz[k].v, vi = at % V.length, ver = V[vi];
+function build(n, k, at, noRef) {
+  const it = topicBy(n).quiz[k], V = it.v, vi = at % V.length, ver = V[vi];
+  const ref = !noRef && it.after != null ? {k: it.after, q: build(n, it.after, at, true).q} : null;
   const order = shuffle(ver.o.map((_, i) => i), (at + 1) * 7919 + n * 131 + k * 17 + 3);
   return {t: n, k, vi, nv: V.length, q: ver.q, o: order.map(i => ver.o[i]), a: order.indexOf(ver.a), why: ver.why,
-          notes: order.map(i => (ver.notes || [])[i] || ""), steps: ver.steps || null, formula: ver.formula || "", where: ver.where || null};
+          notes: order.map(i => (ver.notes || [])[i] || ""), steps: ver.steps || null, formula: ver.formula || "", where: ver.where || null, ref};
 }
 function questions() {
   if (S.topic === 0) {
     if (!S.order) { const all = []; DATA.forEach(t => t.quiz.forEach((q, k) => { if (k < CFG.perTopic) all.push([t.n, k]); })); S.order = shuffle(all, Date.now() % 1000 + 1); }
+    // a two-part question always comes after the question it builds on
+    const pos = o => o.findIndex(x => x[0] === o.n && x[1] === o.k);
+    for (let i = 0; i < S.order.length; i++) { const [n, k] = S.order[i], aft = topicBy(n).quiz[k].after;
+      if (aft == null) continue; const j = S.order.findIndex(x => x[0] === n && x[1] === aft);
+      if (j < 0) { S.order.splice(i, 0, [n, aft]); i++; } else if (j > i) { const [dep] = S.order.splice(i, 1); S.order.splice(j, 0, dep); i--; } }
     return S.order.map(([n, k]) => build(n, k, attempt()));
   }
   return topicBy(S.topic).quiz.map((q, k) => build(S.topic, k, attempt()));
@@ -198,7 +205,7 @@ function renderTest() {
     fb = ok ? `<div class="fb ok" role="status"><h3>Right.</h3><p>${q.why}</p></div>`
             : `<div class="fb no" role="status"><h3>Not quite. The answer is ${L[q.a]}: ${q.o[q.a]}</h3>${explainer(q, ans, tt)}${teach(tt)}</div>`;
   }
-  $("stage").innerHTML = `<div class="q"><p class="qn">Question ${S.i + 1} of ${n}${S.topic ? "" : ` · topic ${tt.n}: ${tt.short}`}</p><p class="qt">${q.q}</p>${q.formula ? `<div class="formula"><p><span>Formula</span>${q.formula}</p>${q.where && q.where.length ? `<dl>${q.where.map(([sym, m]) => `<div><dt>${sym}</dt><dd>${m}</dd></div>`).join("")}</dl>` : ""}</div>` : ""}
+  $("stage").innerHTML = `<div class="q"><p class="qn">Question ${S.i + 1} of ${n}${S.topic ? "" : ` · topic ${tt.n}: ${tt.short}`}</p>${q.ref ? `<div class="ref"><span>${S.topic ? `From question ${q.ref.k + 1}` : "From the earlier question"}</span>${q.ref.q}</div>` : ""}<p class="qt">${q.q}</p>${q.formula ? `<div class="formula"><p><span>Formula</span>${q.formula}</p>${q.where && q.where.length ? `<dl>${q.where.map(([sym, m]) => `<div><dt>${sym}</dt><dd>${m}</dd></div>`).join("")}</dl>` : ""}</div>` : ""}
     <div class="opts">${q.o.map((o, k) => `<button data-k="${k}" ${answered ? "disabled" : ""} class="${answered ? (k === q.a ? "right" : (k === ans ? "wrong" : "")) : ""}"><span class="k">${L[k]}</span><span>${o}</span></button>`).join("")}</div>
     ${fb}${answered ? `<div class="row"><button class="btn" id="next">${S.i + 1 < n ? "Next question" : "See my score"}</button></div>` : ""}</div>`;
   document.querySelectorAll(".opts button").forEach(b => b.onclick = () => pick(+b.dataset.k));

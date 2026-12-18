@@ -19,7 +19,7 @@ def main(course_path, out_dir):
         for k, item in enumerate(t['quiz']):
             vers, probs, _ = expand(item, f'topic {t["n"]} question {k + 1}')
             problems += probs; nver.append(len(vers))
-            if vers: quiz.append({'v': vers})
+            if vers: quiz.append({'v': vers, 'after': item.get('after')} if item.get('after') is not None else {'v': vers})
         learn = None
         info = topic_link(c, t, 'infographic', 'infographics')
         if info:

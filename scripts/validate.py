@@ -51,6 +51,11 @@ def main(path):
             for pr in probs: E(pr)
             for nt in notes: W(nt)
             if len(vers) < 5: few += 1
+            if q.get('after') is not None and not (isinstance(q['after'], int) and 0 <= q['after'] < i):
+                E(f'{P} quiz {i+1}: "after" must be the index of an EARLIER question in this topic (0-based), got {q.get("after")}')
+            numeric = any(re.fullmatch(r'\s*[−\-]?\$?\d[\d,]*(\.\d+)?%?\s*', strip(o)) for v in vers for o in v['o'])
+            if numeric and any(not v.get('formula') for v in vers) and 'gen' not in q:
+                W(f'{P} quiz {i+1}: a number question without "formula" and "where" (shown under the question)')
         if few: W(f'{P}: {few} of {len(t.get("quiz", []))} questions have fewer than 5 versions, so a retry repeats them')
         if len(t.get('quiz', [])) < 4: W(f'{P}: only {len(t.get("quiz", []))} quiz questions (aim for 5)')
         for i, cd in enumerate(t.get('cards', [])):
