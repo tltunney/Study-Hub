@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="claude:search" content="@@SEARCH@@">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#14161c,#e9ecf5);--mut:light-dark(#566072,#a3abbd);--line:light-dark(#dde2ea,#272c3d);--zone:light-dark(#eef2ff,#141a33);--card:light-dark(#ffffff,#111528);--cob:#1240e0;--ok:light-dark(#15803d,#4ade80);--okz:light-dark(#ecfdf3,#0f2a1c);--bad:light-dark(#b42318,#f87171);--badz:light-dark(#fdedeb,#2d1416);--acc:light-dark(#d9590f,#fb923c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.strip{background:var(--cob);color:#fff;padding:26px 0 20px}
+.strip h1{font-size:clamp(28px,4.6vw,44px)}
+.strip p{margin:6px 0 0;color:#dbe3ff;font-size:15px}
+.modes{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.modes button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.modes button[aria-pressed=true]{background:#fff;color:var(--cob)}
+</style>
+<header class="strip">
+<div class="wrap">
+<h1>@@H1@@</h1>
+<p>@@SUB@@</p>
+<div class="modes" role="group" aria-label="Study mode">
+<button id="m-test" aria-pressed="true">Practice test</button>
+<button id="m-cards" aria-pressed="false">Flashcards</button>
+</div>
+</div>
+</header>
+<style>
+.topics{padding:16px 0 6px;border-bottom:1px solid var(--line)}
+.topics .lab{font-size:13px;color:var(--mut);margin:0 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;min-height:40px;font-size:14px;font-weight:500}
+.chips button .n{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--cob);margin-right:6px}
+.chips button[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+.chips button[aria-pressed=true] .n{color:#c7d4ff}
+.chips button.all{font-weight:700}
+.chips .done{color:var(--ok);font-weight:700;margin-left:4px}
+.chips button[aria-pressed=true] .done{color:#bbf7d0}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.chips button{flex:none;scroll-snap-align:start}}
+</style>
+<nav class="topics" aria-label="Topics">
+<div class="wrap">
+<p class="lab">Take the full practice @@EXAM@@, or pick one of @@NT@@ topics</p>
+<div class="chips" id="chips"></div>
+</div>
+</nav>
+<style>
+main{padding:22px 0 40px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.head h2{font-size:clamp(24px,3.4vw,34px)}
+.head .sub{color:var(--mut);font-size:14px;margin-top:4px}
+.bar{height:8px;background:var(--zone);border-radius:6px;overflow:hidden;margin:0 0 18px}
+.bar i{display:block;height:100%;background:var(--cob);width:0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.q .qn{font-size:13px;color:var(--mut);font-weight:600;margin:0 0 6px}
+.q .qt{font-size:19px;font-weight:600;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 15px;min-height:52px;font-size:16px;display:flex;gap:12px;align-items:flex-start}
+.opts button .k{flex:none;width:26px;height:26px;border-radius:13px;background:var(--zone);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--cob)}
+.opts button:hover:not([disabled]){border-color:var(--cob)}
+.opts button.right{border-color:var(--ok);background:var(--okz)}
+.opts button.wrong{border-color:var(--bad);background:var(--badz)}
+.opts button[disabled]{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px}
+.fb.ok{background:var(--okz)}.fb.no{background:var(--badz)}
+.fb h3{font-size:18px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:0 0 8px}
+.teach{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.teach .tl{font-size:12px;font-weight:700;color:var(--mut);margin:0 0 6px}
+.teach ul{margin:6px 0 0;padding-left:20px}.teach li{margin:0 0 5px;font-size:15px}
+.teach a{color:var(--cob);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;background:var(--cob);color:#fff;border-radius:12px;padding:12px 20px;min-height:46px;font-weight:700}
+.btn.ghost{background:var(--zone);color:var(--ink)}
+.end{text-align:center;padding:28px 18px}
+.end .big{font-family:"Space Grotesk",sans-serif;font-size:64px;font-weight:700;color:var(--cob);line-height:1}
+.miss{text-align:left;margin-top:20px}
+.miss div{border-top:1px solid var(--line);padding:12px 0}
+/*@@GRAPHCSS@@*/
+.miss b{display:block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{border:0;background:var(--card);padding:10px 14px;min-height:44px;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--cob);color:#fff}
+.clock{font:700 18px/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:0 0 16px}
+.navq button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;font-size:14px;position:relative;font-variant-numeric:tabular-nums}
+.navq .did{background:var(--zone);border-color:var(--cob)}.navq .good{background:var(--okz);border-color:var(--ok)}.navq .bad{background:var(--badz);border-color:var(--bad)}
+.navq .cur{outline:3px solid var(--cob);outline-offset:-1px}.navq .flag::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#e07a1f}
+.kind{display:inline-block;font-size:13px;font-weight:700;color:var(--cob);margin:0 0 6px}
+.claim{border-left:4px solid var(--cob);background:var(--zone);padding:10px 14px;border-radius:8px;margin:0 0 14px;font-size:18px;font-weight:600}
+.num{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.num label{font-weight:600}.num .box{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;min-height:52px}.num .box:focus-within{border-color:var(--cob)}
+.num input{border:0;background:none;color:inherit;font:700 20px/1.2 Inter,system-ui,sans-serif;width:8.5em;outline:0;min-height:48px}
+.opts button.sel{border-color:var(--cob);background:var(--zone)}.opts button.sel .k{background:var(--cob);color:#fff}
+.opts.graphs{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.opts.graphs button{flex-direction:column}.opts.graphs .graph{margin:0;max-width:none}
+.bytopic{display:grid;gap:8px;text-align:left;margin:20px 0 0}.bytopic button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;text-align:left;min-height:52px}
+.bytopic i{grid-column:1/-1;height:8px;border-radius:6px;background:var(--zone);overflow:hidden}.bytopic i u{display:block;height:100%;background:var(--ok)}.bytopic .low u{background:var(--bad)}
+</style>
+<main id="main">
+<div class="wrap">
+<div class="head"><div><h2 id="title">Practice test</h2><div class="sub" id="sub"></div></div><div class="sub" id="score"></div></div>
+<div class="bar"><i id="prog"></i></div>
+<div id="stage"></div>
+</div>
+</main>
+<style>
+.fc{perspective:1200px}
+.fc .card{position:relative;min-height:280px;border-radius:20px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc .card.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc .front{background:var(--cob);color:#fff}
+.fc .back{background:var(--card);border:2px solid var(--cob);transform:rotateY(180deg)}
+.fc .tag{font-size:12px;font-weight:700;opacity:.8;margin-bottom:10px}
+.fc .front .txt{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3.4vw,32px);font-weight:700;line-height:1.15}
+.fc .back .txt{font-size:clamp(17px,2.4vw,21px);line-height:1.45}
+.fc .hint{margin-top:14px;font-size:13px;opacity:.75}
+.tally{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:12px;flex-wrap:wrap}
+.tally b{color:var(--ink)}
+.ref{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--cob);background:var(--zone);border-radius:6px;font-size:15px}.ref span{display:block;font-size:12px;font-weight:700;color:var(--cob);margin-bottom:2px}
+.formula{margin:8px 0 14px;padding:10px 14px;border-radius:10px;background:var(--zone);font-size:17px;max-width:620px}
+.formula p{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:700}.formula span{font-size:12px;font-weight:700;color:var(--mut)}
+.formula dl{margin:8px 0 0;display:grid;gap:3px;font-size:14px}.formula dl div{display:flex;gap:8px}.formula dt{font-weight:700;min-width:2.6em}.formula dd{margin:0;color:var(--mut)}
+.xp{margin:12px 0;padding:14px 16px;border-radius:12px;background:#0f1b33;color:#eef2ff;border:1px solid #2a3c66}
+.xph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.xph b{font-size:15px;color:#8fb0ff}
+.xpc{display:flex;gap:6px}.xp .btn.sm{min-height:36px;padding:4px 14px;font-size:14px;background:transparent;color:#eef2ff;border:1px solid #5b7cf0;border-radius:999px}.xp .btn.sm:hover{background:#1c2d55}
+.xpl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.xr{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:#16264a;border:1px solid #24345e;transition:border-color .2s,background .2s}
+.xr.now{border-color:#8fb0ff;background:#1f3466}
+.xr{opacity:0;transform:translateY(10px)}.xr.on{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease,border-color .2s,background .2s}
+.xpbar{height:4px;background:#24345e;border-radius:4px;margin-top:10px;overflow:hidden}.xpbar span{display:block;height:100%;width:0;background:#8fb0ff;transition:width .4s}
+@media (prefers-reduced-motion:reduce){.xr{opacity:1;transform:none}}
+.sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 system-ui,sans-serif;background:#2a3c66;color:#dbe3ff}
+.xr.step .sn{background:#5b7cf0;color:#fff}.xr.pick .sn{background:#5c2626;color:#ffb4a3}.xr.answer .sn{background:#1f5c43;color:#5ee0a0}
+.sl{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8fb0ff;margin:1px 0 4px}
+.mm{font:700 19px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#fff;overflow-wrap:break-word}
+.nt{font:500 15px/1.5 system-ui,sans-serif;color:#c9d4f2;margin-top:4px}
+.xg{margin:6px 0 2px;background:#fff;border-radius:10px;padding:10px;max-width:560px}.xg img{display:block;width:100%;height:auto}
+.xr.trap .sn{background:#6b4e12;color:#ffd27a}.xr.trap .nt{margin-top:0;color:#ffe3a8}
+.wk{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.wk li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.wn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 system-ui,sans-serif;background:var(--ok,#1f7a4d);color:#fff;margin-top:2px}
+.wm{font:700 17px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:break-word}.wt{font-size:14.5px;line-height:1.45;opacity:.85}
+.xr.pick .mm{color:#ffb4a3}.xr.answer .mm{color:#5ee0a0}.xr.idea .nt{margin-top:0;color:#e3e9ff}
+@media (max-width:560px){.mm{font-size:17px}.xr{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 10px}.sn{width:28px;height:28px;font-size:14px}}
+</style>
+<footer style="border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px">
+<div class="wrap">Keys: A–G or T/F answer · Enter next · Space flips a flashcard · ← → move between cards. Questions are new practice items built from your lectures and the Exam 1–3 and final practice keys.</div>
+</footer>
+<script>
+const DATA = @@DATA@@;
+const EXAM = @@EXAMQ@@;
+const CFG = @@CFG@@;
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const L = "ABCDEFG";
+let S = {mode: "test", topic: 1, i: 0, answers: [], order: null, cardI: 0, flipped: false, known: {}, deck: null, done: {}, tries: {}, exam: false, graded: false, flags: {}, end: 0, box: {}, draft: null};
+const topicBy = n => DATA.find(t => t.n === n);
+function shuffle(a, seed) { a = a.slice(); let s = seed || 7; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// S.topic: 1, 2, … a topic's test · 0 the full practice exam · -1 "my misses". A question is [source, index]; source 0 is the exam.
+// Attempt N uses version N of every question: new numbers, another type of question, choices in a new order.
+const attempt = () => S.tries[S.topic] || 0;
+const item = (n, k) => n === 0 ? EXAM[k] : topicBy(n).quiz[k];
+const TYPE = {mc: "Choose one", tf: "True or false", num: "Type the number", multi: "Choose every right answer", order: "Put these in order"};
+function build(n, k, at, noRef) {
+  const it = item(n, k), V = it.v, vi = at % V.length, ver = V[vi], type = ver.type || "mc", tn = n === 0 ? it.t : n;
+  const ref = !noRef && it.after != null ? {k: it.after, q: build(n, it.after, at, true).q} : null;
+  let order = ver.o.map((_, i) => i);
+  if (type !== "tf" && type !== "num") { order = shuffle(order, (at + 1) * 7919 + (n + 1) * 131 + k * 17 + 3); if (type === "order" && order.every((x, i) => x === i)) order.reverse(); }
+  const back = i => order.indexOf(i);
+  return {n, t: tn, k, vi, type, nv: V.length, src: it.src || "", q: ver.q, claim: ver.claim || "", right: ver.right || "", o: order.map(i => ver.o[i]), og: ver.og ? order.map(i => ver.og[i]) : null,
+          a: Array.isArray(ver.a) ? (type === "multi" ? ver.a.map(back).sort((x, y) => x - y) : ver.a.map(back)) : back(ver.a), why: ver.why, ans: ver.ans, unit: ver.unit || "{}", near: ver.near || [],
+          notes: order.map(i => (ver.notes || [])[i] || ""), steps: ver.steps || null, formula: ver.formula || "", where: ver.where || null, graph: ver.graph || "", graph_why: ver.graph_why || "", ref};
+}
+const isRight = (q, a) => a === undefined ? false : q.type === "num" ? a !== null && Math.abs(a - q.ans) <= Math.max(0.0051, Math.abs(q.ans) * 0.002) : Array.isArray(q.a) ? JSON.stringify(a) === JSON.stringify(q.a) : a === q.a;
+const answerText = q => q.type === "tf" ? (q.a === 0 ? "True" : `False${q.right ? `. It's ${q.right}` : ""}`) : q.type === "order" ? q.a.map((x, i) => `${i + 1}. ${q.o[x]}`).join("<br>") : Array.isArray(q.a) ? q.a.map(x => q.o[x]).join("; ") : q.o[q.a];
+const pickText = (q, a) => q.type === "num" ? q.unit.replace("{}", String(a).replace("-", "−")) : q.type === "order" ? a.map((x, i) => `${i + 1}. ${q.o[x]}`).join("<br>") : Array.isArray(a) ? (a.map(x => q.o[x]).join("; ") || "nothing") : q.o[a];
+let QS = null, QK = "";
+function questions() {
+  const key = [S.topic, attempt(), JSON.stringify(S.order)].join("|"); if (QS && key === QK) return QS; QK = key;
+  if (S.topic === -1) { S.order = S.order || missed(); QS = S.order.map(([n, k, at]) => build(n, k, at)); }
+  else QS = (S.topic === 0 ? EXAM : topicBy(S.topic).quiz).map((q, k) => build(S.topic, k, attempt()));
+  return QS;
+}
+// "My misses": anything answered wrong comes back, with new numbers, until it's right twice in a row
+const boxKey = q => q.n + "-" + q.k;
+function file(q, ok) { const b = S.box[boxKey(q)]; if (!ok) S.box[boxKey(q)] = {r: 0, at: q.vi + 1}; else if (b) { b.r++; b.at = q.vi + 1; if (b.r >= 2) delete S.box[boxKey(q)]; } }
+const missed = () => shuffle(Object.entries(S.box).map(([key, b]) => [...key.split("-").map(Number), b.at]).filter(([n, k]) => n === 0 ? EXAM[k] : topicBy(n)?.quiz[k]), 5);
+function chips() {
+  const nm = Object.keys(S.box).length, done = n => S.done[n] ? `<span class="done">${S.done[n]}</span>` : "";
+  $("chips").innerHTML = `<button class="all" data-t="0" aria-pressed="${S.topic === 0}">${CFG.full} (${CFG.mock} questions)${done(0)}</button>`
+    + (nm ? `<button class="all" data-t="-1" aria-pressed="${S.topic === -1}">My misses (${nm})</button>` : "")
+    + DATA.map(t => `<button data-t="${t.n}" aria-pressed="${S.topic === t.n}"><span class="n">${t.n}</span>${t.short}${done(t.n)}</button>`).join("");
+}
+function setTopic(n) { S.topic = n; reset(); S.cardI = 0; S.flipped = false; S.deck = null; render(); save(); }
+function teach(t, noBig) {
+  return `<div class="teach"><p class="tl">${noBig ? "Rules to remember" : "The idea behind it"}: topic ${t.n}, ${t.title}</p>${noBig ? "" : `<p style="margin:0">${t.big}</p>`}<ul>${t.rules.map(r => `<li>${r}</li>`).join("")}</ul>${t.learn ? `<p style="margin:10px 0 0"><a href="${t.learn.url}">${t.learn.label}</a></p>` : ""}</div>`;
+}
+function reset() { S.i = 0; S.answers = []; S.order = null; S.graded = false; S.flags = {}; S.end = 0; S.draft = null; QS = null; }
+let tick = 0;
+const clockText = () => { const s = Math.max(0, Math.round((S.end - Date.now()) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+function finishExam() { S.graded = true; questions().forEach((q, k) => file(q, isRight(q, S.answers[k]))); S.i = QS.length; renderTest(); save(); window.scrollTo({top: $("main").offsetTop - 10}); }
+function renderTest() {
+  quiet(); clearInterval(tick);
+  const qs = questions(), n = qs.length, t = S.topic > 0 ? topicBy(S.topic) : null, exam = S.topic === 0 && S.exam && !S.graded;
+  $("title").textContent = t ? `Topic ${t.n}: ${t.title}` : S.topic === 0 ? CFG.full : "My misses";
+  const nv = Math.max(1, ...qs.map(q => q.nv));
+  $("sub").textContent = t ? `${n} questions, different types · version ${attempt() % nv + 1} of ${nv} · miss one and it's explained` : S.topic === 0 ? `Every question on the practice ${CFG.exam}${attempt() ? `, new numbers (round ${attempt() + 1})` : ""}` : "Each one comes back with new numbers until you get it right twice in a row";
+  const right = qs.filter((q, k) => S.answers[k] !== undefined && isRight(q, S.answers[k])).length, did = qs.filter((q, k) => S.answers[k] !== undefined).length;
+  $("score").textContent = exam ? `${did} of ${n} answered` : did ? `${right} of ${did} right` : "";
+  $("prog").style.width = (did / n * 100) + "%";
+  let top = "";
+  if (S.topic === 0 && !did && !S.graded && !S.end) top = `<div class="tools"><div class="seg" role="group" aria-label="How to take it"><button id="learnmode" aria-pressed="${!S.exam}">Explain as I go</button><button id="exammode" aria-pressed="${S.exam}">Like the real ${CFG.exam}</button></div>${S.exam ? `<span class="sub">${CFG.minutes} minutes, answers at the end. The clock starts with your first answer.</span>` : ""}</div>`;
+  if (exam && S.end) top = `<div class="tools"><span class="clock" id="clock" role="timer">${clockText()}</span><button class="btn ghost" id="handin">Hand it in</button></div>`;
+  if (n > 8 && S.i < n) top += `<div class="navq" role="group" aria-label="Questions">${qs.map((q, k) => `<button data-q="${k}" aria-label="Question ${k + 1}" class="${k === S.i ? "cur " : ""}${S.flags[k] ? "flag " : ""}${S.answers[k] === undefined ? "" : exam ? "did" : isRight(q, S.answers[k]) ? "good" : "bad"}">${k + 1}</button>`).join("")}</div>`;
+  if (S.i >= n) return renderEnd(qs, right);
+  const q = qs[S.i], ans = S.answers[S.i], tt = topicBy(q.t), answered = ans !== undefined, show = answered && !exam, ok = show && isRight(q, ans);
+  let fb = "";
+  if (show) fb = ok ? `<div class="fb ok" role="status"><h3>Right.</h3>${q.type === "tf" && q.right && q.a === 1 ? `<p>The real answer is <b>${q.right}</b>.</p>` : ""}${q.graph_why}${workList(q)}</div>`
+                    : `<div class="fb no" role="status"><h3>Not quite. The answer is ${q.type === "mc" ? L[q.a] + ": " : ""}${answerText(q)}</h3>${explainer(q, ans, tt)}${teach(tt, true)}</div>`;
+  const cls = k => show ? ((Array.isArray(q.a) ? q.type === "multi" && q.a.includes(k) : k === q.a) ? "right" : (Array.isArray(ans) ? q.type === "multi" && ans.includes(k) : k === ans) ? "wrong" : "") : (Array.isArray(ans) ? ans.includes(k) : ans === k) || (S.draft || []).includes(k) ? "sel" : "";
+  const badge = k => q.type === "order" ? (show ? q.a.indexOf(k) + 1 : ((S.draft || (exam && ans) || []).indexOf(k) + 1) || "·") : q.type === "tf" ? (k ? "F" : "T") : L[k];
+  let body;
+  if (q.type === "num") { const [pre, post] = q.unit.split("{}"); body = `<form class="num" id="numf"><label for="numi">Your answer</label><span class="box">${pre}<input id="numi" inputmode="decimal" autocomplete="off" ${show ? "disabled" : ""} value="${answered && ans !== null ? ans : ""}">${post}</span>${show ? "" : `<button class="btn">${exam ? "Save" : "Check"}</button>`}<span class="sub" id="nume" role="alert"></span></form>`; }
+  else body = `<div class="opts${q.og ? " graphs" : ""}">${q.o.map((o, k) => `<button data-k="${k}" ${show ? "disabled" : ""} class="${cls(k)}"><span class="k">${badge(k)}</span><span>${q.og ? q.og[k] : ""}${o}</span></button>`).join("")}</div>${(q.type === "multi" || q.type === "order") && !show ? `<div class="row"><button class="btn" id="check" ${(S.draft || []).length ? "" : "disabled"}>${exam ? "Save" : "Check"}</button>${q.type === "order" ? '<button class="btn ghost" id="clear">Start over</button>' : ""}</div>` : ""}`;
+  $("stage").innerHTML = top + `<div class="q"><p class="qn">Question ${S.i + 1} of ${n}${t ? "" : ` · topic ${tt.n}: ${tt.short}`}${q.src ? ` · ${q.src} on the practice ${CFG.exam}` : ""}</p><span class="kind">${TYPE[q.type]}</span>${q.ref ? `<div class="ref"><span>From question ${q.ref.k + 1}</span>${q.ref.q}</div>` : ""}<p class="qt">${q.q}</p>${q.claim ? `<div class="claim">Claim: ${q.claim}</div>` : ""}${q.graph}${q.formula ? `<div class="formula"><p><span>Formula</span><b>${q.formula}</b></p>${q.where && q.where.length ? `<dl>${q.where.map(([sym, m]) => `<div><dt>${sym}</dt><dd>${m}</dd></div>`).join("")}</dl>` : ""}</div>` : ""}
+    ${body}${fb}<div class="row">${show || exam ? `<button class="btn${show ? "" : " ghost"}" id="next">${S.i + 1 < n ? "Next question" : exam ? "Review and hand in" : "See my score"}</button>` : ""}${n > 8 ? `<button class="btn ghost" id="flag" aria-pressed="${!!S.flags[S.i]}">${S.flags[S.i] ? "Flagged ✓" : "Flag for later"}</button>` : ""}</div></div>`;
+  document.querySelectorAll(".opts button").forEach(b => b.onclick = () => choose(+b.dataset.k));
+  document.querySelectorAll(".navq button").forEach(b => b.onclick = () => { S.i = +b.dataset.q; S.draft = null; renderTest(); save(); });
+  const on = (id, f) => { if ($(id)) $(id).onclick = f; };
+  on("next", next); on("flag", () => { S.flags[S.i] = !S.flags[S.i]; renderTest(); save(); }); on("handin", finishExam);
+  on("check", () => pick(q.type === "multi" ? S.draft.slice().sort((a, b) => a - b) : S.draft)); on("clear", () => { S.draft = null; renderTest(); });
+  on("learnmode", () => { S.exam = false; renderTest(); save(); }); on("exammode", () => { S.exam = true; renderTest(); save(); });
+  if ($("numf")) $("numf").onsubmit = e => { e.preventDefault(); const v = parseFloat($("numi").value.replace(/−/g, "-").replace(/[^0-9.\-]/g, "")); if (isNaN(v)) { $("nume").textContent = "Type a number first."; return; } pick(v); };
+  if ($("clock")) tick = setInterval(() => { if (Date.now() >= S.end) finishExam(); else if ($("clock")) $("clock").textContent = clockText(); }, 500);
+  startXP();
+}
+function renderEnd(qs, right) {
+  const n = qs.length, pct = Math.round(right / n * 100);
+  if (S.topic >= 0) { S.done[S.topic] = pct + "%"; } chips();
+  const missedQ = qs.map((q, k) => [q, k]).filter(([q, k]) => !isRight(q, S.answers[k]));
+  const by = {}; if (S.topic === 0) qs.forEach((q, k) => { const b = by[q.t] = by[q.t] || [0, 0]; b[1]++; if (isRight(q, S.answers[k])) b[0]++; });
+  const rows = Object.entries(by).map(([tn, [r, m]]) => ({tn: +tn, r, m, p: r / m})).sort((a, b) => a.p - b.p);
+  $("stage").innerHTML = `<div class="q end"><div class="big">${right}/${n}</div><p style="font-size:18px;margin:8px 0 0">${pct >= 80 ? (S.topic > 0 ? "Solid. Move on to the next topic." : "Solid. You're ready for this one.") : pct >= 60 ? "Close. Review the misses below, then retry." : "Worth another pass: read the explanations below."}</p>
+    ${rows.length > 1 ? `<div class="bytopic"><h3 style="font-size:20px">Weakest topics first</h3>${rows.map(r => `<button data-t="${r.tn}" class="${r.p < .7 ? "low" : ""}"><b>${topicBy(r.tn).title}</b><span>${r.r} of ${r.m}</span><i><u style="width:${r.p * 100}%"></u></i></button>`).join("")}</div>` : ""}
+    <div class="row" style="justify-content:center"><button class="btn" id="retry">Retry with new questions</button>${Object.keys(S.box).length ? '<button class="btn ghost" id="retrymiss">Practice my misses</button>' : ""}${S.topic > 0 && S.topic < DATA.length ? `<button class="btn ghost" id="nexttopic">Next topic →</button>` : ""}</div>
+    ${missedQ.length ? `<div class="miss"><h3 style="font-size:20px">What you missed</h3>${missedQ.map(([q, k]) => `<div><b>${k + 1}. ${q.q}${q.claim ? ` Claim: ${q.claim}` : ""}</b><span style="color:var(--ok)">Answer: ${answerText(q)}</span>${q.graph_why || q.graph}<div style="margin:4px 0 0;font-size:15px">${workList(q)}</div>${topicBy(q.t).learn ? `<p style="margin:4px 0 0;font-size:14px"><a style="color:var(--cob)" href="${topicBy(q.t).learn.url}">${topicBy(q.t).learn.short}</a></p>` : ""}</div>`).join("")}</div>` : ""}</div>`;
+  $("retry").onclick = () => { S.tries[S.topic] = attempt() + 1; reset(); render(); save(); };
+  document.querySelectorAll(".bytopic button").forEach(b => b.onclick = () => setTopic(+b.dataset.t));
+  if ($("retrymiss")) $("retrymiss").onclick = () => setTopic(-1);
+  if ($("nexttopic")) $("nexttopic").onclick = () => setTopic(S.topic + 1);
+}
+function choose(k) {
+  const q = questions()[S.i];
+  if (q.type !== "multi" && q.type !== "order") return pick(k);
+  const exam = S.topic === 0 && S.exam && !S.graded; let d = S.draft || (exam && S.answers[S.i]) || []; d = d.includes(k) ? d.filter(x => x !== k) : [...d, k]; S.draft = d;
+  if (q.type === "order" && d.length === q.o.length - 1) { S.draft = [...d, q.o.map((_, i) => i).find(i => !d.includes(i))]; }
+  renderTest();
+}
+// Wrong-answer explainer: a small animated whiteboard that works the problem with this version's numbers
+// (or says why the picked choice is wrong), narrated in a Claude voice when the viewer asks to hear it.
+let TTS = null, XP = null;
+(async () => { try { TTS = await window.claude?.use?.("tts"); } catch (e) { TTS = null; }
+  if (TTS) { try { TTS.onLine(({id}) => { if (XP && id != null) XP.show(+id, true); }); } catch (e) {} document.body.classList.add("tts"); } })();
+const plain = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
+const speakify = t => plain(t).replace(/−/g, " minus ").replace(/×/g, " times ").replace(/÷/g, " divided by ").replace(/≈/g, " about ")
+  .replace(/↓/g, " ").replace(/=/g, " equals ").replace(/→/g, ", so ").replace(/ε/g, "epsilon").replace(/Δ/g, "change in ").replace(/%/g, " percent")
+  .replace(/²/g, " squared").replace(/½/g, "one half").replace(/\//g, " over ").replace(/\s+/g, " ");
+// Each row: {math, note, kind}. Number questions run top to bottom like a worked solution on paper: the formula,
+// then one part per line with its meaning underneath, equals signs lined up, the answer boxed at the bottom.
+// The working, one line per step, top to bottom. Written steps are used as they are (a chain "a → b → c" becomes
+// separate lines); an equation question without written steps gets its explanation split into one step per calculation.
+const words = h => new Set(plain(String(h)).toLowerCase().match(/[a-z]{3,}|\$?\d+(\.\d+)?/g) || []);
+function best(list, q, key) {
+  if (!list || !list.length) return null;
+  const qw = words(q.q + " " + (q.formula || "") + " " + answerText(q)); let top = list[0], hi = -1;
+  list.forEach(x => { let sc = 0; words(key(x)).forEach(w => { if (qw.has(w)) sc++; }); if (sc > hi) { hi = sc; top = x; } });
+  return top;
+}
+// Teacher-style explainer: start from the idea, say exactly why the picked answer is wrong, show the graph and the
+// formula with what each letter means, then work it top to bottom (first, next, finally) and land on the answer.
+const numOf = h => { const m = plain(String(h)).replace(/−/g, "-").replace(/,/g, "").match(/-?\d*\.?\d+/); return m ? parseFloat(m[0]) : null; };
+const same = (a, b) => a != null && b != null && Math.abs(a - b) <= Math.max(0.006, Math.abs(b) * 0.002);
+function diagnose(q, ans, W) {
+  if (q.type === "num") { const hit = q.near.find(([w]) => same(w, ans)); if (hit && hit[1]) return hit[1]; if (same(ans, -q.ans)) return "Right size, wrong sign. Watch the minus signs in the steps below."; if (same(ans, q.ans / 100) || same(ans, q.ans * 100)) return "The digits are right, but the decimal point moved. Check whether the answer is a percent."; }
+  else if (q.type === "order") { const i = ans.findIndex((x, j) => x !== q.a[j]); return `It goes wrong at step ${i + 1}: "${plain(q.o[q.a[i]])}" has to come there.`; }
+  else if (q.type === "multi") { const miss = q.a.filter(x => !ans.includes(x)), extra = ans.filter(x => !q.a.includes(x)); return [extra.length ? `Leave out "${extra.map(x => plain(q.o[x])).join('", "')}". ${extra.map(x => q.notes[x]).filter(Boolean).join(" ")}` : "", miss.length ? `You also needed "${miss.map(x => plain(q.o[x])).join('", "')}".` : ""].filter(Boolean).join(" "); }
+  else if (q.notes[ans]) return q.notes[ans];
+  if (q.type === "tf") return ans === 0 ? "The claim is wrong. Here's how to tell." : "The claim is right. Here's how to tell.";
+  const v = q.type === "num" ? ans : numOf(q.o[ans]), right = q.type === "num" ? q.ans : numOf(q.o[q.a]), said = pickText(q, ans), isNum = q.type === "num" || /\d/.test(plain(said)) && plain(said).length < 18;
+  if (!isNum || v == null) return "That choice doesn't fit how this works. Let's start from the idea and build it up.";
+  for (let k = 0; k < W.length - 1; k++) {
+    const segs = plain(W[k][0]).replace(/−/g, "-").replace(/,/g, "").split("=").slice(1).map(x => x.trim());
+    if (segs.some(x => /^\$?-?\d*\.?\d+(\s|%|m\b|$)/.test(x) && same(numOf(x), v)))
+      return `${plain(said)} is the number from step ${k + 1} (${W[k][0]}). That's a stop on the way, not the end: there's more to do after it.`;
+  }
+  if (right != null && right !== 0 && same(v, -right)) return "Right size, wrong sign. Watch the minus signs in the steps below.";
+  const given = (plain(q.q).replace(/−/g, "-").replace(/,/g, "").match(/-?\d*\.?\d+/g) || []).map(Number);
+  if (given.some(g => same(g, v))) return `${plain(said)} is a number the question gives you. It's an input, not the result: it still has to go through the formula.`;
+  return "That's not where the math lands. Let's build it from the start and see where each number comes from.";
+}
+function workSteps(q) {
+  if (q.steps && q.steps.length) return q.steps.flatMap(st => { const [m, nt] = Array.isArray(st) ? st : [st, ""], ps = String(m).split(/\s+→\s+/);
+    return ps.map((x, j) => [x, j === ps.length - 1 ? nt : ""]); });
+  const why = String(q.why || "");
+  if (!q.formula && !/\s→\s|=/.test(plain(why))) return [];
+  const out = [];
+  why.split(/(?<=\.)\s+(?=\S)|;\s+/).map(x => x.trim().replace(/\.$/, "")).filter(Boolean).forEach(sent => {
+    let lead = "", body = sent;
+    const c = /^([^=:]{3,70}?):\s+(.*[=<>≈].*)$/.exec(sent);   // "Set equal to 4Q: 8/Q = 2Q" → math line, with the words as its note
+    if (c) { lead = c[1]; body = c[2]; }
+    body.split(/\s+→\s+/).forEach((x, j) => {
+      const isMath = /[=<>≈]/.test(plain(x));
+      out.push(isMath ? [x, j === 0 ? lead : ""] : ["", (j === 0 && lead ? lead + ": " : "") + x]);
+    });
+  });
+  return out;
+}
+// compact top-to-bottom working for the "Right." box and the end-of-test review
+function workList(q) {
+  const W = workSteps(q);
+  if (W.length < 2) return `<p>${q.why}</p>`;
+  return `<ol class="wk">${W.map(([m, nt], k) => `<li><span class="wn">${k + 1}</span><div>${m ? `<div class="wm">${m}</div>` : ""}${nt ? `<div class="wt">${nt}</div>` : ""}</div></li>`).join("")}</ol>`;
+}
+function xpLines(q, ans, t) {
+  const W = workSteps(q), work = W.length > 0;
+  const R = [{kind: "idea", lab: "Start here: the idea", note: t.big, say: `Let's start from the beginning. ${t.big}`}];
+  const why = diagnose(q, ans, W);
+  const g = q.graph_why || q.graph, fig = g ? null : best(t.figs, q, f => f.cap);
+  if (g) R.push({kind: "graph", lab: "See it on the graph", svg: g, note: "", say: "Look at the graph again."});
+  if (fig) R.push({kind: "graph", lab: "See it on a graph", fig, note: fig.cap, say: `Look at the graph. ${fig.cap}`});
+  R.push({kind: "pick", lab: "Why your answer is off", math: q.type === "order" ? "" : pickText(q, ans), note: why, say: `${q.type === "order" ? "" : `You answered ${plain(pickText(q, ans))}. `}${why}`});
+  if (work) {
+    const dict = {}; (q.where || []).forEach(([s, m]) => dict[plain(s).trim()] = m);
+    if (q.formula) R.push({kind: "fx", lab: "The formula, and what each letter means", math: q.formula,
+      note: (q.where || []).map(([s, m]) => `<b>${s}</b> = ${m}`).join("<br>"),
+      say: `Here's the tool for this: ${q.formula}. ` + (q.where || []).map(([s, m]) => `${s} means ${m}`).join(". ")});
+    W.forEach(([m, nt], k) => {
+      const last = k === W.length - 1, lead = W.length === 1 ? "" : k === 0 ? "First" : last ? "Finally" : "Next";
+      let note = nt; const lhs = plain(m).split("=")[0].trim();
+      if (!note && dict[lhs]) note = `${lhs} is ${dict[lhs]}`;
+      if (!note && last && W.length > 1) note = "That's the number the question asks for.";
+      R.push({kind: "step", lab: W.length > 1 ? `Step ${k + 1}${lead ? " · " + lead.toLowerCase() : ""}` : "Work it out", n: W.length > 1 ? k + 1 : 0, math: m, note,
+        say: `${lead ? lead + ", " : ""}${m}. ${note || ""}`});
+    });
+  } else {
+    R.push({kind: "idea", lab: "Why the right answer works", note: q.why, say: q.why});
+  }
+  const trap = best(t.traps, q, x => x);
+  if (trap) R.push({kind: "trap", lab: "Watch out next time", note: trap, say: `One thing to watch out for next time. ${trap}`});
+  R.push({kind: "answer", lab: "So the answer is", math: answerText(q), note: work ? "" : "Read it once more with the idea above in mind: it should feel obvious now.",
+    say: `So the answer is ${plain(answerText(q))}.`});
+  return R;
+}
+const BADGE = {pick: "✗", fx: "ƒ", idea: "💡", graph: "📈", trap: "⚠", answer: "✓"};
+function row(r, i) {
+  return `<li class="xr ${r.kind}" data-i="${i}"><span class="sn" aria-hidden="true">${r.n || BADGE[r.kind] || "?"}</span><div><div class="sl">${r.lab}</div>${r.math ? `<div class="mm">${r.math}</div>` : ""}${r.svg ? `<figure class="xg" style="color:#1f2937;--card:#fff">${r.svg}</figure>` : ""}${r.fig ? `<figure class="xg"><img src="${r.fig.src}" alt="${plain(r.fig.cap).replace(/"/g, "&quot;")}"></figure>` : ""}${r.note ? `<div class="nt">${r.note}</div>` : ""}</div></li>`;
+}
+let XPR = [];
+function explainer(q, ans, t) {
+  const R = xpLines(q, ans, t); XPR = R;
+  return `<div class="xp" id="xp" data-n="${R.length}"><div class="xph"><b>Let's go through it together</b>
+    <span class="xpc"><button class="btn ghost sm" id="xphear">Hear it</button><button class="btn ghost sm" id="xpre">Replay</button><button class="btn ghost sm" id="xpall">Show all</button></span></div>
+    <ol class="xpl">${R.map(row).join("")}</ol><div class="xpbar"><span id="xpprog"></span></div></div>`;
+}
+// stop any explainer audio (called whenever the question, topic or view changes)
+function quiet() { try { TTS && TTS.stop(); } catch (e) {} if (XP) XP.stop(); XP = null; }
+// Plays like a short video: the cards appear one at a time, top to bottom, at reading pace (or in step with the voice).
+function startXP() {
+  const box = $("xp"); if (!box) return;
+  const items = [...box.querySelectorAll(".xpl .xr")], n = items.length, hear = $("xphear"), prog = $("xpprog");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = 0, i = -1;
+  const reveal = (k, now) => { for (let j = 0; j <= Math.min(k, n - 1); j++) items[j].classList.add("on"); i = Math.max(i, Math.min(k, n - 1));
+    items.forEach((li, j) => li.classList.toggle("now", now && j === k)); if (prog) prog.style.width = ((i + 1) / n * 100) + "%"; };
+  const play = () => { clearTimeout(timer); items.forEach(li => li.classList.remove("on", "now")); i = -1;
+    if (reduced) return reveal(n - 1);
+    const step = () => { reveal(i + 1, true); if (i < n - 1) timer = setTimeout(step, Math.min(7000, Math.max(2000, items[i].textContent.length * 38)));
+      else timer = setTimeout(() => items.forEach(li => li.classList.remove("now")), 2500); };
+    step(); };
+  const voiceOff = () => { if (hear) { delete hear.dataset.on; hear.textContent = "Hear it"; } };
+  const stop = () => { clearTimeout(timer); reveal(n - 1); items.forEach(li => li.classList.remove("now")); voiceOff(); };
+  XP = { show(k) { clearTimeout(timer); reveal(k, true); items[k] && items[k].scrollIntoView({block: "nearest", behavior: "smooth"}); }, stop };
+  play();
+  $("xpre").onclick = () => { try { TTS && TTS.stop(); } catch (e) {} voiceOff(); play(); };
+  $("xpall").onclick = () => { try { TTS && TTS.stop(); } catch (e) {} stop(); };
+  if (!TTS) { hear.hidden = true; return; }
+  hear.onclick = () => {
+    if (hear.dataset.on) { try { TTS.stop(); } catch (e) {} stop(); return; }
+    try { TTS.stop(); } catch (e) {}
+    hear.dataset.on = "1"; hear.textContent = "Stop"; play();
+    const R = XPR;
+    TTS.speak(items.map((li, k) => ({text: speakify(R[k] && R[k].say || li.textContent), id: String(k), language: "en"}))).then(stop, stop);
+  };
+}
+function pick(k) { const q = questions()[S.i], exam = S.topic === 0 && S.exam && !S.graded; if (S.answers[S.i] !== undefined && !exam) return; S.answers[S.i] = k; S.draft = null;
+  if (exam) { if (!S.end) S.end = Date.now() + CFG.minutes * 60000; } else { file(q, isRight(q, k)); chips(); }
+  renderTest(); save(); const nb = $("next"); if (nb) nb.focus({preventScroll: true}); }
+function next() { S.draft = null; if (S.i + 1 >= questions().length && S.topic === 0 && S.exam && !S.graded) { const left = questions().filter((q, k) => S.answers[k] === undefined).length; const b = $("next"); if (left && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Hand in with ${left} unanswered`; return; } return finishExam(); }
+  S.i++; renderTest(); save(); window.scrollTo({top: $("main").offsetTop - 10, behavior: "smooth"}); }
+function deck() {
+  if (!S.deck) {
+    if (S.topic <= 0) { const all = []; DATA.forEach(t => t.cards.forEach((c, k) => all.push([t.n, k]))); S.deck = shuffle(all, 11); }
+    else S.deck = topicBy(S.topic).cards.map((c, k) => [S.topic, k]);
+  }
+  return S.deck;
+}
+function renderCards() {
+  const d = deck(), n = d.length; if (S.cardI >= n) S.cardI = 0;
+  const [tn, k] = d[S.cardI], t = topicBy(tn), c = t.cards[k];
+  $("title").textContent = S.topic > 0 ? `Topic ${t.n} flashcards: ${t.title}` : "All flashcards, shuffled";
+  $("sub").textContent = `Card ${S.cardI + 1} of ${n} · tap the card or press Space to flip`;
+  const keyOf = (a, b) => a + "-" + b;
+  const known = d.filter(([a, b]) => S.known[keyOf(a, b)]).length;
+  $("score").textContent = `${known} of ${n} marked known`;
+  $("prog").style.width = ((S.cardI + 1) / n * 100) + "%";
+  $("stage").innerHTML = `<div class="fc"><div class="card ${S.flipped ? "flip" : ""}" id="card" role="button" tabindex="0" aria-label="Flashcard. ${S.flipped ? "Showing answer" : "Showing prompt"}">
+    <div class="face front"><div class="tag">Topic ${t.n} · ${t.short}</div><div class="txt">${c[0]}</div><div class="hint">Tap to see the answer</div></div>
+    <div class="face back"><div class="tag" style="color:var(--cob)">${c[0]}</div><div class="txt">${c[1]}</div></div></div></div>
+    <div class="row"><button class="btn ghost" id="prev">← Previous</button><button class="btn ghost" id="flip">Flip</button><button class="btn ghost" id="nextc">Next →</button>
+    <button class="btn" id="know">${S.known[keyOf(tn, k)] ? "Known ✓ (undo)" : "I know this"}</button><button class="btn ghost" id="shuf">Shuffle</button><button class="btn ghost" id="learn">Only cards I don't know</button></div>
+    <div class="tally"><span>Known: <b>${known}</b></span><span>Still learning: <b>${n - known}</b></span></div>`;
+  const flip = () => { S.flipped = !S.flipped; $("card").classList.toggle("flip", S.flipped); save(); };
+  $("card").onclick = flip; $("flip").onclick = flip;
+  $("prev").onclick = () => { S.cardI = (S.cardI - 1 + n) % n; S.flipped = false; renderCards(); save(); };
+  $("nextc").onclick = () => { S.cardI = (S.cardI + 1) % n; S.flipped = false; renderCards(); save(); };
+  $("know").onclick = () => { const kk = keyOf(tn, k); S.known[kk] = !S.known[kk]; if (S.known[kk]) { S.cardI = (S.cardI + 1) % n; S.flipped = false; } renderCards(); save(); };
+  $("shuf").onclick = () => { S.deck = shuffle(d, Date.now() % 997 + 1); S.cardI = 0; S.flipped = false; renderCards(); save(); };
+  $("learn").onclick = () => { const rest = d.filter(([a, b]) => !S.known[keyOf(a, b)]); if (rest.length) { S.deck = rest; S.cardI = 0; S.flipped = false; renderCards(); save(); } };
+}
+function render() {
+  quiet();
+  chips();
+  $("m-test").setAttribute("aria-pressed", S.mode === "test"); $("m-cards").setAttribute("aria-pressed", S.mode === "cards");
+  if (S.mode === "test") renderTest(); else renderCards();
+}
+function save() { try { window.claude?.hot?.snapshot(() => S); } catch (e) {} try { localStorage.setItem(CFG.store, JSON.stringify({known: S.known, done: S.done, tries: S.tries, box: S.box})); } catch (e) {} }
+$("chips").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) setTopic(+b.dataset.t); });
+$("m-test").onclick = () => { S.mode = "test"; render(); save(); };
+$("m-cards").onclick = () => { S.mode = "cards"; S.flipped = false; render(); save(); };
+document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input,textarea")) return;
+  if (S.mode === "test") {
+    const qs = questions(), q = qs[S.i], c = e.key.toLowerCase(), idx = e.key.length !== 1 ? -1 : q && q.type === "tf" && "tf".includes(c) ? "tf".indexOf(c) : "1234567".includes(c) ? "1234567".indexOf(c) : "abcdefg".indexOf(c);
+    if (q && q.type !== "num" && idx >= 0 && idx < q.o.length && (S.answers[S.i] === undefined || (S.exam && !S.graded))) choose(idx);
+    else if (e.key === "Enter" && $("next")) { e.preventDefault(); next(); }
+  } else {
+    if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); $("flip")?.click(); }
+    else if (e.key === "ArrowRight") $("nextc")?.click();
+    else if (e.key === "ArrowLeft") $("prev")?.click();
+  }
+});
+function start(d) {
+  if (d && d.mode) Object.assign(S, d);
+  else { try { const p = JSON.parse(localStorage.getItem(CFG.store) || "{}"); S.known = p.known || {}; S.done = p.done || {}; S.tries = p.tries || {}; S.box = p.box || {}; } catch (e) {} fromHash(); }
+  render();
+}
+// links from the hub: #full (the practice exam), #topic-3, #cards
+function fromHash() { const h = location.hash, m = /^#topic-(\d+)$/.exec(h); if (h === "#full") { S.mode = "test"; S.topic = 0; } else if (h === "#cards") S.mode = "cards"; else if (m && topicBy(+m[1])) { S.mode = "test"; S.topic = +m[1]; } else return false; return true; }
+addEventListener("hashchange", () => { if (fromHash()) { reset(); render(); } });
+window.__study = {S, q: () => questions()[S.i], go: setTopic};   // for the page test
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

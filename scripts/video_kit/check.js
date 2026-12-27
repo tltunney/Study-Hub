@@ -1,0 +1,22 @@
+const fs=require('fs');
+global.document={};
+let src=fs.readFileSync(require('path').join(__dirname,'engine.js'),'utf8')+'\n'+fs.readFileSync(process.argv[2],'utf8')+'\n;module.exports={ANIM,S};';
+const m={exports:{}};new Function('module','require',src)(m,require);
+const {ANIM,S}=m.exports;const acts=['wave','point','sew','jump','shake','bow','slump','puff'];
+let errs=0;const E=(...a)=>{errs++;console.log(...a)};
+S.forEach((sc,i)=>{const n=sc.lines.length;
+ sc.cards.forEach(c=>{if(c.at>=n)E(i,'card at',c.at,'>= lines',n)});
+ (sc.art.match(/data-at="(\d+)"/g)||[]).forEach(x=>{const k=+x.match(/\d+/)[0];if(k>=n)E(i,'art data-at',k,n)});
+ const a=sc.anim;if(!a){E(i,'no anim');return}
+ if(!ANIM.BG[a.bg])E(i,'bg',a.bg);
+ let last=-1;
+ a.beats.forEach(([k,b])=>{if(k>=n)E(i,'beat at',k,'>=',n);if(k<=last)E(i,'beat order',k);last=k;
+  if(b.bg&&!ANIM.BG[b.bg])E(i,'bg',b.bg);
+  Object.keys(b.mv||{}).concat(Object.keys(b.say||{}),Object.keys(b.emo||{}),Object.keys(b.act||{}),Object.keys(a.cast||{})).forEach(id=>{if(!ANIM.C[id])E(i,'char',id)});
+  Object.values(b.emo||{}).forEach(e=>{if(!ANIM.E[e])E(i,'emo',e)});
+  Object.values(b.act||{}).forEach(e=>{if(!acts.includes(e))E(i,'act',e)});
+  (b.fx||[]).forEach(p=>{if(typeof p==='string'){if(p!=='*clear'&&!p.startsWith('-'))E(i,'fx str',p);return}if(!ANIM.P[p[0]])E(i,'prop',p[0])});
+  Object.values(b.say||{}).forEach(t=>{if(t.length>60)E(i,'long bubble',t)});
+ });
+});
+console.log('scenes',S.length,'errors',errs);
