@@ -106,7 +106,7 @@ function setInk(lines,t,instant){ // keep what's already on the board; write wha
 function drawScreen(i){
  var g=screenCtx,W=1600,H=1045;g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
  if(i<0){var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#16305c');gr.addColorStop(1,'#0c1a35');g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='#dfe8fb'; // the lesson's title, or the heading of the graph on the board
-  var hd=i===-1?(sc&&sc.title)||'':((ink.filter(function(l){return l.k==='#'})[0]||{}).t||'');
+  var hd=i===-1?(sc&&sc.title)||'':i<-2?'':((ink.filter(function(l){return l.k==='#'})[0]||{}).t||'');
   if(hd){var ws=String(hd).split(' '),ls=[''],fs=i===-1?118:132,mw=i===-1?W-260:W*.56,top=i===-1?H/2:310;g.font='700 '+fs+'px system-ui,sans-serif';ws.forEach(function(w){var l=ls.length-1,n=ls[l]?ls[l]+' '+w:w;if(g.measureText(n).width>mw&&ls[l])ls.push(w);else ls[l]=n});g.textAlign='left';ls.forEach(function(l,j){g.fillText(l,130,top-(ls.length-1)*fs*.62+j*fs*1.24+fs*.35)});g.fillStyle='#f5b921';g.fillRect(130,top-(ls.length-1)*fs*.62-fs*1.15,190,14)}
   screenTex.needsUpdate=true;return}
  var im=figs[i];if(im&&im.complete&&im.naturalWidth){var r=Math.min((W-60)/im.naturalWidth,(H-60)/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;
@@ -252,7 +252,7 @@ function apply(k,instant){
  if(key!==lastBoard||gk!==lastGraph){
   if(gk!==lastGraph){lastGraph=gk;graph=st.space?null:st.graph;graphT=instant?-99:t+(key!==lastBoard?.9:.1);if(graph&&!instant)writeAt=t+1.2}
   lastBoard=key;setInk(st.board,t,instant);boardLive=true;drawBoard(t)}
- var si=st.graph&&!st.space?-2:st.screen;if(si!==lastScreen||si===-2){lastScreen=si;drawScreen(si)}
+ var si=st.graph&&!st.space?(st.cam==='prof'?-3:-2):st.screen;if(si!==lastScreen||si===-2){lastScreen=si;drawScreen(si)}
  boardMesh.visible=!(st.plot&&st.space);glowMesh.visible=boardMesh.visible; // one thing to look at: the 3D graph replaces the board
  var bk=JSON.stringify(st.bars);if(bk!==lastBars){lastBars=bk;setBars(st.bars,instant)}
  var pk=JSON.stringify(st.plot);if(pk!==lastPlot){lastPlot=pk;setPlot(st.plot,instant)}

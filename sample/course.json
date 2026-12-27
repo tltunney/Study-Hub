@@ -3281,7 +3281,7 @@
       "card": "trap",
       "b": [
        "# Watch for",
-       "! 6 times is 500% more"
+       "! 6 times is not 600% more"
       ]
      }
     ],
@@ -3290,7 +3290,7 @@
      "Second, never divide the total percent by the years. You'd get seventeen percent a year here, almost three times too high.",
      {
       "ba": [
-       "! total % ÷ years"
+       "! don't use total % ÷ years"
       ]
      }
     ],
