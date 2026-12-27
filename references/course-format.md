@@ -2,7 +2,7 @@
 
 One file per exam. Paths (figures, downloads) are relative to the file. Fields marked * are required.
 Text fields may hold simple inline HTML (`<b>`, `<i>`, `<sub>`, `<sup>`); the videos strip it.
-A finished sample lesson: `starter/course.json`.
+A finished 4-topic example: `sample/course.json`. One short lesson to copy: `starter/course.json`.
 
 ```jsonc
 {
@@ -20,7 +20,8 @@ A finished sample lesson: `starter/course.json`.
   "source_note": "Questions are practice items written from your lectures and practice keys.",
   "links": {"study": "", "video": "", "sheets": "", "infographics": "", "doc": "", "hub": ""},   // fill as artifacts get made
   "voices": {"N": ["af_heart", 0.96, "en-us"]},             // optional: the recorded backup voices (see video-scripts.md)
-  "void": true,                                             // optional: false keeps the videos in the classroom
+  "void": false,                                            // optional: true works every example in the open star space
+  "practice_exam": { /* every question on the practice exam: see below */ },
   "downloads": [{"label": "Annotated practice exam", "kind": "PDF · 13 pages", "file": "files/x.pdf",
                  "name": "Final Practice Annotated.pdf", "blurb": "…"},
                 {"label": "Review slides", "kind": "PowerPoint", "url": "/_blob/…", "name": "Review.pptx", "blurb": "…"}],
@@ -58,8 +59,8 @@ A finished sample lesson: `starter/course.json`.
 
 ## Quiz questions: 5 versions each
 
-Every retry of a topic's test shows the next version, with the choices reshuffled. So a retry tests the method,
-not memory. Three forms (details and the expression rules are in `scripts/questions.py`):
+Every retry of a topic's test shows the next version, with the choices reshuffled, and rotates the type: the same slot
+may be multiple choice, then true or false, then type the number. So a retry tests the method, not memory. Three forms (details and the expression rules are in `scripts/questions.py`):
 
 **Number questions: `gen`.** You write formulas; the builder computes every version's answer and wrong choices,
 and refuses the build if a check fails or two choices come out the same.
@@ -105,8 +106,47 @@ and refuses the build if a check fails or two choices come out the same.
 ]}
 ```
 
-**Two-part questions**: give the second part `"after": k` (the 0-based index of the earlier question in the same topic). It always comes later in the test, also in the mixed mock, and shows the earlier question in a "From question k" box.
+**Types.** Leave `type` out for multiple choice. Any version (or a `gen` form) can set it:
+
+| `type` | write | notes |
+|---|---|---|
+| `mc` | `o`, `a` (index) | number questions made by `gen` also turn into `num` and `tf` by rotation |
+| `tf` | `a`: true or false | `why` must say what's true |
+| `num` | `ans`, `unit` (`"{} birds"`), `near`: `[[25, "why that's wrong"]]` | typed by the student; small rounding is accepted |
+| `multi` | `o`, `a`: `[0, 2]` | choose every right answer |
+| `order` | `o` in the right order | tap them in order |
+
+`"types": false` on a question stops it from rotating.
+
+**Graphs.** `graph` draws one above the question, `graph_why` draws one in the explanation, and `og` (a list as long as `o`)
+makes every choice a graph. Inside `gen`, any text or number can use the parameters.
+
+```json
+{"graph": {"x": [0, 6, "years"], "y": [0, "n", "birds left"], "curves": [{"f": "n*(1 - d/100)**x", "label": "{d}% lost a year"}],
+           "points": [{"x": 3, "y": "n*(1 - d/100)**3", "label": "year 3"}]}}
+{"graph": {"bars": [["needed", 10], ["2026", 55, "about 55"]], "y": "% of tips with fruit"}}
+```
+
+A curve is a formula `f` in `x` (with optional `from`, `to`) or a list of `pts`. `areas` and `vlines` work too. Points must lie on a
+curve; `verify.py` checks.
+
+**Two-part questions**: give the second part `"after": k` (the 0-based index of the earlier question in the same topic). It always comes later in the test, also in the full practice exam, and shows the earlier question in a "From question k" box.
 
 **Single question**: `{"q", "o", "a", "why"}`. Allowed, but it repeats on every retry (the validator warns).
 
 `a` is the index of the right choice in `o` (0-based). The page shuffles choices itself; don't pre-shuffle.
+
+## The practice exam
+
+Every question on the real practice exam, in its order. Questions use the same forms as `quiz`; each needs a `topic`.
+
+```json
+{"practice_exam": {"name": "Full practice final", "count": 20, "minutes": 30, "questions": [
+  {"topic": 1, "src": "Q1", "v": [{"q": "…", "o": ["…"], "a": 2, "why": "…"}, {"q": "the same idea, new case", "…": "…"}]},
+  {"topic": 2, "src": "Q2", "gen": [{"…": "…"}]}
+]}}
+```
+
+- `count` is the number of questions on the real exam. The check fails when any are missing, so none get dropped quietly.
+- Version 1 follows the exam's own question; versions 2 and 3 are for retakes.
+- Without `practice_exam`, the page builds a mixed test from the topics instead, and the check says so.

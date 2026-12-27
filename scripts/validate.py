@@ -3,16 +3,17 @@ Errors stop the build; warnings are things to fix if you can."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import load, strip, fig_path
-from questions import expand
+from questions import expand, rotate
+from graphs import resolve
 
-SAY_MAX = {'N': 18, 'A': 20, 'B': 20}
+SAY_MAX = {'N': 18, 'A': 20, 'B': 20, 'C': 20}
 BOARD_LINES, BOARD_CHARS, BOARD_HARD = 7, 31, 36  # rough; qa_video.js measures the real pixels
-OPTS = {'b', 'ba', 'say', 'emo', 'act', 'rb', 'card', 'cam', 'bars', 'big', 'plot', 'show', 'space', 'think'}
-CAMS = {'wide', 'board', 'screen', 'props', 'plot', 'space', 'prof', 'maya', 'leo'}
+OPTS = {'b', 'ba', 'say', 'emo', 'act', 'rb', 'card', 'cam', 'bars', 'big', 'plot', 'show', 'space', 'think', 'graph', 'bars_y', 'hand'}
+CAMS = {'wide', 'class', 'board', 'graph', 'screen', 'props', 'plot', 'space', 'over', 'prof', 'maya', 'leo', 'sam'}
 import json as _json
 MODELS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'video_kit', 'assets', 'manifest.json')))
 EMO = {'idea', '?', '!', 'sparkle', 'sweat'}
-ACT = {'wave', 'point', 'pointR', 'nod', 'no', 'think', 'shrug', 'jump', 'shake', 'bow', 'slump', 'puff'}
+ACT = {'wave', 'nod', 'no', 'think', 'shrug', 'jump', 'shake', 'bow', 'slump', 'puff'}
 RB = {'big', 'rules', 'ex', 'trap'}
 UNSPEAKABLE = re.compile(r'[−×÷→←≤≥ε½²³%$*/=<>|^~_#@&\\{}\[\]]')
 
@@ -35,6 +36,11 @@ def teach(P, v, W):
     if share < .12: W(f'{P} teaching: the students say {share:.0%} of the words; let them guess, get one wrong and sum up')
     if len(re.findall(r"\b(you|your|you're|you'll|we|we're|let's|our)\b", said, re.I)) < 8: W(f'{P} teaching: talk to the viewer ("you", "let\'s", "your turn")')
     sents = [x for x in re.split(r'(?<=[.!?])\s+', said) if x]
+    asks = [r for r in rows if r[0] != 'N' and r[1].rstrip().endswith('?')]
+    if len(asks) < 3: W(f'{P} teaching: students ask {len(asks)} question(s); have them ask at least 3 that real students ask ("why does that work?", "what if …?", "how do I know which rule to use?")')
+    if not any(r[2].get('hand') for r in rows): W(f'{P} teaching: nobody raises a hand; add "hand": true to the lines where a student asks')
+    draws = sum(1 for r in rows if r[2].get('graph') or r[2].get('plot') or r[2].get('bars'))
+    if draws < 2: W(f'{P} teaching: {draws} graph(s) drawn; show at least 2 (line graph, bars or a 3D plot) where a picture makes the point faster than words')
     long_ = [x for x in sents if len(x.split()) > 26]
     if long_: W(f'{P} teaching: {len(long_)} sentence(s) over 26 words; split them, e.g. "{long_[0][:60]}…"')
     for k, r in enumerate(rows):
@@ -74,9 +80,12 @@ def main(path):
             if len(vers) < 5: few += 1
             if q.get('after') is not None and not (isinstance(q['after'], int) and 0 <= q['after'] < i):
                 E(f'{P} quiz {i+1}: "after" must be the index of an EARLIER question in this topic (0-based), got {q.get("after")}')
-            numeric = any(re.fullmatch(r'\s*[−\-]?\$?\d[\d,]*(\.\d+)?%?\s*', strip(o)) for v in vers for o in v['o'])
-            if numeric and any(not v.get('formula') for v in vers) and 'gen' not in q:
-                W(f'{P} quiz {i+1}: a number question without "formula" and "where" (shown under the question)')
+            isnum = lambda v: v.get('type') == 'num' or v.get('type', 'mc') == 'mc' and isinstance(v['a'], int) and all(re.fullmatch(r'\s*[−\-]?\$?\d[\d,]*(\.\d+)?%?\s*', strip(o)) for o in v['o'])
+            if 'gen' not in q and any(isnum(v) and not v.get('formula') for v in vers): W(f'{P} quiz {i+1}: a number question without "formula" and "where" (shown under the question)')
+        kinds = [rotate(expand(q)[0], i) for i, q in enumerate(t.get('quiz', [])) if expand(q)[0]]
+        thin = [a + 1 for a in range(5) if len({v[a % len(v)].get('type', 'mc') for v in kinds}) < min(3, len(kinds))]
+        if thin: W(f'{P}: attempt {", ".join(map(str, thin))} has fewer than 3 types of question (add "type": "order", "multi" or "num" to a version)')
+        if not any(v.get('graph') or v.get('og') for q in kinds for v in q): W(f'{P}: no question uses a graph (add "graph" to one: see scripts/graphs.py)')
         if few: W(f'{P}: {few} of {len(t.get("quiz", []))} questions have fewer than 5 versions, so a retry repeats them')
         if len(t.get('quiz', [])) < 4: W(f'{P}: only {len(t.get("quiz", []))} quiz questions (aim for 5)')
         for i, cd in enumerate(t.get('cards', [])):
@@ -95,7 +104,7 @@ def main(path):
             if not (isinstance(line, list) and len(line) in (2, 3)): E(f'{L}: must be [speaker, text] or [speaker, text, opts]'); continue
             spk, text = line[0], line[1]
             o = line[2] if len(line) == 3 else {}
-            if spk not in SAY_MAX: E(f'{L}: speaker must be N, A or B'); continue
+            if spk not in SAY_MAX: E(f'{L}: speaker must be N, A, B or C'); continue
             words += len(text.split())
             bad = set(o) - OPTS
             if bad: E(f'{L}: unknown options {sorted(bad)}')
@@ -107,6 +116,10 @@ def main(path):
                 bs = o['bars']
                 if not (isinstance(bs, list) and 1 <= len(bs) <= 5 and all(isinstance(x, list) and len(x) in (2, 3) and isinstance(x[1], (int, float)) for x in bs)):
                     E(f'{L}: bars must be 1–5 items of [label, number] or [label, number, "shown text"]')
+            if o.get('graph'):
+                try: resolve(o['graph'], {})
+                except Exception as ex: E(f'{L}: graph: {ex}')
+            if o.get('hand') and o['hand'] is not True and not all(x in ('A', 'B', 'C', 'd1', 'd2', 'd3') for x in o['hand']): E(f'{L}: hand must be true or a list of students (A, B, C, d1, d2, d3)')
             if o.get('plot'):
                 pl = o['plot']
                 if not (isinstance(pl.get('x'), list) and isinstance(pl.get('y'), list)): E(f'{L}: plot needs x and y as [min, max, label]')
@@ -119,7 +132,7 @@ def main(path):
                     elif not cv.get('pts'): E(f'{L}: a plot curve needs f (a formula in x) or pts')
             for it in (o.get('show') or []):
                 if it.get('m') not in MODELS: E(f'{L}: unknown model "{it.get("m")}" (models: {", ".join(sorted(MODELS))})')
-            if o.get('big') and len(o['big']) > 18: E(f'{L}: big "{o["big"]}" is over 18 characters')
+            if o.get('big') and len(o['big']) > 44: E(f'{L}: big "{o["big"]}" is over 44 characters')
             if o.get('rb'):
                 if o['rb'] not in RB: E(f'{L}: rb must be one of {sorted(RB)}')
                 seen_rb.add(o['rb'])
@@ -144,6 +157,17 @@ def main(path):
             for need in ('rules', 'ex', 'trap'):
                 if need not in seen_rb: W(f'{P}: video never sets rb="{need}" (the ribbon and card timing use it)')
             if 'answer' not in seen_card: W(f'{P}: no video line has card="answer"; the answer card appears with the last line')
+    pe = c['practice_exam']; qs = pe['questions']
+    if not qs: W('no practice_exam.questions: the combined test will only repeat the topic questions. Put every question on the practice exam there')
+    elif pe.get('count') and pe['count'] != len(qs): E(f'practice_exam: the exam has {pe["count"]} questions but {len(qs)} are entered; the combined test must hold every one')
+    elif not pe.get('count'): W('practice_exam.count is missing: set it to the number of questions on the real practice exam, so none can be left out')
+    for i, q in enumerate(qs):
+        vers, probs, _ = expand(q, f'practice exam question {i + 1}')
+        for pr in probs:
+            if 'versions (5 wanted' not in pr: E(pr)
+        if q.get('topic') not in ns: E(f'practice exam question {i + 1}: "topic" must be one of the topic numbers')
+    for t in T:
+        if qs and not any(q.get('topic') == t.get('n') for q in qs): W(f'topic {t.get("n")}: no practice-exam question belongs to it')
     for w in warn: print('warning:', w)
     for e in err: print('ERROR:', e)
     mins = words / 155

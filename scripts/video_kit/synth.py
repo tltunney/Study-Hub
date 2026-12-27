@@ -1,5 +1,5 @@
 """Render podcast audio.  python3 -I synth.py LINES.json AUDIO_DIR CUES_OUT.json [--offset N]
-LINES.json = [[["N"|"A"|"B", text, seconds to think?], ...], ...] (one list per scene).
+LINES.json = [[["N"|"A"|"B"|"C", text, seconds to think?], ...], ...] (one list per scene).
 Writes AUDIO_DIR/s{offset+i}.mp3 and CUES_OUT.json ([[start,end] per line] per scene).
 Natural pacing: per-sentence synthesis, trimmed silences, loudness matching, varied gaps,
 quick back-channel replies, slight speed jitter."""
@@ -12,9 +12,9 @@ if '--offset' in sys.argv: args.remove(str(off))
 lines_f,out,cues_f=args[:3]
 M=os.environ.get('TTS_DIR',os.path.expanduser('~/tts'))
 k=Kokoro(f'{M}/kokoro-v1.0.onnx',f'{M}/voices-v1.0.bin')
-# Voices: N = the professor, A = Maya, B = Leo. Defaults are Kokoro's best-rated voices; a course can pick any
+# Voices: N = the professor, A = Maya, B = Leo, C = Sam. Defaults are Kokoro's best-rated voices; a course can pick any
 # voice in voices-v1.0.bin (list them: python3 -I voices.py) via course.json "voices": {"N": ["af_heart", 0.96, "en-us"]}.
-V={'N':('af_heart',0.96,'en-us'),'A':('af_bella',1.02,'en-us'),'B':('am_michael',0.99,'en-us')}
+V={'N':('af_heart',0.96,'en-us'),'A':('af_bella',1.02,'en-us'),'B':('am_michael',0.99,'en-us'),'C':('am_puck',1.0,'en-us')}
 try: V.update({k:tuple(v) for k,v in json.loads(os.environ.get('VOICES') or '{}').items()})
 except Exception as e: print('ignoring VOICES:',e)
 # Finishing: a small room, gentle compression, a faint room tone and loudness matching, so it sounds recorded.

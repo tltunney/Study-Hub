@@ -6,11 +6,11 @@ description: Turn a course zip (slides, notes, syllabus, practice exams and keys
 # Study Hub
 
 One data file per exam (`course.json`) drives every output; one command builds and checks all of it.
-You write the content; the scripts build, cross-check and test it. `starter/course.json` is one finished sample
-lesson that shows every feature: read it before writing, then start the new course from an empty topic list.
+You write the content; the scripts build, cross-check and test it. `sample/course.json` is a finished
+4-topic hub (an endangered parrot) that shows every feature: read it before writing. `starter/` is one short lesson to copy.
 Write the course in its own folder outside this kit, so the kit stays generic.
 
-**What gets built:** practice tests + flashcards page · topic videos (3D classroom → void space) · topic
+**What gets built:** full practice exam, topic tests + flashcards page · topic videos (a 3D class with a teacher and students) · topic
 sheets (the infographics: one page per topic, read-more on every section) · PDFs (topic sheets, flashcards,
 clean test, annotated test) · the study hub that links and downloads everything. Optional extras on request:
 explained practice-exam doc, annotated practice-exam PDF, PowerPoint (`references/extras.md`).
@@ -35,7 +35,8 @@ the lectures in scope. The keys are the best evidence of what matters.
 Format and examples: `references/course-format.md`. Each topic needs:
 
 - teaching content: `big`, `rules`, `formulas`, `example` (setup, steps, answer, answer_card), `traps`, `on_the_exam`
-- `quiz`: 5 questions, **each with 5 versions** (a retry always brings new numbers or the flipped question):
+- `quiz`: 5 questions, **each with 5 versions** (a retry always brings new numbers or the flipped question). Mix the
+  types (`mc`, `tf`, `num`, `multi`, `order`) and put a `graph` on at least one; the page rotates types by itself too:
   - number questions → `gen` formula templates, with a forward and a reverse form (`"flip": true`); give
     `formula` (the blank equation shown under the question), `where` (what every symbol means), `steps`
     (`[math, what this line does]`, one part of the equation per line, for the wrong-answer explainer) and
@@ -43,8 +44,12 @@ Format and examples: `references/course-format.md`. Each topic needs:
   - concept questions → `v`: 5 different scenarios, at least 2 flipped to the opposite side, with `wrong_why`
 - `cards`: 6 flashcards · `figures`: 1–2 SVG graphs drawn with Python (white background, labels in place)
 - `video`: a 4–6 minute script. Read `references/teaching-guide.md` first (how to get the point across), then
-  `references/video-scripts.md` (the format): puzzle → terms → rule → your turn → worked example in the void space
-  with a 3D `plot` → traps → the viewer explains it. Fix every `teaching:` warning that `check` prints.
+  `references/video-scripts.md` (the format): puzzle → terms → rule → your turn → worked example → traps → the viewer
+  explains it. Students raise a hand (`"hand": true`) and ask what real students ask; graphs carry the explanation. Fix every `teaching:` warning that `check` prints.
+
+Then `practice_exam`: **every question on the real practice exam**, in order, each tagged with its topic (and its number in
+`src`), with 2 or 3 versions so a retake isn't a memory test. Set `count` to how many the exam has; the check fails if any
+are missing. No practice exam in the files? Write one at the real exam's length and say so in `source_note`.
 
 Check as you go; `check` is fast:
 

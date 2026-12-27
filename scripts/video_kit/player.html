@@ -60,7 +60,7 @@ svg text{font-family:var(--body)}
 
 .caption{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-height:92px;display:flex;flex-direction:column;gap:4px}
 .who{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.who.A{color:var(--maya)} .who.B{color:var(--sea)}
+.who.A{color:var(--maya)} .who.B{color:var(--sea)} .who.C{color:var(--brick)}
 .line{font-size:clamp(16px,2.4vw,19px);margin:0;max-width:70ch}
 .bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .3s}
@@ -163,7 +163,7 @@ button.play{background:var(--brass);color:var(--ink-on-accent);border-color:var(
     <div class="theatreWrap"><div class="theatre" id="theatre"></div>
       <div class="turn" id="turn" role="status" hidden><span>Your turn</span><b id="turnN"></b><button id="turnGo">Keep going</button></div></div>
     <div class="caption" id="caption" aria-live="off">
-      <span class="who N" id="who">Prof</span>
+      <span class="who N" id="who">Teacher</span>
       <p class="line" id="line"></p>
     </div>
     <div class="bar" id="bar" role="slider" aria-label="Seek within scene" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="prog"></i></div>
@@ -187,12 +187,13 @@ button.play{background:var(--brass);color:var(--ink-on-accent);border-color:var(
   <details class="voices" id="voices" data-mode="recorded" hidden>
     <summary>Voices</summary>
     <div class="row"><label for="mode">Read by</label><select id="mode"><option value="live">Claude voices (most natural)</option><option value="recorded">Recorded voices</option></select></div>
-    <div class="row cast"><span>Professor</span><select data-r="N" aria-label="Professor's voice"></select><button data-hear="N">Hear it</button></div>
+    <div class="row cast"><span>Teacher</span><select data-r="N" aria-label="Teacher's voice"></select><button data-hear="N">Hear it</button></div>
     <div class="row cast"><span>Maya</span><select data-r="A" aria-label="Maya's voice"></select><button data-hear="A">Hear it</button></div>
     <div class="row cast"><span>Leo</span><select data-r="B" aria-label="Leo's voice"></select><button data-hear="B">Hear it</button></div>
+    <div class="row cast"><span>Sam</span><select data-r="C" aria-label="Sam's voice"></select><button data-hear="C">Hear it</button></div>
     <p class="note" id="vnote"></p>
   </details>
-  <p class="note" id="foot">One lesson per topic, taught by a professor and two students (AI voices). When a lesson says it's your turn, try it before you go on: that's the part that makes it stick. Space plays or pauses; arrow keys change topic.</p>
+  <p class="note" id="foot">One lesson per topic, taught in a classroom where students ask the questions you might have (AI voices). When a lesson says it's your turn, try it before you go on: that's the part that makes it stick. Space plays or pauses; arrow keys change topic.</p>
 </div>
 
 <script>
@@ -204,11 +205,11 @@ var AUDIO='@@AUDIODIR@@/';
 var $=function(i){return document.getElementById(i)};
 var stage=$('stage'),art=$('art'),cards=$('cards'),chip=$('chip'),title=$('title'),who=$('who'),lineEl=$('line'),prog=$('prog'),bar=$('bar'),
     playBtn=$('play'),speed=$('speed'),nav=$('scenes'),timeEl=$('time');
-var WHO={N:'Prof',A:'Maya',B:'Leo'};ANIM.mount($('theatre'));
+var WHO={N:'Teacher',A:'Maya',B:'Leo',C:'Sam'};ANIM.mount($('theatre'));
 var au=new Audio();if(ANIM.bindAudio)ANIM.bindAudio(au);au.preload='auto';
 var si=0,li=-1,playing=false,raf=0,SILENT=@@SILENT@@,
     tts=null,live=false,token=0,L={k:0,at:0,ms:0,on:false,paused:false,ratio:{}},hold=null,
-    cast={N:'rounded',A:'airy',B:'buttery'},store={get:function(k){try{return localStorage.getItem('sh-'+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem('sh-'+k,v)}catch(e){}}};
+    cast={N:'rounded',A:'airy',B:'buttery',C:'glassy'},store={get:function(k){try{return localStorage.getItem('sh-'+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem('sh-'+k,v)}catch(e){}}};
 if(ANIM.bindSpeech)ANIM.bindSpeech(function(){ // how far through the current line the voice is, for lip-sync
   if(!playing||hold)return {playing:false,text:'',p:0};var k=Math.max(0,li),c=CUES[si][k];
   if(live)return {playing:L.on,text:sayOf(si,k),p:liveMs()/estMs(si,k)};
@@ -309,10 +310,10 @@ function setMode(m){var was=playing,at=li>0?CUES[si][li][0]:0;if(was)pause();tok
   if(!tts)return;
   try{tts.onLine(function(x){if(!live||!playing||x.id==null)return;var k=+x.id;if(L.on&&li>=0&&k!==li){var sp=S[si].lines[li][0],r=liveMs()/estMs(si,li);if(r>.4&&r<2.5)L.ratio[sp]=(L.ratio[sp]||1)*(1+(r-1)*.5)}L.heard&&L.heard();L.ms=0;L.at=performance.now();L.on=true;setLine(k)})}catch(e){}
   try{tts.onPosition(function(x){if(live&&L.on){L.ms=x.ms;L.at=performance.now()}})}catch(e){}
-  try{var v=JSON.parse(store.get('cast')||'null');if(v)cast=v}catch(e){}
+  try{var v=JSON.parse(store.get('cast')||'null');if(v)Object.keys(cast).forEach(function(k){if(v[k])cast[k]=v[k]})}catch(e){}
   Array.prototype.forEach.call(document.querySelectorAll('[data-r]'),function(s){[['buttery','Buttery'],['airy','Airy'],['glassy','Glassy'],['rounded','Rounded']].forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];s.appendChild(e)});
     s.value=cast[s.dataset.r];s.onchange=function(){cast[s.dataset.r]=s.value;store.set('cast',JSON.stringify(cast));if(live&&playing)startScene(si,CUES[si][Math.max(0,li)][0])}});
-  var SAMPLE={N:"Let's take this one step at a time. What do we already know?",A:"Wait, so where does that number come from?",B:"Oh, I see it now. It's the start that moved."};
+  var SAMPLE={N:"Let's take this one step at a time. What do we already know?",A:"Wait, so where does that number come from?",B:"Oh, I see it now. It's the start that moved.",C:"How would I know to do that on a test?"};
   Array.prototype.forEach.call(document.querySelectorAll('[data-hear]'),function(b){b.onclick=function(){if(playing)pause();token++;L.paused=false;L.on=false;var r=b.dataset.hear;tts.speak(SAMPLE[r],{voice:cast[r],language:'en'}).catch(function(e){if(e&&e.code!=='viewer_stopped')$('vnote').textContent='That voice could not play just now. Try again in a moment.'})}});
   $('mode').onchange=function(){store.set('mode',$('mode').value);setMode($('mode').value)};
   $('voices').hidden=false;if(!playing)setMode(store.get('mode')||'live')})();

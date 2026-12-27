@@ -376,20 +376,15 @@
        ]
       },
       {
-       "q": "Score one goes from 50 to 60. Score two goes from 80 to 92. Which had the <b>smaller</b> percent increase?",
+       "q": "The bars show one price before and after. What is the percent change?",
        "o": [
-        "The first",
-        "The second",
-        "They are the same",
-        "There is not enough information"
+        "50%",
+        "33.33%",
+        "30%",
+        "150%"
        ],
-       "a": 1,
-       "why": "First: 10 ÷ 50 = 20%. Second: 12 ÷ 80 = 15%.",
-       "wrong_why": {
-        "0": "Work out move ÷ start for each one, then compare.",
-        "2": "Check the starting values: they change the percent.",
-        "3": "You have an old and a new value for each, which is all you need."
-       },
+       "a": 0,
+       "why": "The move is 90 − 60 = 30. Compared with the start: 30 ÷ 60 = 0.5, which is 50%.",
        "flip": true,
        "formula": "% change = (new − old) ÷ old × 100",
        "where": [
@@ -401,7 +396,27 @@
          "new",
          "the value you end with"
         ]
-       ]
+       ],
+       "graph": {
+        "bars": [
+         [
+          "before",
+          60,
+          "$60"
+         ],
+         [
+          "after",
+          90,
+          "$90"
+         ]
+        ],
+        "y": "price ($)"
+       },
+       "wrong_why": {
+        "1": "That divides by the new price.",
+        "2": "That is the move in dollars, not a percent.",
+        "3": "That is the new price as a share of the old one. Take away the 100% you started with."
+       }
       },
       {
        "q": "A phone drops from $400 to $300. A case drops from $20 to $10. Which had the <b>smaller</b> percent drop?",
@@ -517,21 +532,6 @@
        ]
       },
       {
-       "q": "A pass rate rises from 50% to 60%. In <b>percentage points</b>, it rose by:",
-       "o": [
-        "20",
-        "60",
-        "10",
-        "12"
-       ],
-       "a": 2,
-       "why": "60 − 50 = 10 points.",
-       "wrong_why": {
-        "0": "20 is the percent change. Points are plain subtraction.",
-        "1": "60 is the new rate.",
-        "3": "Points only need subtraction."
-       },
-       "flip": true,
        "formula": "points = new − old  ·  percent = (new − old) ÷ old × 100",
        "where": [
         [
@@ -541,6 +541,18 @@
         [
          "percent",
          "the move compared with the old rate"
+        ]
+       ],
+       "type": "num",
+       "flip": true,
+       "q": "A pass rate rises from 50% to 60%. In <b>percentage points</b>, how much did it rise?",
+       "ans": 10,
+       "unit": "{} points",
+       "why": "60 − 50 = 10 points.",
+       "near": [
+        [
+         20,
+         "20 is the percent change. Points are plain subtraction."
         ]
        ]
       },
@@ -602,37 +614,45 @@
      ]
     },
     {
-     "gen": [
+     "v": [
       {
-       "q": "Two raises in a row: {r}% and then {s}%. What is the total percent increase?",
-       "params": [
-        {
-         "r": 10,
-         "s": 10
-        },
-        {
-         "r": 20,
-         "s": 50
-        },
-        {
-         "r": 5,
-         "s": 20
-        }
+       "type": "order",
+       "q": "Put the steps for a percent change in order.",
+       "o": [
+        "Subtract old from new",
+        "Divide by the old value",
+        "Multiply by 100"
        ],
-       "calc": {
-        "u": "1 + r/100",
-        "w": "1 + s/100",
-        "m": "(1 + r/100)*(1 + s/100)",
-        "pc": "((1 + r/100)*(1 + s/100) - 1)*100"
-       },
-       "answer": "((1 + r/100)*(1 + s/100) - 1)*100",
-       "wrong": [
-        "r + s",
-        "r*s/100",
-        "(1 + r/100)*(1 + s/100)*100"
+       "why": "Find the move, compare it with the start, then read it as a percent."
+      },
+      {
+       "type": "multi",
+       "q": "Which of these are true?",
+       "o": [
+        "Up 10% twice is up 21%",
+        "Up 10% twice is up 20%",
+        "A percent change can be negative",
+        "The new value goes on the bottom"
        ],
-       "opt": "{}%",
-       "why": "Multiply: {u} × {w} = {m}. Then {m} − 1 is the increase: {ans}.",
+       "a": [
+        0,
+        2
+       ],
+       "flip": true,
+       "why": "1.1 × 1.1 = 1.21, and a drop gives a negative percent. The old value goes on the bottom."
+      },
+      {
+       "type": "tf",
+       "q": "Up 25%, then down 25%, brings you back to where you started.",
+       "a": false,
+       "flip": true,
+       "why": "The second 25% is taken from a bigger number, so you end lower."
+      },
+      {
+       "type": "num",
+       "q": "Two raises in a row: 10% and then 20%. What is the total percent increase?",
+       "ans": 32,
+       "unit": "{}%",
        "formula": "total = (1 + r) × (1 + s) − 1",
        "where": [
         [
@@ -640,81 +660,31 @@
          "each percent written as a decimal"
         ]
        ],
-       "steps": [
+       "why": "1.1 × 1.2 = 1.32, so the total increase is 32%.",
+       "near": [
         [
-         "{u} × {w} = {m}",
-         "changes in a row multiply"
-        ],
-        [
-         "({m} − 1) × 100 = {pc}",
-         "take away the start and read it as a percent"
+         30,
+         "That adds them. The second raise is also paid on the first raise."
         ]
-       ],
-       "wrong_why": [
-        "That adds them. The second raise is also paid on the first raise.",
-        "That is only the extra bit from the second raise on top of the first.",
-        "That is the new total as a percent of the start. Subtract the 100% you began with."
-       ],
-       "check": [
-        "r > 0"
        ]
       },
       {
-       "flip": true,
-       "q": "A value rises {t}% in total over two steps. The first step was {r}%. How big was the second step?",
-       "params": [
-        {
-         "t": 32,
-         "r": 10
-        },
-        {
-         "t": 50,
-         "r": 25
-        }
+       "q": "Prices rise 50%, then fall 50%. What is left of the start?",
+       "o": [
+        "75%",
+        "100%",
+        "50%",
+        "125%"
        ],
-       "calc": {
-        "a1": "1 + t/100",
-        "u": "1 + r/100",
-        "m": "(1 + t/100)/(1 + r/100)",
-        "pc": "((1 + t/100)/(1 + r/100) - 1)*100"
-       },
-       "answer": "((1 + t/100)/(1 + r/100) - 1)*100",
-       "wrong": [
-        "t - r",
-        "t + r",
-        "t/r"
-       ],
-       "opt": "{}%",
-       "why": "Divide the multipliers: {a1} ÷ {u} = {m}, so the second step was {ans}.",
-       "formula": "(1 + r) × (1 + s) = 1 + total",
+       "a": 0,
+       "formula": "end = start × (1 + r) × (1 − r)",
        "where": [
         [
          "r",
-         "the first step as a decimal"
-        ],
-        [
-         "s",
-         "the second step as a decimal"
+         "the percent written as a decimal"
         ]
        ],
-       "steps": [
-        [
-         "{a1} ÷ {u} = {m}",
-         "undo the first step by dividing"
-        ],
-        [
-         "({m} − 1) × 100 = {pc}",
-         "read it as a percent"
-        ]
-       ],
-       "wrong_why": [
-        "Steps in a row multiply, so you can’t just subtract.",
-        "The total already includes the first step.",
-        "That divides the percents. Divide the multipliers instead."
-       ],
-       "check": [
-        "t > r"
-       ]
+       "why": "1.5 × 0.5 = 0.75, so 75% of the start is left."
       }
      ]
     }
@@ -799,7 +769,10 @@
     ],
     [
      "A",
-     "Compared with the start. So it's not just how big the move was?"
+     "Compared with the start. So it's not just how big the move was?",
+     {
+      "hand": true
+     }
     ],
     [
      "N",
@@ -816,7 +789,8 @@
         200,
         "$200"
        ]
-      ]
+      ],
+      "bars_y": "weekly pay ($)"
      }
     ],
     [
@@ -867,7 +841,10 @@
     ],
     [
      "A",
-     "What if the new number is smaller?"
+     "What if the new number is smaller?",
+     {
+      "hand": true
+     }
     ],
     [
      "N",
@@ -999,11 +976,37 @@
     ],
     [
      "A",
-     "It's always below eighty. And the gap keeps growing."
+     "It's always below eighty. Why does the gap keep growing?",
+     {
+      "hand": true
+     }
     ],
     [
      "N",
-     "That's because the drop is always taken from a bigger number than the rise was."
+     "That's because the drop is always taken from a bigger number than the rise was. Here it is side by side.",
+     {
+      "b": [
+       "# $80 jacket"
+      ],
+      "bars": [
+       [
+        "Start",
+        80,
+        "$80"
+       ],
+       [
+        "Up 25%",
+        100,
+        "$100"
+       ],
+       [
+        "Down 25%",
+        75,
+        "$75"
+       ]
+      ],
+      "bars_y": "price ($)"
+     }
     ],
     [
      "N",
@@ -1075,5 +1078,265 @@
     ]
    ]
   }
- ]
+ ],
+ "practice_exam": {
+  "name": "Full practice exam",
+  "count": 5,
+  "minutes": 10,
+  "questions": [
+   {
+    "topic": 1,
+    "src": "Q1",
+    "gen": [
+     {
+      "q": "A bill goes from ${a} to ${b}. What is the percent change?",
+      "params": [
+       {
+        "a": 60,
+        "b": 75
+       },
+       {
+        "a": 200,
+        "b": 150
+       }
+      ],
+      "calc": {
+       "d": "b - a",
+       "r": "(b - a)/a",
+       "pc": "(b - a)/a*100"
+      },
+      "answer": "(b - a)/a*100",
+      "wrong": [
+       "(b - a)/b*100",
+       "b - a",
+       "-(b - a)/a*100"
+      ],
+      "opt": "{}%",
+      "why": "The move is {b} − {a} = {d}. Compared with the start: {d} ÷ {a} = {r}, which is {ans}.",
+      "formula": "% change = (new − old) ÷ old × 100",
+      "where": [
+       [
+        "old",
+        "the value you start with"
+       ],
+       [
+        "new",
+        "the value you end with"
+       ]
+      ],
+      "steps": [
+       [
+        "{b} − {a} = {d}",
+        "the move: new minus old"
+       ],
+       [
+        "{d} ÷ {a} = {r}",
+        "compare it with the start"
+       ],
+       [
+        "{r} × 100 = {pc}",
+        "read it as a percent"
+       ]
+      ],
+      "wrong_why": [
+       "That divides by the new value. Percent change compares with the start, so the old value goes on the bottom.",
+       "That is the move in dollars, not a percent. Divide it by the old value.",
+       "The size is right but the direction is backwards: use new minus old."
+      ],
+      "check": [
+       "a != b"
+      ]
+     }
+    ]
+   },
+   {
+    "topic": 1,
+    "src": "Q2",
+    "gen": [
+     {
+      "q": "A ${a} item goes up {r}%, then down {r}%. What does it cost now?",
+      "params": [
+       {
+        "a": 300,
+        "r": 10
+       },
+       {
+        "a": 80,
+        "r": 50
+       }
+      ],
+      "calc": {
+       "u": "1 + r/100",
+       "w": "1 - r/100",
+       "m": "a*(1 + r/100)"
+      },
+      "answer": "a*(1 + r/100)*(1 - r/100)",
+      "wrong": [
+       "a",
+       "a*(1 + r/100)*(1 + r/100)",
+       "a*(1 - r/100)"
+      ],
+      "opt": "${}",
+      "why": "Up: {a} × {u} = {m}. Then down: {m} × {w} = {ans}.",
+      "formula": "end = start × (1 + r) × (1 − r)",
+      "where": [
+       [
+        "r",
+        "the percent written as a decimal"
+       ]
+      ],
+      "steps": [
+       [
+        "{a} × {u} = {m}",
+        "up {r}% from the start"
+       ],
+       [
+        "{m} × {w} = {ans}",
+        "down {r}% of the new, bigger price"
+       ]
+      ],
+      "wrong_why": [
+       "The two percents do not cancel: the second is taken from a bigger number.",
+       "That goes up twice. The second change is a drop.",
+       "That skips the first change."
+      ],
+      "check": [
+       "r < 100"
+      ]
+     }
+    ]
+   },
+   {
+    "topic": 1,
+    "src": "Q3",
+    "v": [
+     {
+      "q": "Which number goes on the bottom of a percent change?",
+      "o": [
+       "The old value",
+       "The new value",
+       "The bigger value",
+       "The smaller value"
+      ],
+      "a": 0,
+      "why": "You compare the move with where it started."
+     },
+     {
+      "type": "tf",
+      "q": "The bigger number always goes on the bottom of a percent change.",
+      "a": false,
+      "why": "The old value goes on the bottom, bigger or smaller."
+     }
+    ]
+   },
+   {
+    "topic": 1,
+    "src": "Q4",
+    "v": [
+     {
+      "type": "num",
+      "q": "From the bars: what is the percent change?",
+      "ans": 25,
+      "unit": "{}%",
+      "formula": "% change = (new − old) ÷ old × 100",
+      "where": [
+       [
+        "old",
+        "the value you start with"
+       ],
+       [
+        "new",
+        "the value you end with"
+       ]
+      ],
+      "why": "(100 − 80) ÷ 80 = 0.25, which is 25%.",
+      "graph": {
+       "bars": [
+        [
+         "old",
+         80
+        ],
+        [
+         "new",
+         100
+        ]
+       ],
+       "y": "students"
+      },
+      "near": [
+       [
+        20,
+        "That divides by the new value, or gives the move. Divide by the old value."
+       ]
+      ]
+     },
+     {
+      "type": "num",
+      "q": "From the bars: what is the percent change?",
+      "ans": 60,
+      "unit": "{}%",
+      "formula": "% change = (new − old) ÷ old × 100",
+      "where": [
+       [
+        "old",
+        "the value you start with"
+       ],
+       [
+        "new",
+        "the value you end with"
+       ]
+      ],
+      "why": "(80 − 50) ÷ 50 = 0.6, which is 60%.",
+      "graph": {
+       "bars": [
+        [
+         "old",
+         50
+        ],
+        [
+         "new",
+         80
+        ]
+       ],
+       "y": "students"
+      },
+      "near": [
+       [
+        30,
+        "That is the move. Divide it by the old value."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "topic": 1,
+    "src": "Q5",
+    "v": [
+     {
+      "q": "A rate goes from 10% to 12%. In percentage points, it rose by:",
+      "o": [
+       "2",
+       "20",
+       "12",
+       "1.2"
+      ],
+      "a": 0,
+      "why": "Points are plain subtraction: 12 − 10 = 2."
+     },
+     {
+      "q": "A rate goes from 10% to 12%. In percent, it rose by:",
+      "o": [
+       "20%",
+       "2%",
+       "12%",
+       "1.2%"
+      ],
+      "a": 0,
+      "why": "2 ÷ 10 = 0.2, which is 20%."
+     }
+    ]
+   }
+  ]
+ }
 }

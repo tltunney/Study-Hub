@@ -23,7 +23,7 @@ body{background:var(--around);font:15px/1.5 system-ui,-apple-system,"Segoe UI",R
 .bar select{background:#ffffff;color:#14161c;max-width:min(60vw,360px);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .bar button:focus-visible,.bar select:focus-visible,.sheet [data-more]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .stage{position:fixed;inset:0 0 68px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.holder{transform-origin:center center}
+.holder{transform-origin:center center;flex:none}
 .sheet{width:816px;height:1056px;background:#fff;color:var(--ink);box-shadow:0 6px 28px rgba(0,0,0,.35);position:relative;overflow:hidden;display:none}
 .sheet.on{display:block}
 .in{padding:34px 40px 30px;transform-origin:top left}
@@ -35,7 +35,7 @@ body{background:var(--around);font:15px/1.5 system-ui,-apple-system,"Segoe UI",R
 .cols{display:grid;grid-template-columns:1.05fr 1fr;gap:14px}
 .box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;position:relative}
 .box h2{margin:0 0 6px;font-size:13px;color:var(--blue);display:flex;justify-content:space-between;align-items:center}
-.box h2 .more{font-size:11.5px;color:var(--mut);font-weight:600}
+.box h2{gap:10px}.box h2 .more{flex:none;white-space:nowrap;font-size:11.5px;color:var(--mut);font-weight:600}
 .box[data-more]{cursor:pointer}.box[data-more]:hover{border-color:var(--blue);background:#f8faff}
 .box ul,.box ol{margin:0;padding-left:18px}.box li{margin:2px 0}
 .fig img{width:100%;height:auto;display:block}.fig p{margin:4px 0 0;font-size:12px;color:var(--mut)}
@@ -48,6 +48,15 @@ body{background:var(--around);font:15px/1.5 system-ui,-apple-system,"Segoe UI",R
 .dbox h3{margin:0 0 8px;font-size:20px}.dbox .x{float:right;min-height:40px;border:0;background:#eef2ff;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer}
 .dbox li{margin:4px 0}.dbox .card{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}.dbox .card b{display:block}
 .dbox a{color:var(--blue);font-weight:700}
+@media screen and (max-width:700px){   /* a phone: one readable column that scrolls, not a shrunken page */
+  .stage{display:block;overflow-y:auto;inset:0 0 64px 0;background:#fff}
+  .holder{transform:none!important}
+  .sheet{width:100%;height:auto;box-shadow:none;overflow:visible}
+  .in{transform:none!important;width:100%!important;padding:18px 16px 24px}
+  .cols{grid-template-columns:1fr;gap:0}.hd h1{font-size:25px}.hd .n{font-size:42px}
+  .box h2{font-size:15px}.box{font-size:16px}.fig p{font-size:14px}
+  .bar{flex-wrap:nowrap;gap:8px;padding:9px 10px;background:var(--around)}.bar .w{display:none}.bar select{flex:1;min-width:0;max-width:none}.bar .next{padding:0 18px;white-space:nowrap}
+}
 @media print{
   @page{size:letter;margin:0}
   html,body{height:auto;overflow:visible;background:#fff}
@@ -60,9 +69,9 @@ body{background:var(--around);font:15px/1.5 system-ui,-apple-system,"Segoe UI",R
 </style>
 <div class="stage" id="stage"><div class="holder" id="holder"></div></div>
 <nav class="bar" aria-label="Infographic pages">
-  <button class="nav" id="prev">← Previous</button>
+  <button class="nav" id="prev" aria-label="Previous infographic">←<span class="w"> Previous</span></button>
   <select id="pick" aria-label="Choose a topic"></select>
-  <button class="next" id="next">Next infographic →</button>
+  <button class="next" id="next" aria-label="Next infographic">Next<span class="w"> infographic</span> →</button>
 </nav>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"><div class="dbox" id="dbox"></div></div>
 <script>
@@ -99,7 +108,7 @@ window.__fitAll = fitAll;
 let cur = 0;
 function scale() { const st = $("stage"), k = Math.min(st.clientWidth / 840, st.clientHeight / 1080); $("holder").style.transform = `scale(${k})`; }
 function show(i) { cur = (i + DATA.length) % DATA.length; document.querySelectorAll(".sheet").forEach((s, k) => s.classList.toggle("on", k === cur));
-  $("pick").value = cur; const h = "#topic-" + DATA[cur].n; if (location.hash !== h) try { history.replaceState(null, "", h); } catch (e) {}
+  $("stage").scrollTop = 0; $("pick").value = cur; const h = "#topic-" + DATA[cur].n; if (location.hash !== h) try { history.replaceState(null, "", h); } catch (e) {}
   try { window.claude?.hot?.snapshot(() => ({cur})); } catch (e) {} }
 $("prev").onclick = () => show(cur - 1); $("next").onclick = () => show(cur + 1); $("pick").onchange = e => show(+e.target.value);
 addEventListener("keydown", e => { if ($("drawer").classList.contains("on")) { if (e.key === "Escape") close(); return; }

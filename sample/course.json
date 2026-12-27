@@ -1,0 +1,5269 @@
+{
+ "course": {
+  "code": "Kākāpō 101",
+  "name": "Saving an endangered species",
+  "term": "Sample"
+ },
+ "exam": {
+  "name": "Final",
+  "title": "Kākāpō 101 final",
+  "cumulative": true,
+  "facts": [
+   "20 questions",
+   "30 minutes",
+   "4 topics",
+   "Formulas are given"
+  ],
+  "tip": "Read the graph's labels before you read the question."
+ },
+ "practice_exam": {
+  "name": "Full practice final",
+  "count": 20,
+  "minutes": 30,
+  "questions": [
+   {
+    "v": [
+     {
+      "q": "The kākāpō's green feathers and habit of freezing protected it best from:",
+      "o": [
+       "A bird of prey hunting by sight",
+       "A cat hunting by smell",
+       "A rat raiding nests at night",
+       "A stoat following a trail"
+      ],
+      "a": 0,
+      "why": "Both features fool eyes, not noses."
+     },
+     {
+      "q": "Which change made freezing a dangerous habit?",
+      "o": [
+       "A colder climate",
+       "Taller trees",
+       "The arrival of hunters that use smell",
+       "Fewer eagles"
+      ],
+      "a": 2,
+      "why": "Staying still doesn't hide a smell."
+     }
+    ],
+    "topic": 1,
+    "src": "Q1"
+   },
+   {
+    "v": [
+     {
+      "q": "Which is the best definition of an introduced species?",
+      "o": [
+       "One that people brought to a new place",
+       "One that evolved there",
+       "One that is endangered",
+       "One that lives on islands"
+      ],
+      "a": 0,
+      "why": "Introduced means people moved it there, on purpose or by accident."
+     },
+     {
+      "q": "Which of these was introduced to New Zealand?",
+      "o": [
+       "Kākāpō",
+       "Rimu trees",
+       "Haast's eagle",
+       "Stoats"
+      ],
+      "a": 3,
+      "why": "People brought stoats. The others are native."
+     }
+    ],
+    "topic": 1,
+    "src": "Q2"
+   },
+   {
+    "gen": [
+     {
+      "q": "A made-up island has {n} birds. Predators take {d}% of them each year. How many are left after 2 years?",
+      "params": [
+       {
+        "n": 1000,
+        "d": 10
+       },
+       {
+        "n": 600,
+        "d": 50
+       },
+       {
+        "n": 300,
+        "d": 20
+       }
+      ],
+      "calc": {
+       "k": "1 - d/100",
+       "y1": "n*(1 - d/100)"
+      },
+      "answer": "n*(1 - d/100)**2",
+      "wrong": [
+       "n*(1 - 2*d/100)",
+       "n*(1 - d/100)",
+       "2*n*d/100"
+      ],
+      "opt": "{} birds",
+      "why": "Year 1: {n} × {k} = {y1}. Year 2: {y1} × {k} = {ans}.",
+      "formula": "birds left = start × (1 − loss)<sup>years</sup>",
+      "where": [
+       [
+        "loss",
+        "the yearly loss as a decimal"
+       ],
+       [
+        "years",
+        "how many years go by"
+       ]
+      ],
+      "steps": [
+       [
+        "1 − {d} ÷ 100 = {k}",
+        "the share that survives each year"
+       ],
+       [
+        "{n} × {k} = {y1}",
+        "left after year 1"
+       ],
+       [
+        "{y1} × {k} = {ans}",
+        "year 2 starts from what's left"
+       ]
+      ],
+      "wrong_why": [
+       "That takes both years' losses from the starting number. The second loss comes out of the birds that are left.",
+       "That is only one year.",
+       "That counts birds lost, and it adds the two losses."
+      ],
+      "check": [
+       "d < 100"
+      ],
+      "graph_why": {
+       "x": [
+        0,
+        6,
+        "years"
+       ],
+       "y": [
+        0,
+        "n",
+        "birds left"
+       ],
+       "curves": [
+        {
+         "f": "n*(1 - d/100)**x",
+         "label": "{d}% lost a year"
+        }
+       ],
+       "points": [
+        {
+         "x": 2,
+         "y": "n*(1 - d/100)**2",
+         "label": "year 2"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": 1,
+    "src": "Q3"
+   },
+   {
+    "v": [
+     {
+      "type": "tf",
+      "q": "A kākāpō that learns to avoid cats gives that ability to its chicks through its genes.",
+      "a": false,
+      "why": "Learned behavior isn't written in genes."
+     },
+     {
+      "type": "tf",
+      "q": "Populations, not single birds, evolve.",
+      "a": true,
+      "why": "Evolution is a change in a group over generations."
+     }
+    ],
+    "topic": 1,
+    "src": "Q4"
+   },
+   {
+    "gen": [
+     {
+      "type": "mc",
+      "q": "The graph shows a made-up island. About how many birds are left after 3 years?",
+      "params": [
+       {
+        "n": 1000,
+        "d": 50
+       },
+       {
+        "n": 500,
+        "d": 40
+       }
+      ],
+      "answer": "n*(1 - d/100)**3",
+      "wrong": [
+       "n*(1 - d/100)",
+       "n*(1 - d/100)**6",
+       "n - n*(1 - d/100)**3"
+      ],
+      "dp": 0,
+      "opt": "About {}",
+      "graph": {
+       "x": [
+        0,
+        6,
+        "years"
+       ],
+       "y": [
+        0,
+        "n",
+        "birds left"
+       ],
+       "curves": [
+        {
+         "f": "n*(1 - d/100)**x",
+         "label": "{d}% lost a year"
+        }
+       ]
+      },
+      "graph_why": {
+       "x": [
+        0,
+        6,
+        "years"
+       ],
+       "y": [
+        0,
+        "n",
+        "birds left"
+       ],
+       "curves": [
+        {
+         "f": "n*(1 - d/100)**x",
+         "label": "{d}% lost a year"
+        }
+       ],
+       "points": [
+        {
+         "x": 3,
+         "y": "n*(1 - d/100)**3",
+         "label": "year 3"
+        }
+       ]
+      },
+      "why": "Go up from 3 on the bottom to the curve, then across to the side: {ans}.",
+      "steps": [
+       [
+        "find 3 on the bottom",
+        "the years"
+       ],
+       [
+        "go up to the curve",
+        "that's year 3"
+       ],
+       [
+        "go across: {ans}",
+        "read the birds on the side"
+       ]
+      ],
+      "formula": "birds left = start × (1 − loss)<sup>years</sup>",
+      "where": [
+       [
+        "loss",
+        "the yearly loss as a decimal"
+       ],
+       [
+        "years",
+        "how many years go by"
+       ]
+      ],
+      "wrong_why": [
+       "That's the reading at year 1.",
+       "That's the reading at year 6, the end of the graph.",
+       "That's how many are gone, not how many are left."
+      ]
+     }
+    ],
+    "topic": 1,
+    "src": "Q5"
+   },
+   {
+    "gen": [
+     {
+      "q": "A group grows from {a} birds to {b}. What is the percent change?",
+      "params": [
+       {
+        "a": 51,
+        "b": 86
+       },
+       {
+        "a": 129,
+        "b": 201
+       },
+       {
+        "a": 60,
+        "b": 150
+       }
+      ],
+      "calc": {
+       "c": "b - a",
+       "r": "(b - a)/a",
+       "pc": "(b - a)/a*100"
+      },
+      "answer": "(b - a)/a*100",
+      "wrong": [
+       "b/a*100",
+       "(b - a)/b*100",
+       "b - a"
+      ],
+      "opt": "{}%",
+      "why": "The change is {b} − {a} = {c}. Compared with the start: {c} ÷ {a} = {r}, which is {ans}.",
+      "formula": "% change = (new − old) ÷ old × 100",
+      "where": [
+       [
+        "old",
+        "the count you start with"
+       ],
+       [
+        "new",
+        "the count you end with"
+       ]
+      ],
+      "steps": [
+       [
+        "{b} − {a} = {c}",
+        "the change"
+       ],
+       [
+        "{c} ÷ {a} = {r}",
+        "compare it with the start"
+       ],
+       [
+        "{r} × 100 = {pc}",
+        "read it as a percent"
+       ]
+      ],
+      "wrong_why": [
+       "That's how big the new group is compared with the old one. Take away the 100% you started with.",
+       "That divides by the new count. Compare with where you started.",
+       "That's the change in birds, not a percent."
+      ],
+      "check": [
+       "b > a"
+      ],
+      "graph_why": {
+       "bars": [
+        [
+         "start",
+         "a"
+        ],
+        [
+         "end",
+         "b"
+        ]
+       ],
+       "y": "birds"
+      }
+     }
+    ],
+    "topic": 2,
+    "src": "Q6"
+   },
+   {
+    "v": [
+     {
+      "q": "A population is now 4 times as big as it was. The percent increase is:",
+      "o": [
+       "400%",
+       "40%",
+       "300%",
+       "4%"
+      ],
+      "a": 2,
+      "why": "4 times is the original 100% plus 300% more."
+     },
+     {
+      "q": "A population is now 10 times as big as it was. The percent increase is:",
+      "o": [
+       "1,000%",
+       "100%",
+       "90%",
+       "900%"
+      ],
+      "a": 3,
+      "why": "10 times is the original 100% plus 900% more."
+     }
+    ],
+    "topic": 2,
+    "src": "Q7"
+   },
+   {
+    "gen": [
+     {
+      "q": "A group of {n} birds grows {r}% a year. How many are there after 2 years?",
+      "params": [
+       {
+        "n": 300,
+        "r": 10
+       },
+       {
+        "n": 400,
+        "r": 25
+       },
+       {
+        "n": 80,
+        "r": 50
+       }
+      ],
+      "calc": {
+       "k": "1 + r/100",
+       "y1": "n*(1 + r/100)"
+      },
+      "answer": "n*(1 + r/100)**2",
+      "wrong": [
+       "n*(1 + 2*r/100)",
+       "n*(1 + r/100)",
+       "n*2*r/100"
+      ],
+      "dp": 1,
+      "opt": "{} birds",
+      "why": "Year 1: {n} × {k} = {y1}. Year 2: {y1} × {k} = {ans}.",
+      "formula": "birds = start × (1 + rate)<sup>years</sup>",
+      "where": [
+       [
+        "rate",
+        "yearly growth as a decimal"
+       ]
+      ],
+      "steps": [
+       [
+        "1 + {r} ÷ 100 = {k}",
+        "each year's multiplier"
+       ],
+       [
+        "{n} × {k} = {y1}",
+        "after year 1"
+       ],
+       [
+        "{y1} × {k} = {ans}",
+        "year 2 grows from the bigger group"
+       ]
+      ],
+      "wrong_why": [
+       "That adds the two percents. The second year also grows the birds added in the first.",
+       "That is only one year.",
+       "That's roughly how many were added, not the total."
+      ],
+      "graph_why": {
+       "x": [
+        0,
+        4,
+        "years"
+       ],
+       "y": [
+        0,
+        "n*(1 + r/100)**4",
+        "birds"
+       ],
+       "curves": [
+        {
+         "f": "n*(1 + r/100)**x",
+         "label": "{r}% a year"
+        }
+       ],
+       "points": [
+        {
+         "x": 2,
+         "y": "n*(1 + r/100)**2",
+         "label": "year 2"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": 2,
+    "src": "Q8"
+   },
+   {
+    "v": [
+     {
+      "q": "Which description fits this graph?",
+      "o": [
+       "Growth that slows near a limit",
+       "Growth that never slows",
+       "Steady loss",
+       "No change"
+      ],
+      "a": 0,
+      "why": "The curve climbs, bends, and flattens near 400 birds.",
+      "graph": {
+       "x": [
+        0,
+        60,
+        "years"
+       ],
+       "y": [
+        0,
+        500,
+        "birds"
+       ],
+       "curves": [
+        {
+         "f": "400/(1 + 7*0.88**x)"
+        }
+       ]
+      }
+     },
+     {
+      "q": "On this graph, about what is the carrying capacity?",
+      "o": [
+       "About 50 birds",
+       "About 150 birds",
+       "About 300 birds",
+       "About 500 birds"
+      ],
+      "a": 2,
+      "why": "The curve levels off near 300.",
+      "graph": {
+       "x": [
+        0,
+        60,
+        "years"
+       ],
+       "y": [
+        0,
+        500,
+        "birds"
+       ],
+       "curves": [
+        {
+         "f": "300/(1 + 6*0.86**x)"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": 2,
+    "src": "Q9"
+   },
+   {
+    "v": [
+     {
+      "type": "num",
+      "q": "From the graph: how many birds were added between 2022 and 2026?",
+      "ans": 73,
+      "unit": "{} birds",
+      "why": "325 − 252 = 73.",
+      "graph": {
+       "x": [
+        1995,
+        2027,
+        "year"
+       ],
+       "y": [
+        0,
+        350,
+        "known kākāpō"
+       ],
+       "curves": [
+        {
+         "pts": [
+          [
+           1995,
+           51
+          ],
+          [
+           2005,
+           86
+          ],
+          [
+           2011,
+           129
+          ],
+          [
+           2021,
+           201
+          ],
+          [
+           2022,
+           252
+          ],
+          [
+           2026,
+           325
+          ]
+         ],
+         "label": ""
+        }
+       ],
+       "points": [
+        {
+         "x": 2022,
+         "y": 252,
+         "label": "252"
+        },
+        {
+         "x": 2026,
+         "y": 325,
+         "label": "325",
+         "off": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "num",
+      "q": "From the graph: how many birds were added between 1995 and 2005?",
+      "ans": 35,
+      "unit": "{} birds",
+      "why": "86 − 51 = 35.",
+      "graph": {
+       "x": [
+        1995,
+        2027,
+        "year"
+       ],
+       "y": [
+        0,
+        350,
+        "known kākāpō"
+       ],
+       "curves": [
+        {
+         "pts": [
+          [
+           1995,
+           51
+          ],
+          [
+           2005,
+           86
+          ],
+          [
+           2011,
+           129
+          ],
+          [
+           2021,
+           201
+          ],
+          [
+           2022,
+           252
+          ],
+          [
+           2026,
+           325
+          ]
+         ],
+         "label": ""
+        }
+       ],
+       "points": [
+        {
+         "x": 1995,
+         "y": 51,
+         "label": "51"
+        },
+        {
+         "x": 2005,
+         "y": 86,
+         "label": "86"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": 2,
+    "src": "Q10"
+   },
+   {
+    "v": [
+     {
+      "q": "What triggers kākāpō to breed?",
+      "o": [
+       "The first full moon of the year",
+       "The arrival of cats",
+       "A heavy fruit crop on rimu trees",
+       "A cold winter"
+      ],
+      "a": 2,
+      "why": "Rimu masts every two to four years, and the birds follow it."
+     },
+     {
+      "q": "How often do kākāpō usually breed?",
+      "o": [
+       "Every month",
+       "Every two to four years",
+       "Twice a year",
+       "Once in a lifetime"
+      ],
+      "a": 1,
+      "why": "They follow the rimu's heavy fruit years."
+     }
+    ],
+    "topic": 3,
+    "src": "Q11"
+   },
+   {
+    "gen": [
+     {
+      "q": "Rangers check {t} rimu tips and find fruit on {f}. What percent carry fruit?",
+      "params": [
+       {
+        "t": 300,
+        "f": 45
+       },
+       {
+        "t": 500,
+        "f": 35
+       },
+       {
+        "t": 800,
+        "f": 440
+       }
+      ],
+      "calc": {
+       "r": "f/t",
+       "pc": "f/t*100"
+      },
+      "answer": "f/t*100",
+      "wrong": [
+       "t/f",
+       "f/(t + f)*100",
+       "f/10"
+      ],
+      "dp": 1,
+      "opt": "{}%",
+      "why": "{f} ÷ {t} = {r}, which is {ans}.",
+      "formula": "% with fruit = tips with fruit ÷ all tips × 100",
+      "where": [
+       [
+        "all tips",
+        "every tip you checked"
+       ]
+      ],
+      "steps": [
+       [
+        "{f} ÷ {t} = {r}",
+        "part over whole"
+       ],
+       [
+        "{r} × 100 = {pc}",
+        "read it as a percent"
+       ]
+      ],
+      "wrong_why": [
+       "That's upside down: put the part on top.",
+       "The tips with fruit are already counted in the total.",
+       "That divides by 10, not by the tips you checked."
+      ],
+      "graph_why": {
+       "bars": [
+        [
+         "needed",
+         10
+        ],
+        [
+         "this island",
+         "f/t*100"
+        ]
+       ],
+       "y": "% of tips with fruit"
+      }
+     }
+    ],
+    "topic": 3,
+    "src": "Q12"
+   },
+   {
+    "v": [
+     {
+      "type": "order",
+      "q": "Put a kākāpō breeding season in order.",
+      "o": [
+       "Rimu trees fruit heavily",
+       "Males boom",
+       "Females choose and lay eggs",
+       "Mothers feed the chicks"
+      ],
+      "why": "Fruit is the trigger, so it comes first."
+     },
+     {
+      "type": "order",
+      "q": "Put a ranger's forecast in order.",
+      "o": [
+       "Collect rimu branches",
+       "Count the tips with fruit",
+       "Work out the percent",
+       "Compare it with 10%"
+      ],
+      "why": "You need the count before the percent, and the percent before the decision."
+     }
+    ],
+    "topic": 3,
+    "src": "Q13"
+   },
+   {
+    "gen": [
+     {
+      "q": "An island has {f} females. {p}% nest, and each nest raises about {c} chick. About how many chicks?",
+      "params": [
+       {
+        "f": 100,
+        "p": 60,
+        "c": 1
+       },
+       {
+        "f": 90,
+        "p": 50,
+        "c": 1
+       }
+      ],
+      "calc": {
+       "s": "p/100",
+       "n": "f*p/100"
+      },
+      "answer": "f*p/100*c",
+      "wrong": [
+       "f*(1 - p/100)*c + 5",
+       "f*c",
+       "f*p/100*c*3"
+      ],
+      "opt": "{} chicks",
+      "why": "Nests: {f} × {s} = {n}. Chicks: {n} × {c} = {ans}.",
+      "formula": "chicks = females × share that nest × chicks per nest",
+      "where": [
+       [
+        "share",
+        "the percent as a decimal"
+       ]
+      ],
+      "steps": [
+       [
+        "{p} ÷ 100 = {s}",
+        "the share as a decimal"
+       ],
+       [
+        "{f} × {s} = {n}",
+        "nests"
+       ],
+       [
+        "{n} × {c} = {ans}",
+        "chicks"
+       ]
+      ],
+      "wrong_why": [
+       "That's close to the females that don't nest.",
+       "Not every female nests.",
+       "That counts 3 chicks per nest. A mother usually raises 1."
+      ]
+     }
+    ],
+    "topic": 3,
+    "src": "Q14"
+   },
+   {
+    "v": [
+     {
+      "q": "Based on the graph, why did rangers change how they fed mothers?",
+      "o": [
+       "Extra food gave too many male chicks",
+       "Extra food gave too many eggs",
+       "The mothers refused it",
+       "It cost too much"
+      ],
+      "a": 0,
+      "why": "67% of chicks were male with extra food, and females were already scarce.",
+      "graph": {
+       "bars": [
+        [
+         "extra food",
+         67,
+         "67"
+        ],
+        [
+         "no extra food",
+         29,
+         "29"
+        ]
+       ],
+       "y": "% of chicks that were male"
+      }
+     },
+     {
+      "q": "Based on the graph, which group had more daughters than sons?",
+      "o": [
+       "Mothers with extra food",
+       "Both groups",
+       "Neither group",
+       "Mothers with no extra food"
+      ],
+      "a": 3,
+      "why": "29% male means 71% female.",
+      "graph": {
+       "bars": [
+        [
+         "extra food",
+         67,
+         "67"
+        ],
+        [
+         "no extra food",
+         29,
+         "29"
+        ]
+       ],
+       "y": "% of chicks that were male"
+      }
+     }
+    ],
+    "topic": 3,
+    "src": "Q15"
+   },
+   {
+    "gen": [
+     {
+      "q": "A group has {m} breeding males and {f} breeding females. What is its effective size?",
+      "params": [
+       {
+        "m": 24,
+        "f": 8
+       },
+       {
+        "m": 18,
+        "f": 12
+       },
+       {
+        "m": 36,
+        "f": 4
+       }
+      ],
+      "calc": {
+       "top": "4*m*f",
+       "bot": "m + f"
+      },
+      "answer": "4*m*f/(m + f)",
+      "wrong": [
+       "m + f",
+       "2*f + 1",
+       "m*f/(m + f)"
+      ],
+      "dp": 1,
+      "opt": "{}",
+      "why": "4 × {m} × {f} = {top}. {top} ÷ {bot} = {ans}.",
+      "formula": "Ne = 4 × M × F ÷ (M + F)",
+      "where": [
+       [
+        "M",
+        "breeding males"
+       ],
+       [
+        "F",
+        "breeding females"
+       ]
+      ],
+      "steps": [
+       [
+        "4 × {m} × {f} = {top}",
+        "the top"
+       ],
+       [
+        "{m} + {f} = {bot}",
+        "the bottom"
+       ],
+       [
+        "{top} ÷ {bot} = {ans}",
+        "divide"
+       ]
+      ],
+      "wrong_why": [
+       "That's the head count. It only matches when the split is even.",
+       "That's only based on the females.",
+       "You left out the 4."
+      ],
+      "graph_why": {
+       "x": [
+        0,
+        "m + f",
+        "females"
+       ],
+       "y": [
+        0,
+        "(m + f)*1.1",
+        "effective size"
+       ],
+       "curves": [
+        {
+         "f": "4*x*(m + f - x)/(m + f)"
+        }
+       ],
+       "points": [
+        {
+         "x": "f",
+         "y": "4*f*m/(m + f)",
+         "label": "this group"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": 4,
+    "src": "Q16"
+   },
+   {
+    "v": [
+     {
+      "type": "multi",
+      "q": "Which statements about inbreeding are true?",
+      "o": [
+       "It creates brand-new bad genes",
+       "It pairs up broken copies that already exist",
+       "It only affects males",
+       "It is more likely in a small group"
+      ],
+      "a": [
+       1,
+       3
+      ],
+      "why": "It doesn't make new genes. It raises the chance that a chick gets two of the same broken copy."
+     },
+     {
+      "type": "tf",
+      "q": "Inbreeding is more likely in a small, isolated group.",
+      "a": true,
+      "why": "With few birds to choose from, more pairs are related."
+     }
+    ],
+    "topic": 4,
+    "src": "Q17"
+   },
+   {
+    "v": [
+     {
+      "q": "A crash leaves a few survivors, and the group later grows large again. Its genetic diversity will be:",
+      "o": [
+       "Lower than before the crash",
+       "The same as before",
+       "Higher than before",
+       "Zero"
+      ],
+      "a": 0,
+      "why": "Lost versions don't come back when numbers do."
+     },
+     {
+      "q": "Which event is a bottleneck?",
+      "o": [
+       "A slow rise in numbers",
+       "A year with extra fruit",
+       "Birds spreading to a new island in large numbers",
+       "A sharp drop from thousands of birds to a few dozen"
+      ],
+      "a": 3,
+      "why": "A bottleneck is a sharp squeeze to a small group."
+     }
+    ],
+    "topic": 4,
+    "src": "Q18"
+   },
+   {
+    "v": [
+     {
+      "type": "num",
+      "q": "Out of 300 eggs, how many would keep growing at the rate shown?",
+      "ans": 120,
+      "unit": "{} eggs",
+      "why": "40 out of 100 is 0.4. 300 × 0.4 = 120.",
+      "graph": {
+       "bars": [
+        [
+         "laid",
+         100
+        ],
+        [
+         "start growing",
+         60
+        ],
+        [
+         "keep growing",
+         40
+        ]
+       ],
+       "y": "eggs"
+      }
+     },
+     {
+      "type": "num",
+      "q": "Out of 50 eggs, how many would keep growing at the rate shown?",
+      "ans": 20,
+      "unit": "{} eggs",
+      "why": "40 out of 100 is 0.4. 50 × 0.4 = 20.",
+      "graph": {
+       "bars": [
+        [
+         "laid",
+         100
+        ],
+        [
+         "start growing",
+         60
+        ],
+        [
+         "keep growing",
+         40
+        ]
+       ],
+       "y": "eggs"
+      }
+     }
+    ],
+    "topic": 4,
+    "src": "Q19"
+   },
+   {
+    "gen": [
+     {
+      "flip": true,
+      "type": "mc",
+      "q": "The graph is for {T} birds. With only {f} females, about what is the effective size?",
+      "params": [
+       {
+        "T": 80,
+        "f": 8
+       },
+       {
+        "T": 200,
+        "f": 20
+       }
+      ],
+      "calc": {
+       "m": "T - f",
+       "top": "4*(T - f)*f"
+      },
+      "answer": "4*f*(T - f)/T",
+      "wrong": [
+       "T",
+       "f",
+       "T/2 + f"
+      ],
+      "dp": 0,
+      "opt": "About {}",
+      "graph": {
+       "x": [
+        0,
+        "T",
+        "females"
+       ],
+       "y": [
+        0,
+        "T*1.15",
+        "effective size"
+       ],
+       "curves": [
+        {
+         "f": "4*x*(T - x)/T"
+        }
+       ]
+      },
+      "graph_why": {
+       "x": [
+        0,
+        "T",
+        "females"
+       ],
+       "y": [
+        0,
+        "T*1.15",
+        "effective size"
+       ],
+       "curves": [
+        {
+         "f": "4*x*(T - x)/T"
+        }
+       ],
+       "points": [
+        {
+         "x": "f",
+         "y": "4*f*(T - f)/T",
+         "label": "{f} females"
+        }
+       ]
+      },
+      "why": "4 × {m} × {f} ÷ {T} = {ans}.",
+      "formula": "Ne = 4 × M × F ÷ (M + F)",
+      "where": [
+       [
+        "M",
+        "breeding males"
+       ],
+       [
+        "F",
+        "breeding females"
+       ]
+      ],
+      "steps": [
+       [
+        "{T} − {f} = {m}",
+        "males"
+       ],
+       [
+        "4 × {m} × {f} = {top}",
+        "the top of the formula"
+       ],
+       [
+        "{top} ÷ {T} = {ans}",
+        "divide by all the birds"
+       ]
+      ],
+      "wrong_why": [
+       "That's the head count. It only counts fully with an even split.",
+       "That's the females alone.",
+       "That's halfway up the curve plus a bit. Read it at {f}."
+      ]
+     }
+    ],
+    "topic": 4,
+    "src": "Q20"
+   }
+  ]
+ },
+ "parts": {
+  "1": "The story",
+  "2": "The science"
+ },
+ "speak": {
+  "kākāpō": "kah kah poh",
+  "Kākāpō": "Kah kah poh",
+  "rimu": "ree moo",
+  "Rimu": "Ree moo",
+  "Rakiura": "Rah kee oo rah",
+  "Haast's": "Hahst's"
+ },
+ "source_note": "A sample hub made for the Study-Hub kit. Counts and field facts come from New Zealand's Department of Conservation and published studies (listed in sample/SOURCES.md); examples marked “made-up” are invented for practice.",
+ "hub_intro": "A complete sample hub on the kākāpō, New Zealand's flightless night parrot. Watch a lesson, take its test, then try the full practice final.",
+ "links": {
+  "study": "",
+  "video": "",
+  "sheets": "",
+  "infographics": "",
+  "doc": "",
+  "hub": ""
+ },
+ "downloads": [],
+ "topics": [
+  {
+   "n": 1,
+   "part": 1,
+   "lecture": "Lesson 1",
+   "title": "Why the kākāpō nearly vanished",
+   "short": "The crash",
+   "nav": "The crash",
+   "big": "A trait only helps against the dangers it evolved with. Freezing hid the kākāpō from eagles that hunt by sight, but not from cats and stoats that hunt by smell.",
+   "rules": [
+    "A trait is a match, or a mismatch, with the dangers around it.",
+    "Ask which sense the hunter uses: sight, or smell.",
+    "Populations evolve over generations. One bird doesn't.",
+    "Yearly percents multiply. They don't add."
+   ],
+   "formulas": [
+    "birds left = start × (1 − loss)<sup>years</sup>"
+   ],
+   "example": {
+    "title": "200 birds, losing 30% a year",
+    "short_title": "200 birds, losing 30% a year",
+    "setup": "A made-up island has 200 birds. Cats take 30% each year. How many are left after 2 years?",
+    "steps": [
+     "Share that survives: 1 − 0.3 = 0.7.",
+     "Year 1: 200 × 0.7 = 140.",
+     "Year 2: 140 × 0.7 = 98."
+    ],
+    "answer": "98 birds. That's a loss of 51%, not 60%.",
+    "answer_card": "98 birds left: the second 30% comes out of 140, not 200."
+   },
+   "traps": [
+    "Calling the bird badly designed. It was matched to a different enemy.",
+    "Saying one bird evolved.",
+    "Adding yearly percents instead of multiplying."
+   ],
+   "on_the_exam": [
+    "Match a trait to a predator's sense.",
+    "Work out what's left after a yearly loss.",
+    "Put the decline in order."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig01.svg",
+     "caption": "A made-up island losing 30% a year: 98 birds after 2 years, fewer than 6 after 10."
+    },
+    {
+     "file": "figures/fig01b.svg",
+     "caption": "Each year's loss comes out of the birds that are left."
+    }
+   ],
+   "quiz": [
+    {
+     "gen": [
+      {
+       "q": "A made-up island has {n} birds. Predators take {d}% of them each year. How many are left after 2 years?",
+       "params": [
+        {
+         "n": 200,
+         "d": 30
+        },
+        {
+         "n": 500,
+         "d": 20
+        },
+        {
+         "n": 400,
+         "d": 50
+        }
+       ],
+       "calc": {
+        "k": "1 - d/100",
+        "y1": "n*(1 - d/100)"
+       },
+       "answer": "n*(1 - d/100)**2",
+       "wrong": [
+        "n*(1 - 2*d/100)",
+        "n*(1 - d/100)",
+        "2*n*d/100"
+       ],
+       "opt": "{} birds",
+       "why": "Year 1: {n} × {k} = {y1}. Year 2: {y1} × {k} = {ans}.",
+       "formula": "birds left = start × (1 − loss)<sup>years</sup>",
+       "where": [
+        [
+         "loss",
+         "the yearly loss as a decimal"
+        ],
+        [
+         "years",
+         "how many years go by"
+        ]
+       ],
+       "steps": [
+        [
+         "1 − {d} ÷ 100 = {k}",
+         "the share that survives each year"
+        ],
+        [
+         "{n} × {k} = {y1}",
+         "left after year 1"
+        ],
+        [
+         "{y1} × {k} = {ans}",
+         "year 2 starts from what's left"
+        ]
+       ],
+       "wrong_why": [
+        "That takes both years' losses from the starting number. The second loss comes out of the birds that are left.",
+        "That is only one year.",
+        "That counts birds lost, and it adds the two losses."
+       ],
+       "check": [
+        "d < 100"
+       ],
+       "graph_why": {
+        "x": [
+         0,
+         6,
+         "years"
+        ],
+        "y": [
+         0,
+         "n",
+         "birds left"
+        ],
+        "curves": [
+         {
+          "f": "n*(1 - d/100)**x",
+          "label": "{d}% lost a year"
+         }
+        ],
+        "points": [
+         {
+          "x": 2,
+          "y": "n*(1 - d/100)**2",
+          "label": "year 2"
+         }
+        ]
+       }
+      },
+      {
+       "flip": true,
+       "q": "Predators take {d}% of a group in one year, and {m} birds are left. How many were there at the start?",
+       "params": [
+        {
+         "d": 20,
+         "m": 160
+        },
+        {
+         "d": 50,
+         "m": 60
+        }
+       ],
+       "calc": {
+        "k": "1 - d/100"
+       },
+       "answer": "m/(1 - d/100)",
+       "wrong": [
+        "m*(1 + d/100)",
+        "m + d",
+        "m*(1 - d/100)"
+       ],
+       "opt": "{} birds",
+       "why": "{m} is {k} of the start, so the start was {m} ÷ {k} = {ans}.",
+       "formula": "birds left = start × (1 − loss)<sup>years</sup>",
+       "where": [
+        [
+         "loss",
+         "the yearly loss as a decimal"
+        ],
+        [
+         "years",
+         "how many years go by"
+        ]
+       ],
+       "steps": [
+        [
+         "1 − {d} ÷ 100 = {k}",
+         "the share that survived"
+        ],
+        [
+         "{m} ÷ {k} = {ans}",
+         "undo the multiplying by dividing"
+        ]
+       ],
+       "wrong_why": [
+        "{d}% of the start is not the same as {d}% of what's left.",
+        "{d} is a percent, not a number of birds.",
+        "That takes off another year of losses."
+       ],
+       "check": [
+        "m > 0"
+       ]
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "A bird stays still when it's in danger. Which hunter does that work against?",
+       "o": [
+        "A rat that hunts by smell",
+        "A cat following a scent trail",
+        "A hawk that hunts by sight",
+        "A stoat sniffing out nests"
+       ],
+       "a": 2,
+       "why": "Staying still only fools a hunter that looks for movement."
+      },
+      {
+       "q": "A ground bird has a strong smell. Which new arrival is the biggest threat?",
+       "o": [
+        "Eagles, which hunt by sight",
+        "Deer, which eat leaves",
+        "Stoats, which track by smell",
+        "Bees, which visit flowers"
+       ],
+       "a": 2,
+       "why": "Its smell gives it away to a hunter that follows scent.",
+       "flip": true
+      },
+      {
+       "type": "multi",
+       "q": "Which features made the kākāpō easy prey for cats and stoats?",
+       "o": [
+        "It lives a long time",
+        "It freezes when it's disturbed",
+        "It has a strong smell",
+        "It nests on the ground"
+       ],
+       "a": [
+        1,
+        2,
+        3
+       ],
+       "why": "Freezing, scent and ground nests all suit a hunter that follows smells along the ground. A long life doesn't make a bird easier to catch."
+      },
+      {
+       "q": "Haast's eagle, a giant eagle, is extinct. How did the kākāpō's green color help against it?",
+       "o": [
+        "It covered the bird's smell",
+        "It warned the eagle to stay away",
+        "It helped the bird fly off",
+        "It hid the bird from a hunter that used its eyes"
+       ],
+       "a": 3,
+       "why": "Camouflage works on sight, and the eagle hunted by sight."
+      },
+      {
+       "q": "Which new predator would the kākāpō's old defense still work against?",
+       "o": [
+        "One that hunts by sight",
+        "One that hunts by smell",
+        "One that hunts by touch",
+        "None: defenses never work twice"
+       ],
+       "a": 0,
+       "why": "The defense is hiding from eyes, so it works on any hunter that relies on its eyes.",
+       "flip": true
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "Why didn't kākāpō simply evolve a new defense when cats arrived?",
+       "o": [
+        "They chose not to change",
+        "Evolution only happens on big islands",
+        "Evolution takes many generations, and the cats were faster",
+        "They had no predators before"
+       ],
+       "a": 2,
+       "why": "Populations change over generations. The predators arrived within a few human lifetimes."
+      },
+      {
+       "type": "tf",
+       "q": "One kākāpō that learns to run from cats passes that learning to its chicks through its genes.",
+       "a": false,
+       "why": "Learning isn't written in genes. Its chicks start from the same instinct: freeze.",
+       "flip": true
+      },
+      {
+       "q": "What does it mean to call freezing an adaptation?",
+       "o": [
+        "It is always the best response",
+        "It helped the birds' ancestors survive in their old surroundings",
+        "The birds decided to do it",
+        "It protects them from every predator"
+       ],
+       "a": 1,
+       "why": "An adaptation is a match with past conditions, not a promise about new ones."
+      },
+      {
+       "q": "Which statement is wrong?",
+       "o": [
+        "Populations change over generations",
+        "A helpful trait can become harmful",
+        "A single bird evolves during its life",
+        "New predators can change what helps survival"
+       ],
+       "a": 2,
+       "why": "Individuals don't evolve. Populations do.",
+       "flip": true
+      },
+      {
+       "q": "“The kākāpō was badly designed.” What's the best correction?",
+       "o": [
+        "It was designed for running",
+        "It was well matched to a different set of dangers",
+        "It was never matched to anything",
+        "It is too young a species to judge"
+       ],
+       "a": 1,
+       "why": "The trait worked for as long as the main hunter used its eyes."
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "type": "order",
+       "q": "Put the story of the kākāpō's decline in order.",
+       "o": [
+        "Giant eagles are the main danger",
+        "People and rats arrive",
+        "Cats and stoats arrive",
+        "Rangers move birds to safe islands"
+       ],
+       "why": "Eagles first, then people with rats, then cats and stoats, then the rescue."
+      },
+      {
+       "type": "order",
+       "q": "Put these in order: how a new predator can wipe out an island bird.",
+       "o": [
+        "A predator is brought in",
+        "It finds birds that don't hide from it",
+        "More adults die than chicks are raised",
+        "The population shrinks every year"
+       ],
+       "why": "The predator has to arrive and succeed before deaths can outrun births."
+      },
+      {
+       "q": "Why did moving birds to islands work better in the 1980s than in the 1890s?",
+       "o": [
+        "The birds had learned to swim",
+        "Stoats had died out",
+        "The new islands were kept free of predators",
+        "The islands were closer to cities"
+       ],
+       "a": 2,
+       "why": "On the first island, stoats swam over within about six years. Later islands were kept predator-free.",
+       "flip": true
+      },
+      {
+       "type": "order",
+       "q": "Put natural selection in order.",
+       "o": [
+        "Birds in a group differ from each other",
+        "Some differences help in this place",
+        "Those birds leave more chicks",
+        "The helpful trait becomes common"
+       ],
+       "why": "Variation comes first, and the change in the group comes last."
+      },
+      {
+       "q": "In the 1970s, searchers found kākāpō in Fiordland, but no females. Why was that a crisis?",
+       "o": [
+        "Males live only two years",
+        "Without females, the group could not raise another chick",
+        "Males eat all the food",
+        "Females carry the smell"
+       ],
+       "a": 1,
+       "why": "A group of only males has no next generation.",
+       "flip": true
+      }
+     ]
+    },
+    {
+     "gen": [
+      {
+       "type": "mc",
+       "q": "The graph shows a made-up island. About how many birds are left after 3 years?",
+       "params": [
+        {
+         "n": 400,
+         "d": 50
+        },
+        {
+         "n": 300,
+         "d": 20
+        },
+        {
+         "n": 800,
+         "d": 40
+        }
+       ],
+       "answer": "n*(1 - d/100)**3",
+       "wrong": [
+        "n*(1 - d/100)",
+        "n*(1 - d/100)**6",
+        "n - n*(1 - d/100)**3"
+       ],
+       "dp": 0,
+       "opt": "About {}",
+       "graph": {
+        "x": [
+         0,
+         6,
+         "years"
+        ],
+        "y": [
+         0,
+         "n",
+         "birds left"
+        ],
+        "curves": [
+         {
+          "f": "n*(1 - d/100)**x",
+          "label": "{d}% lost a year"
+         }
+        ]
+       },
+       "graph_why": {
+        "x": [
+         0,
+         6,
+         "years"
+        ],
+        "y": [
+         0,
+         "n",
+         "birds left"
+        ],
+        "curves": [
+         {
+          "f": "n*(1 - d/100)**x",
+          "label": "{d}% lost a year"
+         }
+        ],
+        "points": [
+         {
+          "x": 3,
+          "y": "n*(1 - d/100)**3",
+          "label": "year 3"
+         }
+        ]
+       },
+       "why": "Go up from 3 on the bottom to the curve, then across to the side: {ans}.",
+       "steps": [
+        [
+         "find 3 on the bottom",
+         "the years"
+        ],
+        [
+         "go up to the curve",
+         "that's year 3"
+        ],
+        [
+         "go across: {ans}",
+         "read the birds on the side"
+        ]
+       ],
+       "formula": "birds left = start × (1 − loss)<sup>years</sup>",
+       "where": [
+        [
+         "loss",
+         "the yearly loss as a decimal"
+        ],
+        [
+         "years",
+         "how many years go by"
+        ]
+       ],
+       "wrong_why": [
+        "That's the reading at year 1.",
+        "That's the reading at year 6, the end of the graph.",
+        "That's how many are gone, not how many are left."
+       ]
+      },
+      {
+       "flip": true,
+       "type": "mc",
+       "q": "Use the graph. In about which year does the group fall to half of where it started?",
+       "params": [
+        {
+         "n": 600,
+         "d": 29.3
+        },
+        {
+         "n": 200,
+         "d": 15.9
+        }
+       ],
+       "calc": {
+        "h": "n/2"
+       },
+       "answer": "log(0.5)/log(1 - d/100)",
+       "wrong": [
+        "log(0.5)/log(1 - d/100) + 2",
+        "log(0.25)/log(1 - d/100)+1",
+        "0.5"
+       ],
+       "dp": 0,
+       "opt": "Year {}",
+       "graph": {
+        "x": [
+         0,
+         10,
+         "years"
+        ],
+        "y": [
+         0,
+         "n",
+         "birds left"
+        ],
+        "curves": [
+         {
+          "f": "n*(1 - d/100)**x",
+          "label": "birds left"
+         }
+        ]
+       },
+       "graph_why": {
+        "x": [
+         0,
+         10,
+         "years"
+        ],
+        "y": [
+         0,
+         "n",
+         "birds left"
+        ],
+        "curves": [
+         {
+          "f": "n*(1 - d/100)**x",
+          "label": "birds left"
+         }
+        ],
+        "points": [
+         {
+          "x": "log(0.5)/log(1 - d/100)",
+          "y": "n/2",
+          "label": "half"
+         }
+        ]
+       },
+       "why": "Half of {n} is {h}. Find {h} on the side, go across to the curve, then down: {ans}.",
+       "steps": [
+        [
+         "{n} ÷ 2 = {h}",
+         "half of the start"
+        ],
+        [
+         "go across from {h} to the curve",
+         "where the group is half as big"
+        ],
+        [
+         "go down: {ans}",
+         "read the year at the bottom"
+        ]
+       ],
+       "formula": "birds left = start × (1 − loss)<sup>years</sup>",
+       "where": [
+        [
+         "loss",
+         "the yearly loss as a decimal"
+        ],
+        [
+         "years",
+         "how many years go by"
+        ]
+       ],
+       "wrong_why": [
+        "That's later than the halfway point.",
+        "That's near a quarter of the start.",
+        "The group is still close to full size that early."
+       ]
+      }
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "What is an adaptation?",
+     "A feature that helped a species' ancestors survive in their surroundings"
+    ],
+    [
+     "Why did freezing stop working?",
+     "Cats and stoats hunt by smell, not by sight"
+    ],
+    [
+     "What is an introduced species?",
+     "One that people brought to a new place"
+    ],
+    [
+     "200 birds lose 30% a year. After 2 years?",
+     "200 × 0.7 × 0.7 = 98"
+    ],
+    [
+     "Can one bird evolve?",
+     "No. Populations change over many generations"
+    ],
+    [
+     "Why did the first island rescue fail?",
+     "Stoats swam over within about six years"
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Picture the perfect hiding bird. It's moss green, it can't fly, and when danger comes, it freezes. That worked for a very long time. Then, in a few human lifetimes, the kākāpō was almost gone. Why would a great defense suddenly fail? Take a guess.",
+     {
+      "rb": "big",
+      "b": [
+       "# A perfect hiding bird",
+       "moss green, can't fly",
+       "danger? it freezes"
+      ],
+      "think": 5
+     }
+    ],
+    [
+     "B",
+     "Maybe people hunted them?"
+    ],
+    [
+     "N",
+     "They did, and it hurt. But hold on to your guess, because the bigger answer is about how a hunter finds you.",
+     {
+      "act": "nod"
+     }
+    ],
+    [
+     "N",
+     "Two words first. An adaptation is a feature that helped a bird's ancestors survive. An introduced species is one that people brought in.",
+     {
+      "b": [
+       "# Two words",
+       "adaptation: helped survival",
+       "introduced: people brought it"
+      ]
+     }
+    ],
+    [
+     "A",
+     "If an adaptation helps you survive, how can it turn into a problem?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "That's the right question. It only helps against the danger it grew up with. Before people came, the big threat was a giant eagle that hunted by sight. Match the moss, don't move, and the eagle looks right past you.",
+     {
+      "b": [
+       "# Old danger: a giant eagle",
+       "hunts by sight",
+       "green + still = hidden"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Cats, stoats and rats are different. They hunt by smell, in the dark, on the ground. And this bird has a strong smell of its own.",
+     {
+      "b": [
+       "# New danger: cats, stoats, rats",
+       "hunt by smell",
+       "! still = easy to catch"
+      ]
+     }
+    ],
+    [
+     "C",
+     "So freezing is the worst thing it could do. Couldn't it just learn to run away?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "One bird might. But what a bird learns isn't written in its genes, so its chicks start from zero. Changing the instinct takes many generations, and the predators only needed a few."
+    ],
+    [
+     "N",
+     "So here's the rule. A trait isn't good or bad by itself. It's a match, or a mismatch, with the dangers around it.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "b": [
+       "# The rule",
+       "trait + old danger: match",
+       "trait + new danger: mismatch"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Your turn. A bird hides its eggs from hawks by covering them with leaves. Then rats arrive. Does the trick still work, and why?",
+     {
+      "b": [
+       "# Your turn",
+       "eggs hidden under leaves",
+       "hawks, then rats. Safe?"
+      ],
+      "think": 10
+     }
+    ],
+    [
+     "B",
+     "I say no. Leaves block sight, but a rat can still smell the eggs."
+    ],
+    [
+     "N",
+     "Yes. You asked which sense the hunter uses. Ask that every time.",
+     {
+      "ba": [
+       "= Ask: which sense?"
+      ],
+      "act": "nod"
+     }
+    ],
+    [
+     "N",
+     "Now let's see how fast this kind of loss adds up. Here's a made-up island with two hundred birds. Cats take thirty percent of them every year.",
+     {
+      "rb": "ex",
+      "b": [
+       "# Made-up island: 200 birds",
+       "cats take 30% a year"
+      ]
+     }
+    ],
+    [
+     "C",
+     "So after two years, sixty percent are gone?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "That's the trap almost everyone falls into. The second thirty percent comes out of the birds that are left.",
+     {
+      "act": "no"
+     }
+    ],
+    [
+     "N",
+     "Year one. Seventy percent survive, and seventy percent of two hundred is one hundred forty.",
+     {
+      "ba": [
+       "1. 200 × 0.7 = 140"
+      ],
+      "cam": "board"
+     }
+    ],
+    [
+     "N",
+     "Year two starts from one hundred forty. Seventy percent of that is ninety-eight.",
+     {
+      "ba": [
+       "2. 140 × 0.7 = 98"
+      ],
+      "card": "answer",
+      "cam": "board"
+     }
+    ],
+    [
+     "A",
+     "So it lost about half, not sixty percent."
+    ],
+    [
+     "N",
+     "Right. Put the counts side by side, and you can see it. Each step down is a bit smaller than the one before.",
+     {
+      "b": [
+       "# Birds left"
+      ],
+      "bars": [
+       [
+        "Start",
+        200,
+        "200"
+       ],
+       [
+        "Year 1",
+        140,
+        "140"
+       ],
+       [
+        "Year 2",
+        98,
+        "98"
+       ]
+      ],
+      "bars_y": "birds"
+     }
+    ],
+    [
+     "N",
+     "Now let's stretch that out to ten years. Watch the curve. It falls fast, then it flattens, but it never turns back up by itself.",
+     {
+      "graph": {
+       "x": [
+        0,
+        10,
+        "years"
+       ],
+       "y": [
+        0,
+        200,
+        "birds left"
+       ],
+       "curves": [
+        {
+         "f": "200*0.7**x",
+         "label": "30% lost a year"
+        }
+       ],
+       "points": [
+        {
+         "x": 2,
+         "y": 98,
+         "label": "98"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "N",
+     "After ten years, fewer than six birds are left. No single year looks like a disaster. Ten in a row is one.",
+     {
+      "big": "200 birds, then fewer than 6"
+     }
+    ],
+    [
+     "B",
+     "Is that what really happened?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "Something like it. In eighteen ninety-four, a ranger named Richard Henry moved hundreds of them to an island without predators. Within six years, stoats swam across. By the nineteen seventies, searchers were finding only males.",
+     {
+      "b": [
+       "# What really happened",
+       "1894: moved to a safe island",
+       "by 1900: stoats swim over",
+       "1970s: only males found"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Then, in nineteen seventy-seven, a last group turned up on Rakiura, at the bottom of New Zealand. Cats were already hunting there. So people carried the birds to islands with no predators at all.",
+     {
+      "ba": [
+       "1977: last group, on Rakiura",
+       "= 1980s: moved to safe islands"
+      ],
+      "cam": "board"
+     }
+    ],
+    [
+     "N",
+     "Three traps for a test. First, don't say the bird was badly designed. It was well designed, for a different enemy.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "# Watch for",
+       "! \"badly designed\""
+      ]
+     }
+    ],
+    [
+     "N",
+     "Second, one bird doesn't evolve. Populations do, over many generations. And third, yearly percents multiply. You never just add them.",
+     {
+      "ba": [
+       "! \"one bird evolved\"",
+       "! adding yearly percents"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Last one, and you teach it. In one sentence, why did a great hiding trick stop working?",
+     {
+      "b": [
+       "# In your own words",
+       "Why did hiding stop working?"
+      ],
+      "think": 10
+     }
+    ],
+    [
+     "B",
+     "Because the new hunters don't look for you. They smell you."
+    ],
+    [
+     "N",
+     "That's it. Match the trait to the enemy. Next, we'll see how fifty-one birds came back.",
+     {
+      "big": "Match the trait to the enemy"
+     }
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "part": 1,
+   "lecture": "Lesson 2",
+   "title": "The comeback in numbers",
+   "short": "The comeback",
+   "nav": "The comeback",
+   "big": "Growth stacks. A steady 6.2% a year was enough to turn 51 birds into 325 in 31 years, because every year grows from a bigger group.",
+   "rules": [
+    "Percent change compares the change with the start.",
+    "6 times as many is 500% more.",
+    "The steady yearly rate comes from a root, not from dividing.",
+    "Growth levels off near the carrying capacity."
+   ],
+   "formulas": [
+    "% change = (new − old) ÷ old × 100",
+    "birds = start × (1 + rate)<sup>years</sup>"
+   ],
+   "example": {
+    "title": "51 birds in 1995, 325 in 2026",
+    "short_title": "From 51 birds to 325",
+    "setup": "What was the percent change, and what steady yearly rate does that take?",
+    "steps": [
+     "Change: 325 − 51 = 274.",
+     "Percent change: 274 ÷ 51 = 537%.",
+     "Times bigger: 325 ÷ 51 = 6.37.",
+     "Years: 2026 − 1995 = 31.",
+     "31st root of 6.37 is 1.062, so about 6.2% a year."
+    ],
+    "answer": "537% in all, or about 6.2% a year.",
+    "answer_card": "537% more in 31 years takes only about 6.2% a year."
+   },
+   "traps": [
+    "Mixing up “times as many” and “percent more”.",
+    "Dividing the total percent by the years.",
+    "Expecting growth to go on forever."
+   ],
+   "on_the_exam": [
+    "Percent change, forward and backward.",
+    "Read a population graph.",
+    "Growth with a limit."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig02.svg",
+     "caption": "Known kākāpō in six counts from 1995 to 2026. Lines join the counts: most growth comes in breeding years."
+    },
+    {
+     "file": "figures/fig02b.svg",
+     "caption": "A sketch: growth without a limit keeps climbing. With a limit, it levels off."
+    }
+   ],
+   "quiz": [
+    {
+     "gen": [
+      {
+       "q": "A group grows from {a} birds to {b}. What is the percent change?",
+       "params": [
+        {
+         "a": 50,
+         "b": 80
+        },
+        {
+         "a": 40,
+         "b": 90
+        },
+        {
+         "a": 86,
+         "b": 129
+        }
+       ],
+       "calc": {
+        "c": "b - a",
+        "r": "(b - a)/a",
+        "pc": "(b - a)/a*100"
+       },
+       "answer": "(b - a)/a*100",
+       "wrong": [
+        "b/a*100",
+        "(b - a)/b*100",
+        "b - a"
+       ],
+       "opt": "{}%",
+       "why": "The change is {b} − {a} = {c}. Compared with the start: {c} ÷ {a} = {r}, which is {ans}.",
+       "formula": "% change = (new − old) ÷ old × 100",
+       "where": [
+        [
+         "old",
+         "the count you start with"
+        ],
+        [
+         "new",
+         "the count you end with"
+        ]
+       ],
+       "steps": [
+        [
+         "{b} − {a} = {c}",
+         "the change"
+        ],
+        [
+         "{c} ÷ {a} = {r}",
+         "compare it with the start"
+        ],
+        [
+         "{r} × 100 = {pc}",
+         "read it as a percent"
+        ]
+       ],
+       "wrong_why": [
+        "That's how big the new group is compared with the old one. Take away the 100% you started with.",
+        "That divides by the new count. Compare with where you started.",
+        "That's the change in birds, not a percent."
+       ],
+       "check": [
+        "b > a"
+       ],
+       "graph_why": {
+        "bars": [
+         [
+          "start",
+          "a"
+         ],
+         [
+          "end",
+          "b"
+         ]
+        ],
+        "y": "birds"
+       }
+      },
+      {
+       "flip": true,
+       "q": "A group grew by {p}% and now has {b} birds. How many were there before?",
+       "params": [
+        {
+         "p": 50,
+         "b": 90
+        },
+        {
+         "p": 25,
+         "b": 200
+        }
+       ],
+       "calc": {
+        "m": "1 + p/100"
+       },
+       "answer": "b/(1 + p/100)",
+       "wrong": [
+        "b*(1 - p/100)",
+        "b - p",
+        "b*(1 + p/100)"
+       ],
+       "opt": "{} birds",
+       "why": "{b} is {m} times the start, so the start was {b} ÷ {m} = {ans}.",
+       "formula": "% change = (new − old) ÷ old × 100",
+       "where": [
+        [
+         "old",
+         "the count you start with"
+        ],
+        [
+         "new",
+         "the count you end with"
+        ]
+       ],
+       "steps": [
+        [
+         "1 + {p} ÷ 100 = {m}",
+         "the new group as a multiple of the old"
+        ],
+        [
+         "{b} ÷ {m} = {ans}",
+         "undo the multiplying"
+        ]
+       ],
+       "wrong_why": [
+        "{p}% of the new group is bigger than {p}% of the old one.",
+        "{p} is a percent, not birds.",
+        "That grows it again instead of going back."
+       ]
+      }
+     ]
+    },
+    {
+     "gen": [
+      {
+       "q": "A group of {n} birds grows {r}% a year. How many are there after 2 years?",
+       "params": [
+        {
+         "n": 100,
+         "r": 10
+        },
+        {
+         "n": 200,
+         "r": 5
+        },
+        {
+         "n": 500,
+         "r": 20
+        }
+       ],
+       "calc": {
+        "k": "1 + r/100",
+        "y1": "n*(1 + r/100)"
+       },
+       "answer": "n*(1 + r/100)**2",
+       "wrong": [
+        "n*(1 + 2*r/100)",
+        "n*(1 + r/100)",
+        "n*2*r/100"
+       ],
+       "dp": 1,
+       "opt": "{} birds",
+       "why": "Year 1: {n} × {k} = {y1}. Year 2: {y1} × {k} = {ans}.",
+       "formula": "birds = start × (1 + rate)<sup>years</sup>",
+       "where": [
+        [
+         "rate",
+         "yearly growth as a decimal"
+        ]
+       ],
+       "steps": [
+        [
+         "1 + {r} ÷ 100 = {k}",
+         "each year's multiplier"
+        ],
+        [
+         "{n} × {k} = {y1}",
+         "after year 1"
+        ],
+        [
+         "{y1} × {k} = {ans}",
+         "year 2 grows from the bigger group"
+        ]
+       ],
+       "wrong_why": [
+        "That adds the two percents. The second year also grows the birds added in the first.",
+        "That is only one year.",
+        "That's roughly how many were added, not the total."
+       ],
+       "graph_why": {
+        "x": [
+         0,
+         4,
+         "years"
+        ],
+        "y": [
+         0,
+         "n*(1 + r/100)**4",
+         "birds"
+        ],
+        "curves": [
+         {
+          "f": "n*(1 + r/100)**x",
+          "label": "{r}% a year"
+         }
+        ],
+        "points": [
+         {
+          "x": 2,
+          "y": "n*(1 + r/100)**2",
+          "label": "year 2"
+         }
+        ]
+       }
+      },
+      {
+       "flip": true,
+       "q": "Rule of 70: about how many years does a group take to double at {r}% a year?",
+       "params": [
+        {
+         "r": 7
+        },
+        {
+         "r": 3.5
+        }
+       ],
+       "answer": "70/r",
+       "wrong": [
+        "100/r",
+        "r*2",
+        "70/r/2"
+       ],
+       "dp": 1,
+       "opt": "{} years",
+       "why": "70 ÷ {r} = {ans}.",
+       "formula": "years to double ≈ 70 ÷ yearly %",
+       "where": [
+        [
+         "yearly %",
+         "the growth rate, as a percent"
+        ]
+       ],
+       "steps": [
+        [
+         "70 ÷ {r} = {ans}",
+         "the shortcut for doubling time"
+        ]
+       ],
+       "wrong_why": [
+        "That treats growth as if the same number were added every year. Growth stacks, so it doubles sooner.",
+        "That multiplies the rate. A faster rate should give fewer years.",
+        "That's half the doubling time."
+       ]
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "This is the real count. Between which two points did the population grow by the most birds?",
+       "o": [
+        "1995 to 2005",
+        "2005 to 2011",
+        "2021 to 2022",
+        "2022 to 2026"
+       ],
+       "a": 3,
+       "why": "It went from 252 to 325, which is 73 birds. No other step on the graph is as tall.",
+       "graph": {
+        "x": [
+         1995,
+         2027,
+         "year"
+        ],
+        "y": [
+         0,
+         350,
+         "known kākāpō"
+        ],
+        "curves": [
+         {
+          "pts": [
+           [
+            1995,
+            51
+           ],
+           [
+            2005,
+            86
+           ],
+           [
+            2011,
+            129
+           ],
+           [
+            2021,
+            201
+           ],
+           [
+            2022,
+            252
+           ],
+           [
+            2026,
+            325
+           ]
+          ],
+          "label": ""
+         }
+        ]
+       }
+      },
+      {
+       "q": "Which step on the graph is the smallest gain in birds?",
+       "o": [
+        "2005 to 2011",
+        "2011 to 2021",
+        "1995 to 2005",
+        "2022 to 2026"
+       ],
+       "a": 2,
+       "why": "51 to 86 is 35 birds. The others are 43, 72 and 73.",
+       "graph": {
+        "x": [
+         1995,
+         2027,
+         "year"
+        ],
+        "y": [
+         0,
+         350,
+         "known kākāpō"
+        ],
+        "curves": [
+         {
+          "pts": [
+           [
+            1995,
+            51
+           ],
+           [
+            2005,
+            86
+           ],
+           [
+            2011,
+            129
+           ],
+           [
+            2021,
+            201
+           ],
+           [
+            2022,
+            252
+           ],
+           [
+            2026,
+            325
+           ]
+          ],
+          "label": ""
+         }
+        ]
+       },
+       "flip": true
+      },
+      {
+       "type": "num",
+       "q": "Read the labels. How many more birds were there in 2026 than in 1995?",
+       "ans": 274,
+       "unit": "{} birds",
+       "why": "325 − 51 = 274.",
+       "formula": "change = new − old",
+       "where": [
+        [
+         "new",
+         "the 2026 count"
+        ],
+        [
+         "old",
+         "the 1995 count"
+        ]
+       ],
+       "graph": {
+        "x": [
+         1995,
+         2027,
+         "year"
+        ],
+        "y": [
+         0,
+         350,
+         "known kākāpō"
+        ],
+        "curves": [
+         {
+          "pts": [
+           [
+            1995,
+            51
+           ],
+           [
+            2005,
+            86
+           ],
+           [
+            2011,
+            129
+           ],
+           [
+            2021,
+            201
+           ],
+           [
+            2022,
+            252
+           ],
+           [
+            2026,
+            325
+           ]
+          ],
+          "label": ""
+         }
+        ],
+        "points": [
+         {
+          "x": 1995,
+          "y": 51,
+          "label": "51"
+         },
+         {
+          "x": 2026,
+          "y": 325,
+          "label": "325"
+         }
+        ]
+       },
+       "near": [
+        [
+         376,
+         "That adds the two counts. “How many more” means subtract."
+        ],
+        [
+         325,
+         "That's the 2026 count. Take away the birds that were already there."
+        ]
+       ]
+      },
+      {
+       "q": "Why is the growth uneven, slow in some stretches and fast in others?",
+       "o": [
+        "The counts are wrong",
+        "Birds leave and come back",
+        "The birds only breed in some years",
+        "New birds are bought from zoos"
+       ],
+       "a": 2,
+       "why": "Kākāpō breed only when the rimu trees fruit heavily, every two to four years.",
+       "graph": {
+        "x": [
+         1995,
+         2027,
+         "year"
+        ],
+        "y": [
+         0,
+         350,
+         "known kākāpō"
+        ],
+        "curves": [
+         {
+          "pts": [
+           [
+            1995,
+            51
+           ],
+           [
+            2005,
+            86
+           ],
+           [
+            2011,
+            129
+           ],
+           [
+            2021,
+            201
+           ],
+           [
+            2022,
+            252
+           ],
+           [
+            2026,
+            325
+           ]
+          ],
+          "label": ""
+         }
+        ]
+       }
+      },
+      {
+       "q": "Which graph shows growth that levels off at a limit?",
+       "o": [
+        "A",
+        "B",
+        "C"
+       ],
+       "a": 1,
+       "flip": true,
+       "why": "Growth with a limit climbs, bends, and flattens near the carrying capacity.",
+       "og": [
+        {
+         "x": [
+          0,
+          50,
+          "years"
+         ],
+         "y": [
+          0,
+          500,
+          "birds"
+         ],
+         "curves": [
+          {
+           "f": "50*1.047**x"
+          }
+         ]
+        },
+        {
+         "x": [
+          0,
+          50,
+          "years"
+         ],
+         "y": [
+          0,
+          500,
+          "birds"
+         ],
+         "curves": [
+          {
+           "f": "400/(1 + 7*0.86**x)"
+          }
+         ]
+        },
+        {
+         "x": [
+          0,
+          50,
+          "years"
+         ],
+         "y": [
+          0,
+          500,
+          "birds"
+         ],
+         "curves": [
+          {
+           "f": "450*0.94**x"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "The population is 6.37 times as big as in 1995. What percent increase is that?",
+       "o": [
+        "637%",
+        "6.37%",
+        "537%",
+        "63.7%"
+       ],
+       "a": 2,
+       "why": "6.37 times as big means the original 100% plus 537% more: 637 − 100 = 537.",
+       "formula": "% more = (times as many − 1) × 100",
+       "where": [
+        [
+         "times as many",
+         "new count ÷ old count"
+        ]
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Three times as many birds is a 300% increase.",
+       "a": false,
+       "why": "Three times as many is the original 100% plus 200% more, so it's a 200% increase.",
+       "flip": true
+      },
+      {
+       "q": "The total growth was 537% in 31 years. Why isn't the yearly rate 537 ÷ 31?",
+       "o": [
+        "31 years is too short",
+        "Percents can't be divided",
+        "Some birds were counted twice",
+        "Each year grows from a bigger group than the last"
+       ],
+       "a": 3,
+       "why": "Growth stacks. A steady 6.2% a year is enough to reach 537% in 31 years."
+      },
+      {
+       "q": "A group has a 100% increase. How many times bigger is it now?",
+       "o": [
+        "2 times",
+        "1 time",
+        "100 times",
+        "10 times"
+       ],
+       "a": 0,
+       "why": "The original 100% plus another 100% is 200%, or 2 times.",
+       "formula": "times as many = 1 + % more ÷ 100",
+       "where": [
+        [
+         "% more",
+         "the percent increase"
+        ]
+       ],
+       "flip": true
+      },
+      {
+       "type": "multi",
+       "q": "Which of these are true for a group that doubled?",
+       "o": [
+        "It grew by 200%",
+        "It grew by 100%",
+        "It added 2 birds",
+        "It is 2 times as big"
+       ],
+       "a": [
+        1,
+        3
+       ],
+       "why": "Doubling means adding as many as you had: a 100% increase, 2 times the size."
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "An island can feed about 100 kākāpō. What happens as the group gets near 100?",
+       "o": [
+        "Growth speeds up",
+        "Growth slows down and levels off",
+        "The group drops to zero",
+        "Nothing changes"
+       ],
+       "a": 1,
+       "why": "Near the carrying capacity, food and space run short, so fewer chicks survive."
+      },
+      {
+       "q": "What does carrying capacity mean?",
+       "o": [
+        "The most eggs a bird can lay",
+        "The weight a bird can carry",
+        "The number of animals a place can support for a long time",
+        "The number of birds moved by boat"
+       ],
+       "a": 2,
+       "why": "It's set by the place: food, water, space and shelter."
+      },
+      {
+       "type": "order",
+       "q": "Put the stages of growth on a new island in order.",
+       "o": [
+        "A few birds, slow growth",
+        "Many parents, fast growth",
+        "Food gets tight, growth slows",
+        "The group levels off"
+       ],
+       "why": "Slow, steep, slower, flat: the S-shaped curve."
+      },
+      {
+       "q": "Rangers keep moving birds to more islands. How does that help the total population grow?",
+       "o": [
+        "It makes each bird lay daily",
+        "It adds carrying capacity",
+        "It removes the need for food",
+        "It stops the birds from aging"
+       ],
+       "a": 1,
+       "why": "Every safe island adds room and food, so the total limit goes up.",
+       "flip": true
+      },
+      {
+       "type": "tf",
+       "q": "A growth rate of 6% a year can go on forever on one small island.",
+       "a": false,
+       "why": "Food and space run out, so growth slows near the carrying capacity.",
+       "flip": true
+      }
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "Percent change formula",
+     "(new − old) ÷ old × 100"
+    ],
+    [
+     "6 times as many is what percent more?",
+     "500% more"
+    ],
+    [
+     "Rule of 70",
+     "Years to double ≈ 70 ÷ yearly percent"
+    ],
+    [
+     "What is carrying capacity?",
+     "How many animals a place can support for a long time"
+    ],
+    [
+     "Known kākāpō in 1995 and in September 2026",
+     "51 and 325"
+    ],
+    [
+     "Why is the real growth uneven?",
+     "Kākāpō breed only in some years"
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "In nineteen ninety-five there were fifty-one known kākāpō. In September of twenty twenty-six there were three hundred twenty-five. By what percent did they grow? Guess before we work it out.",
+     {
+      "rb": "big",
+      "b": [
+       "# The comeback",
+       "1995: 51 birds",
+       "2026: 325 birds"
+      ],
+      "think": 6
+     }
+    ],
+    [
+     "C",
+     "Three twenty-five divided by fifty-one is a bit more than six. So, six hundred percent?"
+    ],
+    [
+     "N",
+     "Very close, and it's the most common slip in this whole topic. Let's find out where the extra hundred came from.",
+     {
+      "emo": "idea"
+     }
+    ],
+    [
+     "N",
+     "Two words. The change is new minus old. The percent change compares that change with where you started.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "b": [
+       "# Two words",
+       "change: new − old",
+       "% change: change ÷ old"
+      ]
+     }
+    ],
+    [
+     "N",
+     "The change is two hundred seventy-four birds. Compared with fifty-one, that's five hundred thirty-seven percent.",
+     {
+      "ba": [
+       "325 − 51 = 274",
+       "274 ÷ 51 = 537%"
+      ]
+     }
+    ],
+    [
+     "A",
+     "Why isn't it six hundred, if there are six times as many?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "Because one of those six is the group you already had. Six times as many means about five times more. Always take away the start."
+    ],
+    [
+     "N",
+     "Here are the real counts. Watch the shape as I draw it.",
+     {
+      "b": [
+       "# Known kākāpō"
+      ],
+      "graph": {
+       "x": [
+        1995,
+        2027,
+        "year"
+       ],
+       "y": [
+        0,
+        350,
+        "birds"
+       ],
+       "curves": [
+        {
+         "pts": [
+          [
+           1995,
+           51
+          ],
+          [
+           2005,
+           86
+          ],
+          [
+           2011,
+           129
+          ],
+          [
+           2021,
+           201
+          ],
+          [
+           2022,
+           252
+          ],
+          [
+           2026,
+           325
+          ]
+         ],
+         "label": ""
+        }
+       ],
+       "points": [
+        {
+         "x": 1995,
+         "y": 51,
+         "label": "51",
+         "drop": false
+        },
+        {
+         "x": 2026,
+         "y": 325,
+         "label": "325",
+         "drop": false
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "B",
+     "It's not a smooth line. Why does it jump?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "Good eye. These birds don't breed every year. Fifty-five chicks made it in twenty twenty-two. Then there was no breeding season for four years. Then ninety in twenty twenty-six.",
+     {
+      "b": [
+       "# Chicks that fledged"
+      ],
+      "bars": [
+       [
+        "2022",
+        55,
+        "55"
+       ],
+       [
+        "2026",
+        90,
+        "90"
+       ]
+      ],
+      "bars_y": "chicks"
+     }
+    ],
+    [
+     "C",
+     "If it jumps around, how can anyone say how fast it's growing?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "You use an average rate. Pretend the growth was perfectly even, and ask what steady yearly rate would take you from the first count to the last. It won't match any single year, but it lets you compare one species with another."
+    ],
+    [
+     "N",
+     "Try it with easy numbers. An island goes from one hundred birds to one hundred twenty-one in two years. What steady rate does that?",
+     {
+      "b": [
+       "# Your turn",
+       "100 to 121 in 2 years",
+       "yearly rate: ?"
+      ],
+      "think": 10
+     }
+    ],
+    [
+     "A",
+     "Ten percent. One hundred, one hundred ten, one hundred twenty-one."
+    ],
+    [
+     "N",
+     "Yes. It isn't ten and a half, because the second year grows from a bigger group.",
+     {
+      "ba": [
+       "100 × 1.1 × 1.1 = 121"
+      ],
+      "act": "nod"
+     }
+    ],
+    [
+     "N",
+     "Now the real thing. From nineteen ninety-five to twenty twenty-six is thirty-one years.",
+     {
+      "rb": "ex",
+      "b": [
+       "# Yearly rate, 1995 to 2026",
+       "1. 2026 − 1995 = 31 years"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Divide the last count by the first. The population got six point three seven times bigger.",
+     {
+      "ba": [
+       "2. 325 ÷ 51 = 6.37"
+      ],
+      "cam": "board"
+     }
+    ],
+    [
+     "N",
+     "Now, what number, multiplied by itself thirty-one times, gives six point three seven? That's the thirty-first root. A calculator says one point oh six two.",
+     {
+      "ba": [
+       "3. 31st root of 6.37: 1.062"
+      ],
+      "cam": "board"
+     }
+    ],
+    [
+     "N",
+     "So the steady rate is about six point two percent a year.",
+     {
+      "ba": [
+       "= About 6.2% a year"
+      ],
+      "card": "answer",
+      "cam": "board"
+     }
+    ],
+    [
+     "B",
+     "Six percent sounds tiny. How did that make it six times bigger?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "Because growth stacks on growth. Let's step inside the graph.",
+     {
+      "plot": {
+       "x": [
+        0,
+        31,
+        "years since 1995"
+       ],
+       "y": [
+        0,
+        350,
+        "birds"
+       ],
+       "curves": [
+        {
+         "label": "6.2% a year",
+         "f": "51*1.0616**x"
+        }
+       ],
+       "points": [
+        {
+         "x": 31,
+         "y": 325.4,
+         "label": "325"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "A",
+     "By about year twelve it's already doubled."
+    ],
+    [
+     "N",
+     "And it doubles again about twelve years later. That's the shape to know. Slow at first, then steep."
+    ],
+    [
+     "N",
+     "Here's a trick for that. Divide seventy by the yearly percent, and you get the years to double. Seventy over six point two is about eleven.",
+     {
+      "big": "70 ÷ yearly % = years to double"
+     }
+    ],
+    [
+     "C",
+     "So will it just keep going up like that?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "No, and tests love this one. Islands run out of space and food. The curve bends and levels off near the carrying capacity. In this sketch, I made that limit four hundred.",
+     {
+      "b": [
+       "# Growth with a limit"
+      ],
+      "graph": {
+       "x": [
+        0,
+        80,
+        "years"
+       ],
+       "y": [
+        0,
+        500,
+        "birds"
+       ],
+       "curves": [
+        {
+         "f": "51*1.0616**x",
+         "label": "no limit",
+         "to": 37
+        },
+        {
+         "f": "400/(1 + 6.843*0.92**x)",
+         "label": "with a limit"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "N",
+     "Two traps. First, times bigger is not the same as percent more. Six times as many is a five hundred percent increase.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "# Watch for",
+       "! 6 times is 500% more"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Second, never divide the total percent by the years. You'd get seventeen percent a year here, almost three times too high.",
+     {
+      "ba": [
+       "! total % ÷ years"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Now you teach it. Why is the steady yearly rate so much smaller than the total divided by the years?",
+     {
+      "b": [
+       "# In your own words",
+       "Why is 6.2% enough?"
+      ],
+      "think": 10
+     }
+    ],
+    [
+     "B",
+     "Because every year grows from last year's birds, not from the first fifty-one."
+    ],
+    [
+     "N",
+     "Exactly. Growth stacks. Next, the strangest part of the story. Why do they skip most years?",
+     {
+      "big": "Growth stacks on growth"
+     }
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "part": 2,
+   "lecture": "Lesson 3",
+   "title": "Why they wait for the rimu",
+   "short": "Breeding",
+   "nav": "Breeding",
+   "big": "A kākāpō mother raises her chick alone, so breeding only works when food is everywhere. The rimu tree's big fruit years, every two to four years, are the trigger.",
+   "rules": [
+    "Over about 10% of rimu tips with fruit, some birds breed.",
+    "More fruit means more nests.",
+    "In a lek, males display, females choose, and mothers raise chicks alone.",
+    "Happening together is a clue, not proof of a cause."
+   ],
+   "formulas": [
+    "% with fruit = tips with fruit ÷ all tips × 100",
+    "chicks = females × share that nest × chicks per nest"
+   ],
+   "example": {
+    "title": "Predicting a season",
+    "short_title": "80 females, half will nest",
+    "setup": "A made-up island has 80 females. Half will nest, and each nest raises about 1 chick. How many chicks?",
+    "steps": [
+     "Nests: 80 × 0.5 = 40.",
+     "Chicks: 40 × 1 = 40."
+    ],
+    "answer": "About 40 chicks.",
+    "answer_card": "80 × 0.5 = 40 nests, so about 40 chicks."
+   },
+   "traps": [
+    "Thinking more food is always better: extra food brought more sons.",
+    "Thinking one good year fixes everything.",
+    "Treating “together” as “caused by”."
+   ],
+   "on_the_exam": [
+    "Work out the percent of tips with fruit.",
+    "Read a bar graph of fruit or chicks.",
+    "Explain a lek."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig03.svg",
+     "caption": "Fruit forecasts: 31% on one island before 2022, and 50 to 60% before 2026."
+    },
+    {
+     "file": "figures/fig03b.svg",
+     "caption": "More fruit, more chicks: 55 fledged in 2022 and a record 90 in 2026."
+    }
+   ],
+   "quiz": [
+    {
+     "gen": [
+      {
+       "q": "Rangers check {t} rimu tips and find fruit on {f}. What percent carry fruit?",
+       "params": [
+        {
+         "t": 400,
+         "f": 52
+        },
+        {
+         "t": 250,
+         "f": 20
+        },
+        {
+         "t": 600,
+         "f": 330
+        }
+       ],
+       "calc": {
+        "r": "f/t",
+        "pc": "f/t*100"
+       },
+       "answer": "f/t*100",
+       "wrong": [
+        "t/f",
+        "f/(t + f)*100",
+        "f/10"
+       ],
+       "dp": 1,
+       "opt": "{}%",
+       "why": "{f} ÷ {t} = {r}, which is {ans}.",
+       "formula": "% with fruit = tips with fruit ÷ all tips × 100",
+       "where": [
+        [
+         "all tips",
+         "every tip you checked"
+        ]
+       ],
+       "steps": [
+        [
+         "{f} ÷ {t} = {r}",
+         "part over whole"
+        ],
+        [
+         "{r} × 100 = {pc}",
+         "read it as a percent"
+        ]
+       ],
+       "wrong_why": [
+        "That's upside down: put the part on top.",
+        "The tips with fruit are already counted in the total.",
+        "That divides by 10, not by the tips you checked."
+       ],
+       "graph_why": {
+        "bars": [
+         [
+          "needed",
+          10
+         ],
+         [
+          "this island",
+          "f/t*100"
+         ]
+        ],
+        "y": "% of tips with fruit"
+       }
+      },
+      {
+       "flip": true,
+       "q": "Kākāpō need more than 10% of tips to fruit. Out of {t} tips, how many is 10%?",
+       "params": [
+        {
+         "t": 350
+        },
+        {
+         "t": 820
+        }
+       ],
+       "answer": "t*0.1",
+       "wrong": [
+        "t/100",
+        "10",
+        "t*0.9"
+       ],
+       "opt": "{} tips",
+       "why": "{t} × 0.1 = {ans}.",
+       "formula": "part = % ÷ 100 × whole",
+       "where": [
+        [
+         "whole",
+         "all the tips"
+        ]
+       ],
+       "steps": [
+        [
+         "10 ÷ 100 = 0.1",
+         "the percent as a decimal"
+        ],
+        [
+         "{t} × 0.1 = {ans}",
+         "that share of the tips"
+        ]
+       ],
+       "wrong_why": [
+        "That's 1%.",
+        "10% isn't 10 tips: it depends on how many you checked.",
+        "That's the other 90%."
+       ]
+      }
+     ]
+    },
+    {
+     "gen": [
+      {
+       "q": "An island has {f} females. {p}% nest, and each nest raises about {c} chick. About how many chicks?",
+       "params": [
+        {
+         "f": 80,
+         "p": 50,
+         "c": 1
+        },
+        {
+         "f": 120,
+         "p": 75,
+         "c": 1
+        },
+        {
+         "f": 60,
+         "p": 40,
+         "c": 1
+        }
+       ],
+       "calc": {
+        "s": "p/100",
+        "n": "f*p/100"
+       },
+       "answer": "f*p/100*c",
+       "wrong": [
+        "f*(1 - p/100)*c + 5",
+        "f*c",
+        "f*p/100*c*3"
+       ],
+       "opt": "{} chicks",
+       "why": "Nests: {f} × {s} = {n}. Chicks: {n} × {c} = {ans}.",
+       "formula": "chicks = females × share that nest × chicks per nest",
+       "where": [
+        [
+         "share",
+         "the percent as a decimal"
+        ]
+       ],
+       "steps": [
+        [
+         "{p} ÷ 100 = {s}",
+         "the share as a decimal"
+        ],
+        [
+         "{f} × {s} = {n}",
+         "nests"
+        ],
+        [
+         "{n} × {c} = {ans}",
+         "chicks"
+        ]
+       ],
+       "wrong_why": [
+        "That's close to the females that don't nest.",
+        "Not every female nests.",
+        "That counts 3 chicks per nest. A mother usually raises 1."
+       ]
+      },
+      {
+       "flip": true,
+       "q": "A season gave {k} chicks from {n} nests. How many chicks is that per nest?",
+       "params": [
+        {
+         "k": 90,
+         "n": 60
+        },
+        {
+         "k": 42,
+         "n": 35
+        }
+       ],
+       "answer": "k/n",
+       "wrong": [
+        "n/k",
+        "k - n",
+        "k/(n*2)"
+       ],
+       "dp": 2,
+       "opt": "{}",
+       "why": "{k} ÷ {n} = {ans}.",
+       "formula": "chicks per nest = chicks ÷ nests",
+       "where": [
+        [
+         "per",
+         "means divide by"
+        ]
+       ],
+       "steps": [
+        [
+         "{k} ÷ {n} = {ans}",
+         "share the chicks across the nests"
+        ]
+       ],
+       "wrong_why": [
+        "That's nests per chick: flip it.",
+        "That's a difference, not a rate.",
+        "That halves it for no reason."
+       ]
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "The bars show rimu fruit forecasts. Which season should have had more nests?",
+       "o": [
+        "2022, because it came first",
+        "Neither: both were under 10%",
+        "Both the same: they're over 10%",
+        "2026, because it had the most fruit"
+       ],
+       "a": 3,
+       "why": "Over 10% starts breeding, and more fruit means more nests.",
+       "graph": {
+        "bars": [
+         [
+          "2022 season",
+          31,
+          "31"
+         ],
+         [
+          "2026 season",
+          55,
+          "about 55"
+         ],
+         [
+          "needed",
+          10,
+          "10"
+         ]
+        ],
+        "y": "% of rimu tips with fruit"
+       }
+      },
+      {
+       "q": "An island has fruit on 6% of its rimu tips. What do you expect?",
+       "o": [
+        "Little or no breeding",
+        "A record season",
+        "About half the females nest",
+        "Every female nests twice"
+       ],
+       "a": 0,
+       "why": "Breeding needs more than about 10%.",
+       "graph": {
+        "bars": [
+         [
+          "this island",
+          6
+         ],
+         [
+          "needed",
+          10
+         ]
+        ],
+        "y": "% of rimu tips with fruit"
+       },
+       "flip": true
+      },
+      {
+       "type": "num",
+       "q": "From the bars: how many more chicks fledged in 2026 than in 2022?",
+       "ans": 35,
+       "unit": "{} chicks",
+       "why": "90 − 55 = 35.",
+       "formula": "difference = bigger − smaller",
+       "where": [
+        [
+         "bigger, smaller",
+         "the two bars"
+        ]
+       ],
+       "graph": {
+        "bars": [
+         [
+          "2022",
+          55
+         ],
+         [
+          "2026",
+          90
+         ]
+        ],
+        "y": "chicks that fledged"
+       },
+       "near": [
+        [
+         145,
+         "That adds the two seasons. “How many more” means subtract."
+        ]
+       ]
+      },
+      {
+       "q": "Which point on this sketch is the tipping point for breeding?",
+       "o": [
+        "B",
+        "C",
+        "A",
+        "None of them"
+       ],
+       "a": 2,
+       "why": "Before A the line is flat at zero. After A, more fruit brings more nests.",
+       "graph": {
+        "x": [
+         0,
+         60,
+         "% of tips with fruit"
+        ],
+        "y": [
+         0,
+         100,
+         "% of females nesting"
+        ],
+        "curves": [
+         {
+          "pts": [
+           [
+            0,
+            0
+           ],
+           [
+            10,
+            0
+           ],
+           [
+            60,
+            85
+           ]
+          ]
+         }
+        ],
+        "points": [
+         {
+          "x": 10,
+          "y": 0,
+          "label": "A",
+          "drop": false
+         },
+         {
+          "x": 35,
+          "y": 42.5,
+          "label": "B",
+          "drop": false
+         },
+         {
+          "x": 55,
+          "y": 76.5,
+          "label": "C",
+          "drop": false
+         }
+        ]
+       }
+      },
+      {
+       "q": "Fruit rises from 20% to 40% of tips. On this sketch, what happens to nesting?",
+       "o": [
+        "It stays the same",
+        "It goes down",
+        "It drops to zero",
+        "It goes up"
+       ],
+       "a": 3,
+       "why": "To the right of the tipping point, the line climbs.",
+       "graph": {
+        "x": [
+         0,
+         60,
+         "% of tips with fruit"
+        ],
+        "y": [
+         0,
+         100,
+         "% of females nesting"
+        ],
+        "curves": [
+         {
+          "pts": [
+           [
+            0,
+            0
+           ],
+           [
+            10,
+            0
+           ],
+           [
+            60,
+            85
+           ]
+          ]
+         }
+        ]
+       },
+       "flip": true
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "type": "multi",
+       "q": "Which of these describe a lek?",
+       "o": [
+        "Pairs stay together for life",
+        "Males display in a set place",
+        "Females visit and choose",
+        "Males don't help with chicks"
+       ],
+       "a": [
+        1,
+        2,
+        3
+       ],
+       "why": "In a lek, males display, females choose, and the mother raises the chicks alone."
+      },
+      {
+       "q": "Who feeds a kākāpō chick?",
+       "o": [
+        "Only the mother",
+        "Both parents",
+        "Only the father",
+        "The whole lek"
+       ],
+       "a": 0,
+       "why": "Males don't help, which is why food matters so much to the mother."
+      },
+      {
+       "type": "order",
+       "q": "Put a breeding season in order.",
+       "o": [
+        "Rimu trees set a lot of fruit",
+        "Males boom from their bowls",
+        "Females choose a male and lay eggs",
+        "Mothers feed chicks on fruit"
+       ],
+       "why": "The fruit comes first: it's the trigger."
+      },
+      {
+       "type": "tf",
+       "q": "Male kākāpō help raise the chicks.",
+       "a": false,
+       "why": "The male's part ends after mating. The mother does everything else.",
+       "flip": true
+      },
+      {
+       "q": "Why does it make sense for a mother to skip a year with little fruit?",
+       "o": [
+        "The chicks would likely starve, and she'd lose strength",
+        "She'd forget how to nest",
+        "The males stop growing",
+        "Eggs can't be laid in dry years"
+       ],
+       "a": 0,
+       "why": "Waiting saves her energy for a year when a chick can survive.",
+       "flip": true
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "What does this graph show about feeding mothers?",
+       "o": [
+        "Extra food led to more eggs",
+        "Extra food stopped breeding",
+        "Food made no difference",
+        "Extra food led to more sons"
+       ],
+       "a": 3,
+       "why": "67% of chicks were male with extra food, and only 29% without it.",
+       "graph": {
+        "bars": [
+         [
+          "extra food",
+          67,
+          "67"
+         ],
+         [
+          "no extra food",
+          29,
+          "29"
+         ]
+        ],
+        "y": "% of chicks that were male"
+       }
+      },
+      {
+       "type": "num",
+       "q": "With extra food, 67% of chicks were male. What percent were female?",
+       "ans": 33,
+       "unit": "{}%",
+       "why": "100 − 67 = 33, so 33% were female.",
+       "formula": "male % + female % = 100%",
+       "where": [
+        [
+         "100%",
+         "every chick"
+        ]
+       ],
+       "graph": {
+        "bars": [
+         [
+          "extra food",
+          67,
+          "67"
+         ],
+         [
+          "no extra food",
+          29,
+          "29"
+         ]
+        ],
+        "y": "% of chicks that were male"
+       },
+       "flip": true,
+       "near": [
+        [
+         71,
+         "That's the female share without extra food: 100 − 29."
+        ]
+       ]
+      },
+      {
+       "q": "Why was having more sons a problem?",
+       "o": [
+        "Sons eat more fruit",
+        "Sons can't climb",
+        "Daughters are easier to count",
+        "The species was already short of females"
+       ],
+       "a": 3,
+       "why": "Only females lay eggs, so a shortage of them slows everything."
+      },
+      {
+       "q": "Breeding and rimu fruit happen together. What best supports that fruit is the cause?",
+       "o": [
+        "They happened together once",
+        "Chicks are fed on the fruit, and the pattern repeats every season",
+        "Both are found in New Zealand",
+        "Rimu trees are tall"
+       ],
+       "a": 1,
+       "why": "A reason, plus the same result again and again, makes a cause much more likely.",
+       "flip": true
+      },
+      {
+       "type": "tf",
+       "q": "If two things happen together, one must cause the other.",
+       "a": false,
+       "why": "Happening together is a clue. You still need a reason and repeated evidence.",
+       "flip": true
+      }
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "What triggers kākāpō breeding?",
+     "A mast: a big fruit year for rimu trees"
+    ],
+    [
+     "How often do rimu mast?",
+     "Every two to four years"
+    ],
+    [
+     "What is a lek?",
+     "A place where males display and females choose"
+    ],
+    [
+     "What share of tips needs fruit?",
+     "More than about 10%"
+    ],
+    [
+     "What did extra food do to the chicks?",
+     "About two out of three were male"
+    ],
+    [
+     "Together or caused by?",
+     "You need a reason and repeated evidence to say “caused by”"
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Here's something strange. For years at a time, healthy kākāpō on a safe island may not lay a single egg. Then one summer, most of the females nest. What could flip that switch? Take a guess.",
+     {
+      "rb": "big",
+      "b": [
+       "# Some years: no eggs",
+       "other years: a baby boom",
+       "what flips the switch?"
+      ],
+      "think": 6
+     }
+    ],
+    [
+     "A",
+     "The weather?"
+    ],
+    [
+     "N",
+     "You're close. Weather matters, but it works through a tree.",
+     {
+      "emo": "idea"
+     }
+    ],
+    [
+     "N",
+     "Two words. A mast year is a year when a whole forest makes a huge crop of fruit at once. A trigger is the signal that starts something.",
+     {
+      "b": [
+       "# Two words",
+       "mast: a huge fruit year",
+       "trigger: the start signal"
+      ]
+     }
+    ],
+    [
+     "N",
+     "The tree is the rimu, a tall conifer. It masts every two to four years. When it does, kākāpō breed. When it doesn't, they wait.",
+     {
+      "b": [
+       "# The rimu tree",
+       "masts every 2 to 4 years",
+       "mast: they breed",
+       "no mast: they wait"
+      ]
+     }
+    ],
+    [
+     "C",
+     "Why not breed every year, and just have fewer chicks?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "Think about who does the work. The mother raises the chicks alone. She climbs tall trees at night to bring back fruit. With no fruit, the chicks starve, and she's spent her strength for nothing."
+    ],
+    [
+     "B",
+     "Wait, what does the father do?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "He sings. Males dig bowls in the ground and boom, up to eight hours a night, for two or three months. The females visit, choose one, and leave. That's called a lek.",
+     {
+      "b": [
+       "# A lek",
+       "males dig bowls and boom",
+       "females visit and choose",
+       "mothers raise chicks alone"
+      ]
+     }
+    ],
+    [
+     "N",
+     "So you can see a breeding year coming, if you know where to look. Rangers count the tips of rimu branches. If more than ten percent carry fruit, some birds will breed. The more fruit, the more nests.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "b": [
+       "# The 10% rule",
+       "over 10% of tips: some breed",
+       "more fruit: more nests"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Look at two real forecasts. Before twenty twenty-two, thirty-one percent on one island. Before twenty twenty-six, fifty to sixty percent.",
+     {
+      "b": [
+       "# Rimu tips with fruit"
+      ],
+      "bars": [
+       [
+        "Needed",
+        10,
+        "10"
+       ],
+       [
+        "2022",
+        31,
+        "31"
+       ],
+       [
+        "2026",
+        55,
+        "about 55"
+       ]
+      ],
+      "bars_y": "% of tips"
+     }
+    ],
+    [
+     "A",
+     "So twenty twenty-six should have been the bigger year."
+    ],
+    [
+     "N",
+     "And it was. Ninety chicks fledged, against fifty-five. It's the best season ever recorded.",
+     {
+      "act": "nod"
+     }
+    ],
+    [
+     "N",
+     "Your turn. Rangers check four hundred tips on an island and find fruit on fifty-two. Will some birds breed?",
+     {
+      "b": [
+       "# Your turn",
+       "52 of 400 tips have fruit",
+       "over 10%?"
+      ],
+      "think": 10
+     }
+    ],
+    [
+     "C",
+     "Fifty-two out of four hundred is thirteen percent. So, yes."
+    ],
+    [
+     "N",
+     "Yes. You put the part over the whole first, then you compared it with ten.",
+     {
+      "ba": [
+       "52 ÷ 400 = 13%"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Now let's predict a whole season on a made-up island. It has eighty females, and the fruit count says half of them will nest.",
+     {
+      "rb": "ex",
+      "b": [
+       "# Made-up island",
+       "80 females, half will nest",
+       "about 1 chick per nest"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Let's find the nests first. Half of eighty is forty.",
+     {
+      "ba": [
+       "1. 80 × 0.5 = 40 nests"
+      ],
+      "cam": "board"
+     }
+    ],
+    [
+     "N",
+     "Then chicks. A mother usually raises just one, so forty nests give about forty chicks.",
+     {
+      "ba": [
+       "2. 40 × 1 = 40 chicks"
+      ],
+      "card": "answer",
+      "cam": "board"
+     }
+    ],
+    [
+     "B",
+     "If a nest can have up to four eggs, why only one chick?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "Many eggs never hatch, and feeding even one chick is a full-time job. We'll open up the egg problem next time."
+    ],
+    [
+     "N",
+     "Here's the whole idea in one sketch. It isn't real data, just the shape. Below ten percent, nothing. Above it, more fruit means more nests.",
+     {
+      "b": [
+       "# Fruit and nests",
+       "(a sketch)"
+      ],
+      "graph": {
+       "x": [
+        0,
+        60,
+        "% of tips with fruit"
+       ],
+       "y": [
+        0,
+        100,
+        "% of females nesting"
+       ],
+       "curves": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           10,
+           0
+          ],
+          [
+           60,
+           85
+          ]
+         ],
+         "label": ""
+        }
+       ],
+       "points": [
+        {
+         "x": 10,
+         "y": 0,
+         "label": "10%",
+         "drop": false
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "C",
+     "How do we know the fruit causes it? Maybe they just happen together.",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "That's exactly what a scientist should ask. Happening together is a clue, not proof. What makes it strong is the reason behind it, since chicks are fed on that fruit, and that it repeats, season after season."
+    ],
+    [
+     "N",
+     "Now a trap. More food isn't always better. In the nineties, rangers gave mothers extra food. Two out of three of their chicks were male, and this species was already short of females.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "# More food, more sons"
+      ],
+      "bars": [
+       [
+        "Extra food",
+        67,
+        "67"
+       ],
+       [
+        "No extra",
+        29,
+        "29"
+       ]
+      ],
+      "bars_y": "% of chicks male"
+     }
+    ],
+    [
+     "N",
+     "So they changed the plan and fed mothers more carefully. The second trap is thinking one good year fixes everything. After a mast, the next one can be years away.",
+     {
+      "b": [
+       "# Watch for",
+       "! more food is always better",
+       "! one good year fixes it"
+      ]
+     }
+    ],
+    [
+     "N",
+     "You teach it now. In one sentence, why do kākāpō skip most years?",
+     {
+      "b": [
+       "# In your own words",
+       "Why skip most years?"
+      ],
+      "think": 10
+     }
+    ],
+    [
+     "A",
+     "Because a mother alone can only feed a chick when the trees are full of fruit."
+    ],
+    [
+     "N",
+     "Beautiful. The tree sets the clock. Next, the problem you can't see from outside.",
+     {
+      "big": "The tree sets the clock"
+     }
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "part": 2,
+   "lecture": "Lesson 4",
+   "title": "Small numbers, hidden costs",
+   "short": "Genetics",
+   "nav": "Genetics",
+   "big": "A population can grow and still be in genetic trouble. Lost gene versions don't come back, and an uneven split of males and females makes a group act smaller than it looks.",
+   "rules": [
+    "Inbreeding pairs up broken gene copies that already exist.",
+    "A bottleneck loses gene versions for good.",
+    "Effective size is highest with an even split of males and females.",
+    "Count the birds, but protect the differences."
+   ],
+   "formulas": [
+    "Ne = 4 × M × F ÷ (M + F)"
+   ],
+   "example": {
+    "title": "The 1995 group: 31 males, 20 females",
+    "short_title": "31 males and 20 females",
+    "setup": "What is the effective size of the 1995 population?",
+    "steps": [
+     "Top: 4 × 31 × 20 = 2,480.",
+     "Bottom: 31 + 20 = 51.",
+     "Divide: 2,480 ÷ 51 = 48.6."
+    ],
+    "answer": "About 49 birds.",
+    "answer_card": "51 birds act like about 49, because the split isn't quite even."
+   },
+   "traps": [
+    "Thinking a big count means healthy genes.",
+    "Thinking inbreeding makes new bad genes.",
+    "Leaving out the 4 in the formula."
+   ],
+   "on_the_exam": [
+    "Work out effective size.",
+    "Read the egg graph.",
+    "Explain a bottleneck in one sentence."
+   ],
+   "figures": [
+    {
+     "file": "figures/fig04.svg",
+     "caption": "Out of about 100 eggs, around 60 start to grow and around 40 keep growing."
+    },
+    {
+     "file": "figures/fig04b.svg",
+     "caption": "The same 51 birds: the more uneven the split, the smaller the group acts."
+    }
+   ],
+   "quiz": [
+    {
+     "gen": [
+      {
+       "q": "A group has {m} breeding males and {f} breeding females. What is its effective size?",
+       "params": [
+        {
+         "m": 31,
+         "f": 20
+        },
+        {
+         "m": 30,
+         "f": 10
+        },
+        {
+         "m": 45,
+         "f": 5
+        }
+       ],
+       "calc": {
+        "top": "4*m*f",
+        "bot": "m + f"
+       },
+       "answer": "4*m*f/(m + f)",
+       "wrong": [
+        "m + f",
+        "2*f + 1",
+        "m*f/(m + f)"
+       ],
+       "dp": 1,
+       "opt": "{}",
+       "why": "4 × {m} × {f} = {top}. {top} ÷ {bot} = {ans}.",
+       "formula": "Ne = 4 × M × F ÷ (M + F)",
+       "where": [
+        [
+         "M",
+         "breeding males"
+        ],
+        [
+         "F",
+         "breeding females"
+        ]
+       ],
+       "steps": [
+        [
+         "4 × {m} × {f} = {top}",
+         "the top"
+        ],
+        [
+         "{m} + {f} = {bot}",
+         "the bottom"
+        ],
+        [
+         "{top} ÷ {bot} = {ans}",
+         "divide"
+        ]
+       ],
+       "wrong_why": [
+        "That's the head count. It only matches when the split is even.",
+        "That's only based on the females.",
+        "You left out the 4."
+       ],
+       "graph_why": {
+        "x": [
+         0,
+         "m + f",
+         "females"
+        ],
+        "y": [
+         0,
+         "(m + f)*1.1",
+         "effective size"
+        ],
+        "curves": [
+         {
+          "f": "4*x*(m + f - x)/(m + f)"
+         }
+        ],
+        "points": [
+         {
+          "x": "f",
+          "y": "4*f*m/(m + f)",
+          "label": "this group"
+         }
+        ]
+       }
+      },
+      {
+       "flip": true,
+       "q": "A group has an even split and an effective size of {n}. How many females are there?",
+       "params": [
+        {
+         "n": 40
+        },
+        {
+         "n": 26
+        }
+       ],
+       "answer": "n/2",
+       "wrong": [
+        "n",
+        "n/4",
+        "n*2"
+       ],
+       "opt": "{}",
+       "why": "With an even split, the effective size equals the head count, so half are female: {n} ÷ 2 = {ans}.",
+       "formula": "Ne = 4 × M × F ÷ (M + F)",
+       "where": [
+        [
+         "M",
+         "breeding males"
+        ],
+        [
+         "F",
+         "breeding females"
+        ]
+       ],
+       "steps": [
+        [
+         "head count = {n}",
+         "an even split means every bird counts"
+        ],
+        [
+         "{n} ÷ 2 = {ans}",
+         "half are female"
+        ]
+       ],
+       "wrong_why": [
+        "That's the whole group.",
+        "That's a quarter of the group.",
+        "That's twice the group."
+       ]
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "type": "num",
+       "q": "Out of 100 eggs, how many stop early after they start to grow?",
+       "ans": 20,
+       "unit": "{} eggs",
+       "why": "60 − 40 = 20.",
+       "formula": "stopped early = started − kept going",
+       "where": [
+        [
+         "started",
+         "the middle bar"
+        ],
+        [
+         "kept going",
+         "the last bar"
+        ]
+       ],
+       "graph": {
+        "bars": [
+         [
+          "laid",
+          100
+         ],
+         [
+          "start growing",
+          60
+         ],
+         [
+          "keep growing",
+          40
+         ]
+        ],
+        "y": "eggs"
+       },
+       "near": [
+        [
+         60,
+         "That's how many start. Compare it with how many keep going."
+        ],
+        [
+         40,
+         "That's how many keep growing."
+        ]
+       ]
+      },
+      {
+       "q": "Which step on the graph loses the most eggs?",
+       "o": [
+        "From start growing to keep growing",
+        "Both lose the same",
+        "From laid to start growing",
+        "Neither loses any"
+       ],
+       "a": 2,
+       "why": "The first drop is 40 eggs. The second is 20.",
+       "graph": {
+        "bars": [
+         [
+          "laid",
+          100
+         ],
+         [
+          "start growing",
+          60
+         ],
+         [
+          "keep growing",
+          40
+         ]
+        ],
+        "y": "eggs"
+       }
+      },
+      {
+       "type": "num",
+       "q": "Out of 200 kākāpō eggs, about how many would keep growing?",
+       "ans": 80,
+       "unit": "{} eggs",
+       "why": "40 out of 100 is 0.4. 200 × 0.4 = 80.",
+       "formula": "part = share × whole",
+       "where": [
+        [
+         "share",
+         "40 out of 100, from the graph"
+        ],
+        [
+         "whole",
+         "all the eggs"
+        ]
+       ],
+       "graph": {
+        "bars": [
+         [
+          "laid",
+          100
+         ],
+         [
+          "start growing",
+          60
+         ],
+         [
+          "keep growing",
+          40
+         ]
+        ],
+        "y": "eggs"
+       },
+       "near": [
+        [
+         40,
+         "That's out of 100 eggs. You have 200."
+        ],
+        [
+         120,
+         "That's how many don't make it."
+        ]
+       ]
+      },
+      {
+       "q": "In other parrots, about 10 to 15 eggs in 100 never start. What does that tell you?",
+       "o": [
+        "The kākāpō's loss is normal",
+        "The kākāpō's loss is unusually high",
+        "Other parrots lay no eggs",
+        "All parrots are inbred"
+       ],
+       "a": 1,
+       "why": "Around 40 in 100 is several times higher.",
+       "graph": {
+        "bars": [
+         [
+          "kākāpō",
+          40,
+          "about 40"
+         ],
+         [
+          "other parrots",
+          12.5,
+          "10–15"
+         ]
+        ],
+        "y": "eggs in 100 that never start"
+       },
+       "flip": true
+      },
+      {
+       "q": "When scientists looked inside eggs that seemed empty, what did they find?",
+       "o": [
+        "They were made of stone",
+        "They held twins",
+        "They were from other birds",
+        "Most had started to grow and stopped early"
+       ],
+       "a": 3,
+       "why": "Early death of the chick, not only the father's fertility, explains most of the loss.",
+       "flip": true
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "Why is inbreeding risky?",
+       "o": [
+        "It makes brand-new bad genes",
+        "It makes chicks too large",
+        "Both parents may pass on the same broken gene copy",
+        "It stops birds from eating"
+       ],
+       "a": 2,
+       "why": "Related parents share gene versions, so a chick is more likely to get two broken copies."
+      },
+      {
+       "type": "tf",
+       "q": "Inbreeding creates new harmful genes.",
+       "a": false,
+       "why": "It pairs up harmful versions that are already there.",
+       "flip": true
+      },
+      {
+       "q": "What does genetic diversity give a species?",
+       "o": [
+        "More chances that some birds can handle a new problem",
+        "More birds on every island",
+        "A longer breeding season",
+        "Bigger eggs"
+       ],
+       "a": 0,
+       "why": "Different gene versions mean different strengths when disease or change arrives."
+      },
+      {
+       "type": "multi",
+       "q": "Which actions protect genetic diversity?",
+       "o": [
+        "Letting one male father every chick",
+        "Moving birds between islands",
+        "Using DNA to choose pairs",
+        "Helping rare family lines breed"
+       ],
+       "a": [
+        1,
+        2,
+        3
+       ],
+       "why": "Mixing families and protecting rare lines keeps more versions. One father for everyone does the opposite."
+      },
+      {
+       "q": "Which pair is likely to raise the most genetically diverse chicks?",
+       "o": [
+        "A brother and sister",
+        "A father and daughter",
+        "Two chicks from the same nest",
+        "Two birds from different family lines"
+       ],
+       "a": 3,
+       "why": "The less related the parents, the more different the versions they pass on.",
+       "flip": true
+      }
+     ]
+    },
+    {
+     "v": [
+      {
+       "q": "What is a population bottleneck?",
+       "o": [
+        "A narrow path between islands",
+        "A year with no fruit",
+        "A sharp drop to a few birds, which loses gene versions",
+        "A nest with a small door"
+       ],
+       "a": 2,
+       "why": "Whatever versions the few survivors don't carry are gone."
+      },
+      {
+       "type": "order",
+       "q": "Put a bottleneck in order.",
+       "o": [
+        "A large group with many gene versions",
+        "Most of the birds die",
+        "A few survivors carry only some versions",
+        "The group grows, but with less variety"
+       ],
+       "why": "The numbers can come back. The lost versions can't."
+      },
+      {
+       "q": "The population grew from 51 to 325. What did not come back?",
+       "o": [
+        "The breeding season",
+        "The rimu trees",
+        "The gene versions lost in the crash",
+        "The chicks"
+       ],
+       "a": 2,
+       "why": "Growth copies the versions that are left. It can't restore lost ones.",
+       "flip": true
+      },
+      {
+       "type": "tf",
+       "q": "A bigger population always has more genetic diversity than a smaller one.",
+       "a": false,
+       "why": "A big group that grew from a few parents can be less diverse than a small, mixed one.",
+       "flip": true
+      },
+      {
+       "q": "Why was one male from the mainland so valuable?",
+       "o": [
+        "He carried gene versions the island birds didn't have",
+        "He was the loudest",
+        "He was the oldest",
+        "He could fly"
+       ],
+       "a": 0,
+       "why": "All but one of today's founders came from one island, so he added variety."
+      }
+     ]
+    },
+    {
+     "gen": [
+      {
+       "type": "mc",
+       "q": "The graph shows effective size for a group of {T} birds. Where is it highest?",
+       "params": [
+        {
+         "T": 40
+        },
+        {
+         "T": 60
+        },
+        {
+         "T": 100
+        }
+       ],
+       "calc": {
+        "half": "T/2"
+       },
+       "answer": "T/2",
+       "wrong": [
+        "T",
+        "T/10",
+        "T*0.9"
+       ],
+       "opt": "{} females",
+       "graph": {
+        "x": [
+         0,
+         "T",
+         "females"
+        ],
+        "y": [
+         0,
+         "T*1.15",
+         "effective size"
+        ],
+        "curves": [
+         {
+          "f": "4*x*(T - x)/T"
+         }
+        ]
+       },
+       "graph_why": {
+        "x": [
+         0,
+         "T",
+         "females"
+        ],
+        "y": [
+         0,
+         "T*1.15",
+         "effective size"
+        ],
+        "curves": [
+         {
+          "f": "4*x*(T - x)/T"
+         }
+        ],
+        "points": [
+         {
+          "x": "T/2",
+          "y": "T",
+          "label": "even split"
+         }
+        ]
+       },
+       "why": "The top of the curve is at an even split: {T} ÷ 2 = {ans}.",
+       "formula": "Ne = 4 × M × F ÷ (M + F)",
+       "where": [
+        [
+         "M",
+         "breeding males"
+        ],
+        [
+         "F",
+         "breeding females"
+        ]
+       ],
+       "steps": [
+        [
+         "find the top of the curve",
+         "the highest effective size"
+        ],
+        [
+         "go down: {T} ÷ 2 = {half}",
+         "an even split"
+        ]
+       ],
+       "wrong_why": [
+        "With only females, there are no fathers: the curve is at zero.",
+        "With so few females, the curve is still low.",
+        "With so few males, the curve is low again."
+       ]
+      },
+      {
+       "flip": true,
+       "type": "mc",
+       "q": "The graph is for {T} birds. With only {f} females, about what is the effective size?",
+       "params": [
+        {
+         "T": 100,
+         "f": 10
+        },
+        {
+         "T": 60,
+         "f": 6
+        }
+       ],
+       "calc": {
+        "m": "T - f",
+        "top": "4*(T - f)*f"
+       },
+       "answer": "4*f*(T - f)/T",
+       "wrong": [
+        "T",
+        "f",
+        "T/2 + f"
+       ],
+       "dp": 0,
+       "opt": "About {}",
+       "graph": {
+        "x": [
+         0,
+         "T",
+         "females"
+        ],
+        "y": [
+         0,
+         "T*1.15",
+         "effective size"
+        ],
+        "curves": [
+         {
+          "f": "4*x*(T - x)/T"
+         }
+        ]
+       },
+       "graph_why": {
+        "x": [
+         0,
+         "T",
+         "females"
+        ],
+        "y": [
+         0,
+         "T*1.15",
+         "effective size"
+        ],
+        "curves": [
+         {
+          "f": "4*x*(T - x)/T"
+         }
+        ],
+        "points": [
+         {
+          "x": "f",
+          "y": "4*f*(T - f)/T",
+          "label": "{f} females"
+         }
+        ]
+       },
+       "why": "4 × {m} × {f} ÷ {T} = {ans}.",
+       "formula": "Ne = 4 × M × F ÷ (M + F)",
+       "where": [
+        [
+         "M",
+         "breeding males"
+        ],
+        [
+         "F",
+         "breeding females"
+        ]
+       ],
+       "steps": [
+        [
+         "{T} − {f} = {m}",
+         "males"
+        ],
+        [
+         "4 × {m} × {f} = {top}",
+         "the top of the formula"
+        ],
+        [
+         "{top} ÷ {T} = {ans}",
+         "divide by all the birds"
+        ]
+       ],
+       "wrong_why": [
+        "That's the head count. It only counts fully with an even split.",
+        "That's the females alone.",
+        "That's halfway up the curve plus a bit. Read it at {f}."
+       ]
+      }
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "Effective size formula",
+     "Ne = 4 × M × F ÷ (M + F)"
+    ],
+    [
+     "What is inbreeding?",
+     "When closely related parents have young"
+    ],
+    [
+     "What is a bottleneck?",
+     "A sharp drop that loses gene versions for good"
+    ],
+    [
+     "Out of 100 kākāpō eggs, how many keep growing?",
+     "About 40"
+    ],
+    [
+     "When is effective size highest?",
+     "With an even split of males and females"
+    ],
+    [
+     "Can growth bring back lost gene versions?",
+     "No. It only copies the ones that are left"
+    ]
+   ],
+   "video": [
+    [
+     "N",
+     "Imagine you're holding one hundred kākāpō eggs. How many do you think will make it through the first days of growing? Pick a number before you go on.",
+     {
+      "rb": "big",
+      "b": [
+       "# 100 eggs",
+       "how many keep growing?"
+      ],
+      "think": 5
+     }
+    ],
+    [
+     "C",
+     "I'd say eighty."
+    ],
+    [
+     "N",
+     "About forty. Around forty never seem to start, and another twenty stop early.",
+     {
+      "b": [
+       "# Out of 100 eggs"
+      ],
+      "bars": [
+       [
+        "Laid",
+        100,
+        "100"
+       ],
+       [
+        "Start growing",
+        60,
+        "60"
+       ],
+       [
+        "Keep growing",
+        40,
+        "40"
+       ]
+      ],
+      "bars_y": "eggs"
+     }
+    ],
+    [
+     "A",
+     "Is that normal for a parrot?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "No. In other parrots, about ten to fifteen in a hundred never start. Something else is going on, and it's hidden in the family tree."
+    ],
+    [
+     "N",
+     "Scientists first blamed the fathers. Then they looked inside the eggs that seemed empty, and found that most had started to grow and stopped within days. The chicks were failing, not the fathers."
+    ],
+    [
+     "N",
+     "Two words. Inbreeding means the parents are closely related. Genetic diversity means how many different versions of genes a group carries.",
+     {
+      "b": [
+       "# Two words",
+       "inbreeding: related parents",
+       "diversity: gene versions"
+      ]
+     }
+    ],
+    [
+     "B",
+     "Why does it matter if the parents are related?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "Every animal carries a few broken copies of genes. Most of the time the other parent hands over a working copy, and nothing happens. Related parents often carry the same broken one, so the chick can get two."
+    ],
+    [
+     "C",
+     "But the population is growing. Doesn't that fix it?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "It helps, but it can't bring back versions that are already gone. All but one of the birds that started today's population came from a single island. That squeeze is called a bottleneck.",
+     {
+      "b": [
+       "# A bottleneck",
+       "many birds, then very few",
+       "lost gene versions stay lost"
+      ]
+     }
+    ],
+    [
+     "N",
+     "There's a second squeeze. It's not only how many birds you have. It's how evenly they split into mothers and fathers. That's the effective population size.",
+     {
+      "rb": "rules",
+      "card": "rules",
+      "b": [
+       "# Effective size, Ne",
+       "Ne = 4 × M × F ÷ (M + F)",
+       "M: males   F: females"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Your turn. You have ten males and ten females. Use the formula on the board. What's your group's effective size?",
+     {
+      "b": [
+       "# Your turn",
+       "10 males, 10 females",
+       "Ne = ?"
+      ],
+      "think": 12
+     }
+    ],
+    [
+     "A",
+     "Four times ten times ten is four hundred. Divided by twenty, that's twenty. So all of them count."
+    ],
+    [
+     "N",
+     "Yes. With an even split, every bird counts.",
+     {
+      "ba": [
+       "4 × 10 × 10 ÷ 20 = 20"
+      ],
+      "act": "nod"
+     }
+    ],
+    [
+     "N",
+     "Now the real group from nineteen ninety-five. Thirty-one males and twenty females.",
+     {
+      "rb": "ex",
+      "b": [
+       "# 1995: 31 males, 20 females"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Let's do the top first. Four times thirty-one times twenty is two thousand four hundred eighty.",
+     {
+      "ba": [
+       "1. 4 × 31 × 20 = 2,480"
+      ],
+      "cam": "board"
+     }
+    ],
+    [
+     "N",
+     "The bottom. Thirty-one plus twenty is fifty-one.",
+     {
+      "ba": [
+       "2. 31 + 20 = 51"
+      ],
+      "cam": "board"
+     }
+    ],
+    [
+     "N",
+     "Now you divide them. Fifty-one birds, but the group acts like about forty-nine.",
+     {
+      "ba": [
+       "3. 2,480 ÷ 51 = 48.6",
+       "= Acts like about 49 birds"
+      ],
+      "card": "answer",
+      "cam": "board"
+     }
+    ],
+    [
+     "B",
+     "That's almost the same as fifty-one. So why bother?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "Because it wasn't lopsided yet. Let's keep fifty-one birds and slide the number of females up and down. You can see the peak in the middle, where the split is even.",
+     {
+      "b": [
+       "# Always 51 birds"
+      ],
+      "graph": {
+       "x": [
+        0,
+        51,
+        "females out of 51"
+       ],
+       "y": [
+        0,
+        60,
+        "effective size"
+       ],
+       "curves": [
+        {
+         "f": "4*x*(51 - x)/51",
+         "label": ""
+        }
+       ],
+       "points": [
+        {
+         "x": 20,
+         "y": 48.6,
+         "label": "1995"
+        },
+        {
+         "x": 5,
+         "y": 18,
+         "label": "5 females"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "A",
+     "With only five females, fifty-one birds act like eighteen."
+    ],
+    [
+     "N",
+     "Picture it. Five mothers would pass on half of all the genes in the next generation. Almost every chick would have a half-brother or half-sister in the same small group."
+    ],
+    [
+     "N",
+     "And that's why too many sons was such a serious problem."
+    ],
+    [
+     "C",
+     "So what do people actually do about the eggs?",
+     {
+      "hand": true
+     }
+    ],
+    [
+     "N",
+     "They plan who meets whom, by moving birds between islands. They've used artificial insemination. And scientists have read the DNA of well over a hundred birds, to find the rarest family lines.",
+     {
+      "b": [
+       "# What helps",
+       "move birds between islands",
+       "artificial insemination",
+       "read their DNA"
+      ]
+     }
+    ],
+    [
+     "N",
+     "Two traps. First, a big count doesn't mean healthy genes. Second, inbreeding doesn't make new bad genes. It pairs up the ones that are already there.",
+     {
+      "rb": "trap",
+      "card": "trap",
+      "b": [
+       "# Watch for",
+       "! big count, so healthy genes",
+       "! inbreeding makes bad genes"
+      ]
+     }
+    ],
+    [
+     "N",
+     "There's good news too. This island group was cut off for about ten thousand years, and it seems to have lost some of its worst gene versions along the way.",
+     {
+      "emo": "sparkle"
+     }
+    ],
+    [
+     "N",
+     "Last one. You teach it. How can a population grow and still be in genetic trouble?",
+     {
+      "b": [
+       "# In your own words",
+       "Growing, but still in trouble?"
+      ],
+      "think": 12
+     }
+    ],
+    [
+     "B",
+     "Because you can make more birds, but you can't make the lost gene versions come back."
+    ],
+    [
+     "N",
+     "That's the whole course in one line. Count the birds, but protect the differences between them.",
+     {
+      "big": "Count the birds. Protect the differences."
+     }
+    ]
+   ]
+  }
+ ]
+}

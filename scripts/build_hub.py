@@ -7,7 +7,7 @@ upload it with upload_asset after the first publish, put the returned /_blob/...
 "url", rebuild and republish."""
 import os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import load, strip, esc, title_of, link, topic_link, part_name, json_for_script, TEMPLATES, die
+from common import load, strip, esc, title_of, link, topic_link, part_name, json_for_script, exam_items, exam_name, TEMPLATES, die
 
 def main(course_path, out_dir):
     c = load(course_path)
@@ -19,7 +19,7 @@ def main(course_path, out_dir):
     words = sum(len(l[1].split()) for t in T for l in t.get('video', []))
     vmin = round(words / 150) if words else 0
     nq, nc = sum(len(t['quiz']) for t in T), sum(len(t['cards']) for t in T)
-    mock = sum(min(2 if len(T) >= 10 else 3, len(t['quiz'])) for t in T)
+    mock, full = len(exam_items(c)), exam_name(c)
     os.makedirs(out_dir, exist_ok=True)
     # downloads
     dl_cards = []
@@ -42,8 +42,8 @@ def main(course_path, out_dir):
         return f'<div class="tool"><span class="kind">{esc(kind)}</span><h3>{esc(h)}</h3><p>{esc(p)}</p><a class="go" href="{esc(url)}">{esc(btn)}</a></div>'
     tools = []
     nv = sum(1 for t in T if t.get('video'))
-    if L['video']: tools.append(tool(f'Video · {nv} scenes, about {vmin} min', 'Topic videos', 'A professor and two students talk through each topic and work its example on a whiteboard, with captions and answer cards.', L['video'], 'Watch the videos'))
-    if L['study']: tools.append(tool(f'Interactive · {nq} questions + {nc} cards', 'Practice tests and flashcards', f'A multiple-choice test for each topic plus a {mock}-question mixed mock. Wrong answers teach the concept. A flashcard deck for each topic.', L['study'], 'Start practicing'))
+    if L['video']: tools.append(tool(f'Video · {nv} scenes, about {vmin} min', 'Topic videos', 'A teacher works each topic on the whiteboard while students at their desks ask the questions you might have. Graphs, “your turn” pauses, optional captions.', L['video'], 'Watch the videos'))
+    if L['study']: tools.append(tool(f'Interactive · {mock}-question {full.lower()}, {nq} topic questions, {nc} cards' if c['practice_exam']['questions'] else f'Interactive · {nq} questions, {nc} cards', 'Practice tests and flashcards', f'The {full.lower()} with every question ({mock}), plus a short test for each topic. Question types, numbers and graphs change every retry, and misses come back until you get them right.', L['study'], 'Start practicing'))
     if L['infographics']: tools.append(tool(f'Design · {len(T)} pages', 'Topic infographics', 'One page per topic: the big idea, rules, formulas, graphs, a worked example, traps and how it shows up on the exam.', L['infographics'], 'Open the infographics'))
     if L['doc']: tools.append(tool('Doc', 'Practice problems explained', c.get('doc_blurb') or 'The practice exam explained question by question, with every topic taught step by step.', L['doc'], 'Open the doc'))
     tools += dl_cards
@@ -51,7 +51,7 @@ def main(course_path, out_dir):
     pdf_dir = os.path.join(os.path.dirname(os.path.abspath(out_dir)), 'pdfs')
     PDFS = [('topic-sheets.pdf', 'Topic infographics', 'One page per topic, ready to print.'),
             ('flashcards.pdf', 'Flashcards', 'Eight cards a page, backs mirrored for double-sided printing; cut on the dashed lines.'),
-            ('practice-test.pdf', 'Practice test (clean)', 'Every topic\'s questions with an answer sheet, to take on paper.'),
+            ('practice-test.pdf', 'Practice test (clean)', 'The full practice exam and every topic\'s questions, with an answer sheet.'),
             ('practice-test-annotated.pdf', 'Practice test (annotated)', 'The same test with answers, explanations and worked steps.')]
     prints = []
     for f, label, blurb in PDFS:
@@ -65,10 +65,10 @@ def main(course_path, out_dir):
     # plan
     steps = []
     if L['video']: steps.append((f'<a href="{esc(L["video"])}">Watch the videos</a>', 'Play them all at 1.15× speed, or only the topics you\'re shaky on. Each one ends on its exam trap.', f'About {round(vmin / 1.15)} minutes'))
-    if L['study']: steps.append((f'<a href="{esc(L["study"])}">Take the mixed mock test</a>', f'{mock} questions across every topic. Each miss explains the idea behind it.', f'About {round(mock * 1)} minutes'))
+    if L['study']: steps.append((f'<a href="{esc(L["study"])}#full">Take the {esc(full.lower())}</a>', f'All {mock} questions. Your weakest topics come out on top at the end.', f'About {round(mock * 1)} minutes'))
     if any('practice' in d['label'].lower() for d in c.get('downloads', [])) and dl_cards:
         steps.append(('Check the annotated practice exam', 'For every miss, read the worked notes on that question in the PDF (download below).', 'About 20 minutes'))
-    if L['study']: steps.append((f'<a href="{esc(L["study"])}">Clear the flashcards</a>', 'Turn on “only unknown” and repeat until the deck is empty.', 'About 20 minutes'))
+    if L['study']: steps.append((f'<a href="{esc(L["study"])}#cards">Clear the flashcards</a>', 'Turn on “only unknown” and repeat until the deck is empty.', 'About 20 minutes'))
     if L['infographics'] or L['video']:
         u = L['infographics'] or L['video']
         steps.append((f'<a href="{esc(u)}">Patch the gaps</a>', 'Revisit each topic still fuzzy and redo its worked example on paper.', 'About 20 minutes'))
@@ -84,7 +84,8 @@ def main(course_path, out_dir):
         if key not in groups: groups[key] = []; order.append(key)
         links = []
         if L['video'] and t.get('video'): links.append(['Video', f'{L["video"]}#topic-{t["n"]}'])
-        info = topic_link(c, t, 'infographic', 'infographics')
+        if L['study']: links.append(['Test', f'{L["study"]}#topic-{t["n"]}'])
+        info = topic_link(c, t, 'infographic', 'infographics') or (f'{L["infographics"]}#topic-{t["n"]}' if L['infographics'] and L['infographics'] == link(c, 'sheets') else None)
         if info: links.append(['Infographic', info])
         groups[key].append({'n': t['n'], 'title': esc(t['title']), 'links': [[l, esc(u)] for l, u in links]})
     parts = [[esc(f'Part {k} · {c["parts"][k]}') if k in c['parts'] else '', groups[k]] for k in order]

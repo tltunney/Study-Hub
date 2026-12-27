@@ -18,7 +18,18 @@ def load(path):
         t.setdefault('links', {})
         t.setdefault('short', t['title'])
         t.setdefault('nav', t['short'])
+    pe = c.setdefault('practice_exam', {}); pe.setdefault('questions', [])
+    if not pe['questions'] and pe.get('file'):   # a long practice exam can live in its own file next to course.json
+        with open(os.path.join(c['_dir'], pe['file']), encoding='utf8') as f: pe['questions'] = json.load(f)
     return c
+
+def exam_items(c):
+    """The combined test: every question on the practice exam, in its order. Without one, every topic question."""
+    qs = c['practice_exam']['questions']
+    return [(q['topic'], q, q.get('src') or f'Q{i + 1}') for i, q in enumerate(qs)] if qs else [(t['n'], q, '') for t in c['topics'] for q in t['quiz']]
+
+def exam_name(c):
+    return c['practice_exam'].get('name') or f"Full practice {c['exam'].get('name', 'exam').lower()}"
 
 def strip(s):
     """Plain text from a field that may hold simple inline HTML."""

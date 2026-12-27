@@ -16,6 +16,7 @@ KEEP = {'AA_VI_01_PP': 'PP', 'AA_VI_02_FF': 'FF', 'AA_VI_03_TH': 'TH', 'AA_VI_04
         'HB_07_MouthSmile': 'smile', 'AU_06_CheekRaiser': 'cheek'}
 FACE = ('Eye', 'Jaw', 'Lip', 'Tongue', 'Mouth', 'Masseter', 'Caninus', 'Cheek', 'brow', 'Nose')
 FPS = 15
+HEAD = int(os.environ.get('HEAD_PX', 2048))   # face texture size: 2048 for people seen close up, 512 for the back row
 
 def fresh(): bpy.ops.wm.read_factory_settings(use_empty=True)
 def fbx(path):
@@ -49,7 +50,7 @@ def person(src, folder, out):
             bs = nt.nodes.new('ShaderNodeBsdfPrincipled'); ou = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(bs.outputs[0], ou.inputs[0])
             bs.inputs['Metallic'].default_value = 0; bs.inputs['Roughness'].default_value = .55 if part == 'head' else .8
             see = part in ('opacity', 'glasses')
-            col = tex(folder, 'color', part, 1024, tmp, 'RGBA' if see else 'RGB') or tex(folder, 'color', part + '_opacity', 256, tmp, 'RGBA')
+            col = tex(folder, 'color', part, HEAD if part == 'head' else 1024, tmp, 'RGBA' if see else 'RGB') or tex(folder, 'color', part + '_opacity', 256, tmp, 'RGBA')
             if col:
                 n = nt.nodes.new('ShaderNodeTexImage'); n.image = col; nt.links.new(n.outputs[0], bs.inputs['Base Color'])
                 if see: nt.links.new(n.outputs[1], bs.inputs['Alpha'])
@@ -77,23 +78,22 @@ def moves(src, out, clips):
         n = max(2, int((f1 - f0) / rate * FPS)); act = bpy.data.actions.new(name); ad.action = act
         if hasattr(ad, 'action_slot') and not ad.action_slot:
             ad.action_slot = act.slots.new(id_type='OBJECT', name='arm')
-        last = {}; keep = []
+        last = {}; keep = []; home = arm.matrix_world.inverted()
         for i in range(n + 1):
-            scn.frame_set(int(f0 + (f1 - f0) * i / n))
-            keep.append({b.name: s.pose.bones[b.name].matrix.copy() for b in bones if b.name in s.pose.bones})
+            scn.frame_set(int(f0 + (f1 - f0) * i / n)); bpy.context.view_layer.update()
+            keep.append({b.name: home @ s.matrix_world @ s.pose.bones[b.name].matrix for b in bones if b.name in s.pose.bones})
         for i, M in enumerate(keep):
             t = 1 + i * rate / FPS
             for b in bones:
                 if b.name not in M: continue
                 q = M[b.name].to_quaternion(); par = b.parent
-                if par and par.name in M: loc = M[par.name].to_quaternion().inverted() @ q
-                else: loc = q
+                loc = M[par.name].to_quaternion().inverted() @ q if par and par.name in M else q
                 rest = (par.bone.matrix_local.to_quaternion().inverted() if par else Quaternion()) @ b.bone.matrix_local.to_quaternion()
                 r = rest.inverted() @ loc
                 if b.name in last and r.dot(last[b.name]) < 0: r.negate()
                 last[b.name] = r.copy(); b.rotation_quaternion = r; b.keyframe_insert('rotation_quaternion', frame=t)
-                if not par:
-                    d = M[b.name].translation - keep[0][b.name].translation
+                if not par:   # hips: where they really are, so sitting people sit
+                    d = M[b.name].translation - b.bone.matrix_local.translation
                     b.location = b.bone.matrix_local.to_quaternion().inverted() @ d; b.keyframe_insert('location', frame=t)
         tr = ad.nla_tracks.new(); tr.name = name; tr.strips.new(name, 1, act); ad.action = None
         for o in snew: bpy.data.objects.remove(o)

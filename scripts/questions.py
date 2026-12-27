@@ -31,8 +31,19 @@ A quiz item in course.json takes one of three forms:
    instead of "which rose by more?", a decrease instead of an increase, "follows" instead of "violates".
 
 3. A single question: {"q", "o", "a", "why"}: allowed, but it repeats on every retry.
+
+Question types. Set "type" on a version (or a gen form); topic tests also rotate types on their own (rotate()):
+   mc     one right choice (the default)            tf     true or false: {"q": "claim", "a": true}
+   num    type the number (gen forms, or "ans": 12.5 on a written version, with "unit": "${}" or "{} units")
+   multi  choose every right answer: "a": [0, 2]    order  put the steps in order: "o" listed in the right order, no "a"
+"graph" (see graphs.py) goes on any version or gen form and is drawn above the question; "graph_why" replaces it in the
+explanation. "og": [spec, spec, …] draws each choice as a graph ("which graph shows …?").
 """
-import ast, math, operator, re
+import ast, math, operator, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from graphs import resolve, svg as graph_svg
+
+TYPES = ('mc', 'tf', 'num', 'multi', 'order')
 
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
        ast.Pow: operator.pow, ast.FloorDiv: operator.floordiv, ast.Mod: operator.mod,
@@ -97,7 +108,7 @@ def expand(item, where='question'):
         if any(not any(v.get('notes', [])) for v in vers): notes.append(f'{where}: no "wrong_why" (the explainer can\'t say what each wrong choice got wrong)')
         if any(not v.get('formula') for v in vers): notes.append(f'{where}: no "formula" (the blank equation shown under the question)')
         elif any(not v.get('where') for v in vers): notes.append(f'{where}: no "where" (what each symbol in the formula means)')
-        return [{k: v[k] for k in ('q', 'o', 'a', 'why', 'notes', 'steps', 'formula', 'where') if k in v} for v in vers], probs, notes
+        return [{k: v[k] for k in ('q', 'o', 'a', 'why', 'notes', 'steps', 'formula', 'where', 'type', 'ans', 'near', 'unit', 'graph', 'graph_why') if k in v} for v in vers], probs, notes
     vers = item['v'] if 'v' in item else [item]
     if len(vers) > 1 and sum(1 for v in vers if v.get('flip')) < 2:
         notes.append(f'{where}: fewer than 2 versions ask the opposite side ("flip": true)')
@@ -132,6 +143,10 @@ def gen_versions(g, where):
                 if g.get('steps'): v['steps'] = [[fill(x[0], env), fill(x[1], env)] if isinstance(x, list) else fill(x, env) for x in g['steps']]
                 if g.get('formula'): v['formula'] = g['formula']   # the blank equation, shown before answering
                 if g.get('where'): v['where'] = g['where']       # what each symbol means: [["rate", "liters lost per minute"], ...]
+                v['ans'] = ans; v['unit'] = g.get('opt', '{}'); v['near'] = [[w, notes_all[i + 1]] for i, w in enumerate(wrong)]   # so a typed answer can be told what went wrong
+                if g.get('type'): v['type'] = g['type']
+                for key in ('graph', 'graph_why'):
+                    if g.get(key): v[key] = graph_svg(resolve(g[key], env))
                 vers.append(v)
             except Exception as e:
                 probs.append(f'{W}: {e}')
@@ -140,22 +155,67 @@ def gen_versions(g, where):
 def check_written(vers, where, probs, notes):
     for i, v in enumerate(vers):
         W = f'{where} version {i + 1}'
-        o = v.get('o', [])
+        o = v.get('o', []); ty = v.get('type', 'mc')
+        if ty not in TYPES: probs.append(f'{W}: type must be one of {", ".join(TYPES)}'); continue
+        if not v.get('why'): probs.append(f'{W}: why is missing')
+        if ty == 'tf':
+            if not isinstance(v.get('a'), bool): probs.append(f'{W}: a true/false answer must be true or false')
+            continue
+        if ty == 'num':
+            if not isinstance(v.get('ans'), (int, float)): probs.append(f'{W}: "ans" must be the number')
+            continue
+        if ty == 'order':
+            if not 3 <= len(o) <= 7 or len(set(o)) != len(o): probs.append(f'{W}: needs 3–7 different steps, in the right order')
+            continue
+        if ty == 'multi':
+            if not (isinstance(v.get('a'), list) and v['a'] and len(v['a']) < len(o) and all(isinstance(x, int) and 0 <= x < len(o) for x in v['a'])): probs.append(f'{W}: "a" must list every right choice (and leave at least one wrong)')
+            if len(set(o)) != len(o): probs.append(f'{W}: duplicate options')
+            continue
+        if v.get('og') and len(v['og']) != len(o): probs.append(f'{W}: "og" needs one graph per choice')
         if not 2 <= len(o) <= 5: probs.append(f'{W}: needs 2–5 options')
         if not isinstance(v.get('a'), int) or not 0 <= v['a'] < len(o): probs.append(f'{W}: answer index a={v.get("a")} out of range')
         if len(set(o)) != len(o): probs.append(f'{W}: duplicate options')
-        if not v.get('why'): probs.append(f'{W}: why is missing')
-    if len({v.get('q', '') + '|' + '|'.join(v.get('o', [])) for v in vers}) != len(vers): probs.append(f'{where}: two versions are identical')
+    if len({v.get('q', '') + '|' + '|'.join(v.get('o', [])) + str(v.get('ans', '')) + str(v.get('graph', '')) for v in vers}) != len(vers): probs.append(f'{where}: two versions are identical')
     out = []
     for v in vers:
         ww = v.get('wrong_why') or {}
         if isinstance(ww, list): ww = {str(i): x for i, x in enumerate(ww) if x}
-        d = {'q': v['q'], 'o': v['o'], 'a': v['a'], 'why': v['why'], 'notes': [ww.get(str(i), '') for i in range(len(v.get('o', [])))]}
+        ty = v.get('type', 'mc'); o = v.get('o', []); a = v.get('a')
+        if ty == 'tf': o, a = ['True', 'False'], 0 if a is True else 1
+        if ty == 'order': a = list(range(len(o)))
+        d = {'q': v.get('q', ''), 'o': o, 'a': a, 'why': v.get('why', ''), 'notes': [ww.get(str(i), '') for i in range(len(o))]}
+        if ty != 'mc': d['type'] = ty
+        if ty == 'num': d['ans'] = v.get('ans'); d['unit'] = v.get('unit', '{}'); d['near'] = v.get('near', []); d['a'] = 0; d['o'] = [d['unit'].replace('{}', num(v.get('ans') or 0, 2 if '$' in d['unit'] and abs((v.get('ans') or 0) % 1) > 1e-9 else None))]
+        try:
+            for key in ('graph', 'graph_why'):
+                if v.get(key): d[key] = graph_svg(resolve(v[key], {}))
+            if v.get('og'): d['og'] = [graph_svg(resolve(g, {})) for g in v['og']]
+        except Exception as e: probs.append(f'{where}: graph: {e}')
         if v.get('steps'): d['steps'] = v['steps']
         if v.get('formula'): d['formula'] = v['formula']
         if v.get('where'): d['where'] = v['where']
         out.append(d)
     return out, probs, notes
+
+def as_tf(v, seed):
+    """The same question as a true/false claim: the right answer, or one of the real mistakes."""
+    wrong = [i for i in range(len(v['o'])) if i != v['a']]
+    true = seed % 2 == 0; j = v['a'] if true else (sorted(wrong, key=lambda i: not v['notes'][i])[seed // 2 % max(1, sum(1 for i in wrong if v['notes'][i]) or len(wrong))])
+    d = {k: x for k, x in v.items() if k not in ('ans', 'near', 'unit', 'og')}
+    d.update(type='tf', claim=v['o'][j], right=v['o'][v['a']], o=['True', 'False'], a=0 if true else 1,
+             notes=['' if true else v['notes'][j], f'The claim is right: the answer is {v["o"][v["a"]]}.' if true else ''])
+    return d
+
+def rotate(vers, slot):
+    """Topic tests change type as well as numbers: on attempt i, question k is (k + i) steps along its cycle."""
+    out = []
+    for i, v in enumerate(vers):
+        turn = (slot + i) % 3
+        if v.get('type') or v.get('og') or turn == 0: out.append(v)
+        elif 'ans' in v and turn == 1: out.append(dict(v, type='num'))
+        elif turn == 2 or 'ans' not in v and turn == 1 and slot % 2: out.append(as_tf(v, slot * 3 + i))
+        else: out.append(v)
+    return out
 
 if __name__ == '__main__':
     import json, sys

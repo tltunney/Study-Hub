@@ -5,7 +5,7 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { console.error('needs playwright: npm i -g playwright'); process.exit(2); }
 const file = path.resolve(process.argv[2] || ''), play = process.argv.includes('--play');
 // serve the page's folder over http: the 3D stage needs a real origin to read its own figure files
-const http = require('http'), root = path.dirname(file), TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.png': 'image/png'};
+const http = require('http'), root = path.dirname(file), TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary'};
 const server = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0].split('#')[0]));
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, {'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Content-Security-Policy': "default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'"});  // like a published artifact
@@ -31,12 +31,14 @@ const shots = process.argv.includes('--shots') ? path.resolve(process.argv[proce
   const last = S[S.length - 1];
   await p.goto(URL + '#topic-' + last); await p.waitForTimeout(400);
   const deep = await p.evaluate(n => document.getElementById('title').textContent === window.__ep.S.find(s => s.tn === n).title, last);
-  // the cast: files load, and every mouth really moves (compression once flattened them without an error)
+  // the cast: the teacher and three students load, every mouth really moves (compression once flattened them
+  // without an error), and the classmates are in their seats
   let cast = 'n/a', voice = 'n/a';
   if (is3d) {
     await p.goto(URL); const ok = await p.waitForFunction('window.__ep.A.ready()', null, { timeout: 90000 }).then(() => true, () => false);
     const f = ok ? await p.evaluate(() => window.__ep.A.faces()) : [];
-    cast = ok && f.length === 3 && f.every(x => +x.split(':')[1] > 0.01) ? 'ok (' + f.join(', ') + ')' : 'FAILED ' + (f.join(', ') || 'did not load');
+    const full = ok && await p.waitForFunction('window.__ep.A.people() === 7', null, { timeout: 90000 }).then(() => true, () => false);
+    cast = full && ['prof', 'maya', 'leo', 'sam'].every(n => f.some(x => x.startsWith(n + ':') && +x.split(':')[1] > 0.01)) ? 'ok (' + f.join(', ') + ')' : 'FAILED ' + (f.join(', ') || 'did not load');
     // the first lesson read by a stand-in for the Claude voice, at high speed, through every "your turn" pause
     const q = await b.newPage({ viewport: { width: 420, height: 800 } }); q.on('pageerror', e => errs.push(e.message));
     await q.addInitScript(() => { const h = {}; let run = 0; window.READ = [];

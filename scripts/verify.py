@@ -84,10 +84,15 @@ def main(path, build=None):
             for j, v in enumerate(vers):
                 W_ = f'{P} question {i+1} version {j+1}'
                 check_text(W_ + ' explanation', v['why'])
-                for s in v.get('steps', []): check_text(W_ + ' step', s)
-                right = numbers(v['o'][v['a']]) if re.fullmatch(r'\s*' + NUM + r'(\s*\w+)?\s*', strip(v['o'][v['a']])) else set()
+                for s in v.get('steps', []): check_text(W_ + ' step', s[0] if isinstance(s, list) else s)
+                right = numbers(v['o'][v['a']]) if isinstance(v['a'], int) and re.fullmatch(r'\s*' + NUM + r'(\s*\w+)?\s*', strip(v['o'][v['a']])) else set()
                 if right and not (right & numbers(v['why'])) and not any(right & numbers(s) for s in v.get('steps', [])):
                     W.append(f'{W_}: the explanation never states the right answer ({strip(v["o"][v["a"]])})')
+        if t is c['topics'][-1]:
+            for i, q in enumerate(c['practice_exam']['questions']):
+                for j, v in enumerate(expand(q)[0]):
+                    check_text(f'practice exam question {i+1} version {j+1}', v['why'])
+                    for s in v.get('steps', []): check_text(f'practice exam question {i+1} version {j+1} step', s[0] if isinstance(s, list) else s)
         # video: whiteboard lines, bars, plots, answer agreement
         board, video_nums = [], set()
         for k, line in enumerate(t.get('video', [])):

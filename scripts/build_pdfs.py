@@ -2,17 +2,18 @@
 Usage: python3 build_pdfs.py course.json BUILD_DIR [--forms N]
 Needs BUILD_DIR/sheets (build_sheets.py first) and Chrome via Playwright (node).
 --forms N: put the first N versions of every question in the tests (Form A, B, ...); default 1."""
-import json, os, re, subprocess, sys, tempfile, html as H
+import json, os, random, re, subprocess, sys, tempfile, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import load, strip, esc, title_of, die
-from questions import expand
+from common import load, strip, esc, title_of, exam_name, die
+from questions import expand, rotate
+from graphs import CSS as GRAPH_CSS
 
 PRINT_CSS = """@page{size:letter;margin:.55in .6in}body{font:11pt/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;margin:0}
 h1{font-size:20pt;margin:0 0 4pt}h2{font-size:13.5pt;margin:16pt 0 6pt;color:#1240e0;break-after:avoid}.sub{color:#555;margin:0 0 12pt}
 .q{break-inside:avoid;margin:0 0 11pt}.qt{font-weight:600;margin:0 0 3pt}.fx{margin:2pt 0 4pt;padding:4pt 8pt;background:#eef2ff;border-radius:5pt;font-size:10pt}
 .fx b{font-size:11pt}.o{margin:1pt 0 0 14pt}.o.r{font-weight:700;color:#15803d}.o.r::after{content:"  ✓"}.why{margin:3pt 0 0 14pt;font-size:10pt;color:#333}
 .st{margin:3pt 0 0 14pt;font:10pt/1.5 ui-monospace,Menlo,Consolas,monospace}.st div span{color:#666;font-family:system-ui,sans-serif}
-.key{columns:4;font-size:10pt}.blank{display:inline-block;width:42pt;border-bottom:1px solid #999}"""
+.key{columns:4;font-size:10pt}.cl{margin:2pt 0 4pt;padding:3pt 8pt;border-left:3pt solid #1240e0;font-weight:600}.qt i{font-weight:400;color:#555}.ogs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6pt}.blank{display:inline-block;width:42pt;border-bottom:1px solid #999}""" + GRAPH_CSS + ".graph{max-width:3.4in;margin:2pt 0 5pt}.ogs .graph{max-width:100%}"
 
 def chrome_pdf(html_path, pdf_path):
     js = f"""const {{chromium}}=require('playwright');const fs=require('fs');
@@ -46,29 +47,41 @@ def flashcards_html(c):
     return ''.join(out), css, len(cards)
 
 def test_html(c, annotated, forms):
-    L = 'ABCDE'
+    """The full practice exam (every question on it), then each topic's questions. Later forms use the next versions."""
+    L = 'ABCDEFG'
     body = [f'<h1>{esc(title_of(c))}: practice test{" — annotated" if annotated else ""}</h1>',
-            f'<p class="sub">{"Answers, explanations and worked steps." if annotated else "Circle one answer per question. Show your work."}'
+            f'<p class="sub">{"Answers, explanations and worked steps." if annotated else "Show your work. The answer sheet is at the end."}'
             f'{" Forms: " + ", ".join(L[:forms]) + " (same questions, new numbers)." if forms > 1 else ""}</p>']
-    key = []
+    key, num = [], 0
+    def put(item, f, slot, spin):
+        nonlocal num
+        vers = expand(item)[0]; vers = rotate(vers, slot) if spin else vers
+        v = vers[f % len(vers)]; ty = v.get('type', 'mc'); num += 1; o, a = v['o'], v['a']
+        order = list(range(len(o)))
+        if ty in ('mc', 'multi', 'order'): random.Random(num * 31 + f * 7 + len(v['q'])).shuffle(order)
+        o = [o[k] for k in order]; back = lambda k: order.index(k)
+        ans = {'mc': lambda: L[back(a)], 'tf': lambda: 'True' if a == 0 else 'False', 'multi': lambda: ', '.join(sorted(L[back(k)] for k in a)),
+               'num': lambda: v['o'][0], 'order': lambda: ', '.join(L[back(k)] for k in a)}[ty]()
+        fx = f'<div class="fx"><b>{v["formula"]}</b>' + (''.join(f'<br>{sym}: {m}' for sym, m in v.get('where') or [])) + '</div>' if v.get('formula') else ''
+        hit = set() if not annotated else {back(a)} if ty == 'mc' else {back(k) for k in a} if ty == 'multi' else set()
+        ask = {'tf': 'True or false?', 'multi': 'Choose every right answer.', 'num': 'Write the number.', 'order': 'Put these in order.'}.get(ty, '')
+        g = v.get('graph') or ''
+        opts = '<div class="o">True &nbsp; / &nbsp; False</div>' if ty == 'tf' else '' if ty == 'num' else '<div class="ogs">' + ''.join(f'<div class="o{" r" if k in hit else ""}">{L[k]}. {x}{v["og"][order[k]] if v.get("og") else ""}</div>' for k, x in enumerate(o)) + '</div>' if v.get('og') else ''.join(f'<div class="o{" r" if k in hit else ""}">{L[k]}. {x}</div>' for k, x in enumerate(o))
+        extra = ''
+        if annotated:
+            extra = (f'<div class="o r">{ans}</div>' if ty in ('tf', 'num', 'order') else '') + (v.get('graph_why') or '') + f'<div class="why">{v["why"]}</div>'
+            if v.get('steps'): extra += '<div class="st">' + ''.join(f'<div>{x[0]} <span>— {x[1]}</span></div>' if isinstance(x, list) else f'<div>{x}</div>' for x in v['steps']) + '</div>'
+        body.append(f'<div class="q"><p class="qt">{num}. {v["q"]}{" <i>" + ask + "</i>" if ask else ""}</p>{"<p class=cl>Claim: " + v["claim"] + "</p>" if v.get("claim") else ""}{g}{fx}{opts}{extra}</div>')
+        key.append(f'{L[f] if forms > 1 else ""}{num}. {ans}' if annotated else f'{num}. <span class="blank"></span>')
     for f in range(forms):
         if forms > 1: body.append(f'<h2 style="font-size:16pt;color:#111">Form {L[f]}</h2>')
         num = 0
+        if c['practice_exam']['questions']:
+            body.append(f'<h2>{esc(exam_name(c))}: all {len(c["practice_exam"]["questions"])} questions</h2>')
+            for item in c['practice_exam']['questions']: put(item, f, 0, False)
         for t in c['topics']:
             body.append(f'<h2>Topic {t["n"]}: {t["title"]}</h2>')
-            for item in t['quiz']:
-                vers, _, _ = expand(item); v = vers[f % len(vers)]; num += 1
-                fx = ''
-                if v.get('formula'):
-                    fx = f'<div class="fx"><b>{v["formula"]}</b>' + (''.join(f'<br>{sym}: {m}' for sym, m in v.get('where') or [])) + '</div>'
-                opts = ''.join(f'<div class="o{" r" if annotated and k == v["a"] else ""}">{L[k]}. {o}</div>' for k, o in enumerate(v['o']))
-                extra = ''
-                if annotated:
-                    extra = f'<div class="why">{v["why"]}</div>'
-                    if v.get('steps'):
-                        extra += '<div class="st">' + ''.join(f'<div>{x[0]} <span>— {x[1]}</span></div>' if isinstance(x, list) else f'<div>{x}</div>' for x in v['steps']) + '</div>'
-                body.append(f'<div class="q"><p class="qt">{num}. {v["q"]}</p>{fx}{opts}{extra}</div>')
-                key.append(f'{L[f] if forms > 1 else ""}{num}. {L[v["a"]]}' if annotated else f'{num}. <span class="blank"></span>')
+            for k, item in enumerate(t['quiz']): put(item, f, k, item.get('types', True))
     body.append('<h2>Answer key</h2>' if annotated else '<h2>Answer sheet</h2>')
     body.append('<div class="key">' + '<br>'.join(key) + '</div>')
     return ''.join(body)

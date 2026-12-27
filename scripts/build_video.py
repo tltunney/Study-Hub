@@ -17,14 +17,16 @@ import hashlib, html as H, json, os, re, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import load, strip, esc, title_of, part_label, link, fig_path, KIT, die
 from questions import ev
+from graphs import resolve
 import base64
 
 RB = {'big': 'Big idea', 'rules': 'Key rules', 'ex': 'Worked example', 'trap': 'Exam traps'}
-WHO = {'N': 'prof', 'A': 'maya', 'B': 'leo'}
-HOME = {'prof': [90, 1], 'maya': [562, -1], 'leo': [618, -1]}
+WHO = {'N': 'prof', 'A': 'maya', 'B': 'leo', 'C': 'sam'}
+HOME = {'prof': [90, 1], 'maya': [540, -1], 'leo': [582, -1], 'sam': [622, -1]}
 CAST = ("ANIM.cast({prof:{n:'Prof',h:0.95,w:1.05,g:'f',coat:'#2b4c7e',skin:'#e8c4a4',hair:'#9a9a9a',hs:'bun',x:['specs']},"
         "maya:{n:'Maya',h:0.84,w:1,g:'f',coat:'#d9590f',skin:'#b98466',hair:'#24170f',hs:'bun'},"
-        "leo:{n:'Leo',h:0.9,w:1,g:'m',coat:'#15803d',leg:'#2e3a48',skin:'#f0c8a8',hair:'#5a3a1a',hs:'short',x:['notebook']}});")
+        "leo:{n:'Leo',h:0.9,w:1,g:'m',coat:'#15803d',leg:'#2e3a48',skin:'#f0c8a8',hair:'#5a3a1a',hs:'short',x:['notebook']},"
+        "sam:{n:'Sam',h:0.9,w:1,g:'m',coat:'#475d7c',leg:'#2e3a48',skin:'#7a4f35',hair:'#1c1512',hs:'short'}});")
 CLASSROOM = ('<rect width="640" height="280" fill="#e6e1d6"/><rect x="0" y="0" width="640" height="12" fill="#cbc3b3"/>'
              '<rect x="528" y="52" width="90" height="66" fill="#cfe3f0" stroke="#8a7f70" stroke-width="5"/><line x1="573" y1="52" x2="573" y2="118" stroke="#8a7f70" stroke-width="3"/>'
              '<circle cx="52" cy="76" r="18" fill="#fff" stroke="#5b5f66" stroke-width="3"/><line x1="52" y1="76" x2="52" y2="64" stroke="#333" stroke-width="2"/><line x1="52" y1="76" x2="61" y2="80" stroke="#333" stroke-width="2"/>'
@@ -61,7 +63,7 @@ def episode(c):
         for k, (spk, text, o) in enumerate(sc):
             b, actor = {}, WHO[spk]
             if k == 0:
-                b['mv'] = {'maya': HOME['maya'], 'leo': HOME['leo']}
+                b['mv'] = {k: HOME[k] for k in ('maya', 'leo', 'sam')}
             if 'b' in o or 'ba' in o:
                 board = list(o['b']) if 'b' in o else board + list(o['ba'])
                 pid = f'b{n}_{k}'
@@ -71,7 +73,7 @@ def episode(c):
             emo = o.get('emo') or ('?' if spk != 'N' and text.rstrip().endswith('?') else None)
             if emo: b['emo'] = {actor: emo}
             act = o.get('act') or ('point' if actor == 'prof' and ('b' in o or 'ba' in o) else None)
-            if act: b['act'] = {actor: act}
+            if act in ('point', 'wave'): b['act'] = {actor: act}      # the flat cast knows fewer gestures than the 3D one
             if o.get('rb'):
                 b['rb'] = f"Topic {n} · {RB[o['rb']]}"
                 at.setdefault(o['rb'], k)
@@ -98,14 +100,17 @@ def episode(c):
         ch = ' · '.join(x for x in [f'Topic {n}', part_label(c, t), t.get('lecture', '')] if x)
         S.append({'tn': n, 'ch': ch, 'title': t['title'], 'nav': f"{n} · {t['nav']}", 'lines': [[s, x] for s, x, _ in sc],
                   'cards': cards, 'art': art,
-                  'anim': {'bg': 'classroom', 'cast': {'prof': HOME['prof'], 'maya': [700, -1], 'leo': [760, -1]}, 'beats': beats}})
+                  'anim': {'bg': 'classroom', 'cast': {'prof': HOME['prof'], 'maya': [700, -1], 'leo': [760, -1], 'sam': [800, -1]}, 'beats': beats}})
         LINES.append([[s, speak(c, x)] + ([o['think']] if o.get('think') else []) for s, x, o in sc])
     js.append('var S=' + json.dumps(S, ensure_ascii=False) + ';')
     return '\n'.join(js) + '\n', S, LINES
 
-PEOPLE = {'cast': {'prof': {'js': 'people/prof.js', 'moves': 'f'}, 'maya': {'js': 'people/maya.js', 'moves': 'f'}, 'leo': {'js': 'people/leo.js', 'moves': 'm'}},
-          'moves': {'f': 'people/moves-f.js', 'm': 'people/moves-m.js'}}
-CAMS = {'wide', 'board', 'screen', 'props', 'plot', 'space', 'prof', 'maya', 'leo'}
+PEOPLE = {'cast': {k: {'js': f'people/{k}.js', 'moves': m} for k, m in
+                   dict(prof='moves-f', maya='sit-f', leo='sit-m', sam='sit-m', d1='sit-f', d2='sit-m', d3='sit-f').items()},   # d1–d3: classmates
+          'moves': {k: f'people/{k}.js' for k in ('moves-f', 'sit-f', 'sit-m')}}
+ROOM = {'js': 'room/room.js', 'light': 'room/light.webp'}
+FONT = [['vendor/marker.woff2', 'U+0000-00FF,U+2010-2027,U+2212'], ['vendor/marker-ext.woff2', 'U+0100-02FF,U+1E00-1EFF']]
+CAMS = {'wide', 'class', 'board', 'graph', 'screen', 'props', 'plot', 'space', 'over', 'prof', 'maya', 'leo', 'sam'}
 
 def glb_js(src, name):
     """A model as a .js file the page can load (artifacts don't serve .glb): textures it names are embedded first."""
@@ -156,16 +161,19 @@ def envelope(mp3):
     v = np.clip(rms / (np.percentile(rms, 95) + 1e-6), 0, 1)
     return base64.b64encode((v * 255).astype(np.uint8).tobytes()).decode()
 
+def board_graph(g):
+    """A graph for the whiteboard: numbers worked out here, so the page only draws."""
+    return resolve(g, {}) if g else None
+
 def episode3d(c):
-    """Beats for the 3D stage: who speaks, whiteboard lines, wall-screen figure, camera, gestures, 3D bars and pop-up text."""
+    """Beats for the 3D stage: who speaks, the whiteboard and its graph, raised hands, camera, gestures, wall screen."""
     S, LINES = [], []
     for t in [t for t in c['topics'] if t.get('video')]:
         n, sc = t['n'], [l if len(l) == 3 else [l[0], l[1], {}] for l in t['video']]
-        board, beats, at, recent, ex_seen, bars_on, in_space = [], [], {'big': 0}, [], False, False, False
+        board, beats, at, recent, ex_seen, in_space, graph_on, plot_on = [], [], {'big': 0}, [], False, False, False, False
         nfig = len(t['figures'][:2])
         for k, (spk, text, o) in enumerate(sc):
-            actor = WHO[spk]
-            b = {'sp': actor}
+            actor = WHO[spk]; b = {'sp': actor}
             changed = 'b' in o or 'ba' in o
             if changed:
                 board = list(o['b']) if 'b' in o else board + list(o['ba'])
@@ -173,48 +181,50 @@ def episode3d(c):
             if o.get('rb'):
                 b['rb'] = f"Topic {n} · {RB[o['rb']]}"
                 at.setdefault(o['rb'], k)
-            for cd in ([o['card']] if isinstance(o.get('card'), str) else o.get('card', [])):
-                at[cd] = k
+            if o.get('rb') == 'rules' and nfig: b['screen'] = 0        # until then the wall screen shows the title, not the answer
+            for cd in ([o['card']] if isinstance(o.get('card'), str) else o.get('card', [])): at[cd] = k
             first_ex = o.get('rb') == 'ex' and not ex_seen
             if first_ex:
                 ex_seen = True
                 if nfig > 1: b['screen'] = 1
-            # classroom → void space: on by default for the worked example, back for the traps (override with "space")
-            if 'space' in o: want = bool(o['space'])
-            elif o.get('rb') == 'ex' and c.get('void', True): want = True
-            elif o.get('rb') in ('trap', 'big', 'rules'): want = False
-            else: want = in_space
+            want = bool(o['space']) if 'space' in o else True if o.get('rb') == 'ex' and c.get('void') else False if o.get('rb') in ('trap', 'big', 'rules') else in_space
+            if o.get('plot') and 'space' not in o: want = True      # a 3D graph opens the void space around it…
+            elif in_space and 'plot' not in o and 'space' not in o and changed: want = False   # …and the next thing on the board closes it
             if want != in_space:
                 b['space'] = want; in_space = want
-                if not want:   # leaving the void: its graph, models and chart go with it
+                if not want:
                     for k_ in ('plot', 'show', 'bars'):
                         if k_ not in o: b[k_] = None
-                    bars_on = False
-                if not o.get('cam'): o = dict(o, cam='space' if want else 'wide')
             if 'plot' in o: b['plot'] = plot_points(o['plot']) if o['plot'] else None
             if 'show' in o: b['show'] = o['show']
-            if 'bars' in o:
-                b['bars'] = o['bars']; bars_on = bool(o['bars'])
-            elif 'b' in o and bars_on:
-                b['bars'] = None; bars_on = False  # a fresh board means a new idea: clear the chart
+            g = {'bars': o['bars'], 'y': o.get('bars_y', '')} if o.get('bars') and not in_space else o.get('graph')
+            if o.get('bars') and in_space: b['bars'] = o['bars']
+            if g: b['graph'] = board_graph(g); graph_on = True
+            elif graph_on and ('graph' in o or 'bars' in o or 'b' in o): b['graph'] = None; graph_on = False   # a fresh board clears the graph
+            if o.get('hand'): b['hand'] = True if o['hand'] is True else [WHO.get(x, x) for x in o['hand']]
             if o.get('big'): b['big'] = o['big']
+            plot_on = bool(o['plot']) if 'plot' in o else plot_on and in_space
             if o.get('cam') in CAMS: cam = o['cam']
             elif k == 0: cam = 'wide'
-            elif o.get('plot'): cam = 'plot'
-            elif o.get('bars') or o.get('big') or o.get('show'): cam = 'props'
+            elif o.get('plot') or in_space and plot_on: cam = 'plot'   # stay on the 3D graph while they talk about it
+            elif g and not want: cam = 'graph'
+            elif 'space' in b: cam = 'space' if want else 'wide'
+            elif g: cam = 'graph'
+            elif o.get('show'): cam = 'props'
             elif changed: cam = 'board'
             elif first_ex and nfig: cam = 'screen'
-            elif len(recent) >= 3 and all(r not in ('wide',) for r in recent[-3:]) and k % 4 == 0: cam = 'wide'
-            else: cam = actor
-            recent.append(cam)
-            b['cam'] = cam
+            elif o.get('hand') is True: cam = actor
+            elif o.get('think'): cam = 'class'
+            elif spk != 'N': cam = actor
+            elif sc[k - 1][0] != 'N' and recent[-1:] != ['over'] and k % 2: cam = 'over'      # answering a student: over the shoulder
+            elif len(recent) >= 3 and not {'wide', 'class'} & set(recent[-3:]): cam = 'wide' if k % 2 else 'class'
+            else: cam = 'prof'
+            recent.append(cam); b['cam'] = cam
             emo = o.get('emo') or ('?' if spk != 'N' and text.rstrip().endswith('?') else None)
             if emo: b['emo'] = {actor: emo}
-            act = o.get('act') or ('point' if actor == 'prof' and changed else None)
-            if act: b['act'] = {actor: act}
+            if o.get('act'): b['act'] = {actor: o['act']}
             beats.append([k, b])
-        if n == c['topics'][-1]['n']:
-            beats[-1][1]['act'] = {'prof': 'wave', 'maya': 'wave', 'leo': 'wave'}
+        if n == c['topics'][-1]['n']: beats[-1][1].setdefault('act', {})['prof'] = 'wave'
         S.append({'tn': n, 'beats': beats, 'at': at, 'sc': sc, 't': t,
                   'screens': [f'fig/{os.path.basename(f["file"])}' for f in t['figures'][:2]]})
         LINES.append([[s, speak(c, x)] + ([o['think']] if o.get('think') else []) for s, x, o in sc])
@@ -308,8 +318,8 @@ def main():
         used = sorted({it['m'] for x in S3 for _, bt in x['beats'] for it in (bt.get('show') or [])})
         for m in used:
             if m not in MAN: die(f'unknown model "{m}" (see scripts/video_kit/assets/manifest.json)')
-        S = [scene_meta(c, x['t'], x['sc'], x['at'], {'screens': x['screens'], 'beats': x['beats'], 'assets': 'assets/',
-                                                       'models': {m: dict(MAN[m], js=f'assets/{m}.js') for m in used}, 'people': PEOPLE}) for x in S3]
+        S = [scene_meta(c, x['t'], x['sc'], x['at'], {'screens': x['screens'], 'title': x['t']['title'], 'beats': x['beats'], 'assets': 'assets/',
+                                                       'models': {m: dict(MAN[m], js=f'assets/{m}.js') for m in used}, 'people': PEOPLE, 'room': ROOM, 'font': FONT}) for x in S3]
         ep = None  # written after the voices, with lip-sync data
     else:
         ep, S, LINES = episode(c)
@@ -349,7 +359,7 @@ def main():
     title = title_of(c)
     mins = round(sum(sc[-1][1] for sc in cues) / 60)
     search = (f'A narrated, animated video player for {c["course"].get("name") or c["course"]["code"]} exam review: {len(S)} narrated 3D lessons, '
-              'one per topic, where a professor and two students work examples on a whiteboard, with synced captions, study cards and graphs. '
+              'one per topic, where a teacher answers a class of students at their desks and works examples and graphs on a whiteboard, with captions and study cards. '
               'Also called an explainer video series or animated study podcast.')
     rep = {'@@TITLE@@': esc(f'{title}: topic videos'), '@@SEARCH@@': esc(search[:590]),
            '@@SUB@@': esc(f'{len(S)} topic{"" if len(S) == 1 else "s"} · about {mins} minutes · 3D lessons'),
@@ -363,9 +373,10 @@ def main():
     if style == '3d':
         os.makedirs(f'{out}/vendor')
         os.makedirs(f'{out}/people')
-        for f in ('prof', 'maya', 'leo', 'moves-f', 'moves-m'):
+        for f in list(PEOPLE['cast']) + list(PEOPLE['moves']):
             open(f'{out}/people/{f}.js', 'w').write(glb_js(os.path.join(KIT, 'people', f'{f}.glb'), f))
-        for f in ('three.min.js', 'gltf-loader.js'): shutil.copy(os.path.join(KIT, 'vendor', f), f'{out}/vendor/{f}')
+        os.makedirs(f'{out}/room'); open(f'{out}/room/room.js', 'w').write(glb_js(os.path.join(KIT, 'room', 'room.glb'), 'room')); shutil.copy(os.path.join(KIT, 'room', 'light.webp'), f'{out}/room/light.webp')
+        for f in ('three.min.js', 'gltf-loader.js', 'marker.woff2', 'marker-ext.woff2'): shutil.copy(os.path.join(KIT, 'vendor', f), f'{out}/vendor/{f}')
         for sc_ in S:
             for m, spec in sc_['anim'].get('models', {}).items():
                 os.makedirs(f'{out}/assets', exist_ok=True)

@@ -36,16 +36,29 @@ d is the median effect size: about 0.2 is small, 0.5 medium, 0.8 large.
 
 - **Say why each step exists**, not only what to do: "it goes on the bottom because that's what we're comparing with."
 - **Let a student be wrong the way real students are wrong**, notice it, and fix it out loud.
+- **Let students ask what the viewer is thinking**: why, what if, how do I know, isn't that the same as. Answer first, then show.
 - **One new thing at a time.** Three new ideas means three topics.
 - **Same numbers all the way through** an example, so the viewer tracks the idea and not the arithmetic.
 - **Words before symbols.** Say the idea in plain words, then show the formula.
 - **Short sentences.** Most under 15 words, none over 26.
 - **Show the wrong path once**, next to the right one, and say what gives it away.
 
+## When to draw a graph
+
+Draw one whenever the point is a shape, a change or a comparison. Words and arithmetic alone are for single steps.
+
+- **A change over time or a rule with a bend** → a line graph. Draw the curve first, then add the point being talked about.
+- **Two to five amounts to compare** → bars, with the unit under the title.
+- **A limit, a peak or a tipping point** → a line graph with that point marked and named.
+- Say what each axis is before talking about the line. Label the curve itself, not a legend. One idea per graph.
+- Ask the viewer to read it before you do: "Where is it highest?" with a `think` pause.
+- Then connect it back: which number in the working is this point?
+
 ## Before you build
 
 `study_hub.py check` prints a `teaching:` warning when a script is too short or long, opens without a question, has
-fewer than two "your turn" pauses, doesn't end with one, leaves the students silent, never says "you", uses very
+fewer than two "your turn" pauses or two graphs, doesn't end with a pause, has fewer than three student questions or no
+raised hand, leaves the students silent, never says "you", uses very
 long sentences, or copies speech onto the board. Fix every one, then read the script aloud once.
 
 ## Sources
